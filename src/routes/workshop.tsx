@@ -1,0 +1,294 @@
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion } from "motion/react";
+import { Art } from "@/components/Art";
+import { Envelope } from "@/components/Envelope";
+import { GiftBox } from "@/components/GiftBox";
+import { PostcardBack, PostcardFront, type CardLike } from "@/components/Postcard";
+import { NeedsPlayer, Says, Shell } from "@/components/Shell";
+import { BORDERS, KINDS, PAPERS, POSTAGE, RIBBONS, SEALS, STICKERS, TEMPLATES, TONES, WRAP_PAPERS, ACHIEVEMENTS } from "@/content/christmas";
+import { DEMO_RECIPIENTS } from "@/content/samples";
+import { actions, useGame } from "@/game/store";
+import type { CardDesign, Gift, GiftKind, Tone, Wrap } from "@/game/types";
+import { localWriter } from "@/services/local-writer";
+import { play } from "@/lib/sound";
+import { seo } from "@/lib/seo";
+import { useCalm } from "@/lib/use-ready";
+
+export const Route = createFileRoute("/workshop")({
+  head: () => seo("Santa’s Stationery Workshop", "Sit at the stationery desk: write a message, design a postcard, wrap it and send a little magic."),
+  component: () => <Shell><NeedsPlayer><Workshop /></NeedsPlayer></Shell>,
+});
+
+const STEPS = ["Gift type", "Personality", "Message", "Postcard", "Wrapping", "Send"];
+const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)] as T;
+
+function Workshop() {
+  const g = useGame();
+  const calm = useCalm();
+  const to = g.assignment;
+  const [step, setStep] = useState(0);
+  const [kind, setKind] = useState<GiftKind>("postcard");
+  const [tone, setTone] = useState<Tone>("funny");
+  const [title, setTitle] = useState("");
+  const [message, setMessage] = useState("");
+  const [ideas, setIdeas] = useState<{ title: string; message: string }[]>([]);
+  const [design, setDesign] = useState<CardDesign>({ template: "house", paper: "frost", font: "hand", stamp: "st-collector", stickers: [], border: "airmail" });
+  const [wrap, setWrap] = useState<Wrap>({ paper: "stripes", ribbon: "red", tag: "For you", seal: "red", sticker: null });
+  const [approved, setApproved] = useState(false);
+  const [sent, setSent] = useState<Gift | null>(null);
+  const [flying, setFlying] = useState(false);
+  const locked = (unlock: string | null) => !!unlock && !g.stamps[unlock];
+  const stampName = (id: string | null) => ACHIEVEMENTS.find((a) => a.id === id)?.name ?? "";
+
+  if (sent) {
+    return (
+      <div className="mx-auto max-w-xl py-6 text-center">
+        {flying && !calm ? (
+          <div className="relative mx-auto h-72 w-full max-w-md overflow-hidden" aria-live="polite">
+            <motion.div className="absolute top-0 left-1/2 w-40 -translate-x-1/2" initial={{ y: 0, scale: 1 }} animate={{ y: 150, scale: 0.3, opacity: [1, 1, 0] }} transition={{ duration: 1.1, ease: "easeIn" }}>
+              <div className="paper-sheet"><PostcardFront card={sent} /></div>
+            </motion.div>
+            <motion.div className="absolute bottom-6 left-1/2 w-56" initial={{ x: "-50%", y: 0 }} animate={{ x: ["-50%", "-50%", "120%"], y: [0, 0, -260], rotate: [0, 0, -12] }} transition={{ duration: 3.4, times: [0, 0.68, 1], ease: "easeIn" }} onAnimationComplete={() => setFlying(false)}>
+              <Envelope to={sent.toName} className="w-full" />
+              <motion.div className="absolute top-[18%] left-[34%] w-[34%]" initial={{ scale: 3, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 0.9, rotate: -14 }} transition={{ delay: 1.2, duration: 0.25 }} onAnimationStart={() => window.setTimeout(() => play("stamp"), 1300)}>
+                <Art name="st-postmark" className="mix-blend-multiply" />
+              </motion.div>
+              <motion.div className="absolute -top-[70%] left-[20%] w-[62%]" initial={{ x: -260, y: -80, opacity: 0 }} animate={{ x: 0, y: 0, opacity: 1 }} transition={{ delay: 1.6, duration: 0.7 }}>
+                <Art name="postbird" className="w-full" />
+              </motion.div>
+            </motion.div>
+          </div>
+        ) : (
+          <Art name="postbird" className="anim-drift mx-auto w-40" />
+        )}
+        <h1 className="mt-4 text-4xl font-black sm:text-5xl">Off it goes!</h1>
+        <p className="mt-3">Your gift for <strong>{sent.toName}</strong> is in the Post Bird’s beak.</p>
+        <p className="type-label bg-butter mx-auto mt-3 inline-block px-2 py-1">Demo delivery · {sent.toName} is a sample recipient, not a real player</p>
+        <p className="mt-3 text-sm">Keep an eye on your mailbox. A simulated surprise will arrive under your tree in a few seconds.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link to="/tree" className="btn btn-red">Back to my tree</Link>
+          <Link to="/scrapbook" className="btn btn-paper">See my collection</Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (!to) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        <h1 className="text-4xl font-black sm:text-5xl">Santa’s Stationery Workshop</h1>
+        <Says who="reindeer" className="mt-4"><p>You do not have a recipient yet. Pick a practice recipient to try the desk. They are sample characters, not real players.</p></Says>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {DEMO_RECIPIENTS.map((r) => (
+            <button key={r.id} type="button" className="chip flex flex-col items-center gap-1 p-4 text-center" onClick={() => actions.setAssignment(r)}>
+              <Art name={r.avatar} className="w-20" />
+              <span className="font-display text-xl font-bold">{r.name}</span>
+              <span className="type-label text-muted-foreground">Demo recipient</span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-5 text-sm">Playing with friends? <Link to="/clubs" className="link-ink">Start a round in a club</Link> to get a recipient there.</p>
+      </div>
+    );
+  }
+
+  const card: CardLike = { title, message, design, fromName: "A mystery friend", toName: to.name, createdAt: new Date().toISOString(), number: 1225 + g.counter, simulated: true, source: "demo" };
+  const ask = async () => {
+    play("pencil");
+    setIdeas(await localWriter.suggest({ kind, tone, recipientName: to.name, hints: to.hints }));
+  };
+  const restyle = async (style: "funnier" | "sweeter") => setMessage(await localWriter.restyle(message, style));
+  const send = () => {
+    const made = actions.sendGift({ kind, tone, title: title.trim() || "A Little Surprise", message: message.trim(), design, wrap });
+    if (made) { play("paper"); setFlying(true); setSent(made); window.scrollTo({ top: 0 }); }
+  };
+  const canNext = step !== 2 || message.trim().length > 0;
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="type-label text-orange">Santa’s Stationery Workshop</p>
+          <h1 className="text-3xl leading-none font-black sm:text-5xl">A gift for {to.name}</h1>
+        </div>
+        <div className="flex items-center gap-2">
+          <Art name={to.avatar} className="w-12" />
+          <p className="text-sm leading-tight">
+            {to.demo ? <span className="type-label bg-butter px-1">Demo recipient</span> : null}
+            <span className="block">Likes: {to.hints.join(", ") || "surprises"}</span>
+          </p>
+        </div>
+      </div>
+      <ol className="border-ink/25 my-5 flex gap-1 overflow-x-auto border-y border-dashed py-2 text-sm" aria-label="Steps">
+        {STEPS.map((s, i) => (
+          <li key={s}>
+            <button type="button" onClick={() => i < step && setStep(i)} disabled={i > step} aria-current={i === step ? "step" : undefined} className={`font-type px-2 py-1 whitespace-nowrap ${i === step ? "bg-primary text-primary-foreground" : i < step ? "text-ink underline" : "text-muted-foreground"}`}>
+              {i + 1}. {s}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div className="grid gap-8 lg:grid-cols-[1fr_24rem]">
+        <section className="min-w-0">
+          {step === 0 ? (
+            <Pane title="What are you sending?">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {KINDS.map((k) => (
+                  <button key={k.id} type="button" aria-pressed={kind === k.id} className="chip flex flex-col items-center gap-1 p-3 text-center" onClick={() => { setKind(k.id); if (k.id === "surprise") { setTone(pick(TONES).id); setDesign((d) => ({ ...d, template: pick(TEMPLATES.filter((t) => !locked(t.unlock))).id, paper: pick(PAPERS).id })); } }}>
+                    <Art name={k.art} className="w-16" />
+                    <span className="font-display leading-tight font-bold">{k.label}</span>
+                    <span className="text-muted-foreground text-xs">{k.blurb}</span>
+                  </button>
+                ))}
+              </div>
+            </Pane>
+          ) : null}
+          {step === 1 ? (
+            <Pane title="Give it a personality">
+              <div className="flex flex-wrap gap-3">
+                {TONES.map((t, i) => (
+                  <button key={t.id} type="button" aria-pressed={tone === t.id} className="chip font-display px-6 py-3 text-xl font-bold" style={{ rotate: `${(i % 3) - 1}deg` }} onClick={() => setTone(t.id)}>{t.label}</button>
+                ))}
+              </div>
+            </Pane>
+          ) : null}
+          {step === 2 ? (
+            <Pane title="Write the message">
+              <label htmlFor="title" className="type-label block">Title on the front</label>
+              <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={40} placeholder="The Golden Mitten Award" className="sketch bg-paper font-type mt-1 w-full px-3 py-2" />
+              <label htmlFor="msg" className="type-label mt-4 block">Your message</label>
+              <textarea id="msg" value={message} onChange={(e) => setMessage(e.target.value)} onKeyDown={() => play("pencil")} maxLength={420} rows={5} placeholder={`Dear ${to.name}...`} className="sketch bg-paper font-hand mt-1 w-full px-3 py-2 text-2xl leading-snug" />
+              <p className="text-muted-foreground text-right text-xs">{message.length}/420</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" className="btn btn-green btn-sm" onClick={ask}>{ideas.length ? "Another idea, please" : "Ask the elves for ideas"}</button>
+                <button type="button" className="btn btn-paper btn-sm" disabled={!message.trim()} onClick={() => restyle("funnier")}>Make it funnier</button>
+                <button type="button" className="btn btn-paper btn-sm" disabled={!message.trim()} onClick={() => restyle("sweeter")}>Make it sweeter</button>
+              </div>
+              {ideas.length ? (
+                <ul className="mt-4 space-y-2" aria-label="Suggested messages">
+                  {ideas.map((idea, i) => (
+                    <li key={i}>
+                      <button type="button" className="chip w-full" onClick={() => { setTitle(idea.title); setMessage(idea.message); }}>
+                        <span className="font-type block text-sm">{idea.title}</span>
+                        <span className="font-hand text-xl leading-tight">{idea.message}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="text-muted-foreground mt-3 text-xs">Ideas use only the “likes” shown above. {to.name}’s private answers are never shown to you.</p>
+            </Pane>
+          ) : null}
+          {step === 3 ? (
+            <Pane title="Design the postcard">
+              <Picker label="Illustration">
+                {TEMPLATES.map((t) => (
+                  <button key={t.id} type="button" disabled={locked(t.unlock)} aria-pressed={design.template === t.id} title={locked(t.unlock) ? `Earn the ${stampName(t.unlock)} stamp` : t.label} className="chip relative w-[calc(25%-0.400rem)] min-w-20 p-1 text-center disabled:cursor-not-allowed disabled:opacity-40" onClick={() => setDesign({ ...design, template: t.id })}>
+                    <Art name={t.art} className="mx-auto h-14 object-contain" />
+                    <span className="block text-[0.650rem] leading-tight">{locked(t.unlock) ? `Locked: ${stampName(t.unlock)}` : t.label}</span>
+                  </button>
+                ))}
+              </Picker>
+              <Picker label="Paper">
+                {PAPERS.map((p) => <button key={p.id} type="button" aria-pressed={design.paper === p.id} aria-label={p.label} title={p.label} className="chip h-11 w-11 p-0" style={{ background: p.bg }} onClick={() => setDesign({ ...design, paper: p.id })} />)}
+              </Picker>
+              <Picker label="Border">
+                {BORDERS.map((b) => <button key={b.id} type="button" aria-pressed={design.border === b.id} className="chip text-sm" onClick={() => setDesign({ ...design, border: b.id })}>{b.label}</button>)}
+              </Picker>
+              <Picker label="Lettering on the back">
+                <button type="button" aria-pressed={design.font === "hand"} className="chip font-hand text-xl" onClick={() => setDesign({ ...design, font: "hand" })}>Handwritten</button>
+                <button type="button" aria-pressed={design.font === "type"} className="chip font-type text-sm" onClick={() => setDesign({ ...design, font: "type" })}>Typewriter</button>
+              </Picker>
+              <Picker label="Postage stamp">
+                {POSTAGE.map((s) => <button key={s.id} type="button" aria-pressed={design.stamp === s.id} aria-label={s.label} className="chip p-1" onClick={() => { setDesign({ ...design, stamp: s.id }); play("stamp"); }}><Art name={s.id} className="w-12" /></button>)}
+              </Picker>
+              <Picker label="Stickers (up to four)">
+                {STICKERS.map((s) => {
+                  const on = design.stickers.includes(s.id);
+                  return <button key={s.id} type="button" aria-pressed={on} aria-label={s.label} className="chip p-1" onClick={() => setDesign({ ...design, stickers: on ? design.stickers.filter((x) => x !== s.id) : [...design.stickers, s.id].slice(-4) })}><Art name={s.id} className="h-10 w-10 object-contain" /></button>;
+                })}
+              </Picker>
+            </Pane>
+          ) : null}
+          {step === 4 ? (
+            <Pane title="Wrap it up">
+              <div className="grid gap-6 sm:grid-cols-[11rem_1fr]">
+                <GiftBox wrap={wrap} className="anim-jiggle mx-auto h-52 w-44" />
+                <div>
+                  <Picker label="Wrapping paper">
+                    {WRAP_PAPERS.map((p) => <button key={p.id} type="button" disabled={locked(p.unlock)} aria-pressed={wrap.paper === p.id} className="chip text-sm disabled:cursor-not-allowed disabled:opacity-40" onClick={() => { setWrap({ ...wrap, paper: p.id }); play("paper"); }}>{locked(p.unlock) ? `${p.label} (locked: ${stampName(p.unlock)})` : p.label}</button>)}
+                  </Picker>
+                  <Picker label="Ribbon">
+                    {RIBBONS.map((r) => <button key={r.id} type="button" aria-pressed={wrap.ribbon === r.id} aria-label={`${r.label} ribbon`} title={r.label} className="chip h-10 w-10 p-0" style={{ background: r.color }} onClick={() => { setWrap({ ...wrap, ribbon: r.id }); play("ribbon"); }} />)}
+                  </Picker>
+                  <Picker label="Wax seal">
+                    {SEALS.map((s) => <button key={s.id} type="button" aria-pressed={wrap.seal === s.id} aria-label={s.label} title={s.label} className="chip h-10 w-10 rounded-full p-0" style={{ background: s.color }} onClick={() => { setWrap({ ...wrap, seal: s.id }); play("stamp"); }} />)}
+                  </Picker>
+                  <Picker label="Sticker">
+                    <button type="button" aria-pressed={!wrap.sticker} className="chip text-sm" onClick={() => setWrap({ ...wrap, sticker: null })}>None</button>
+                    {STICKERS.slice(0, 5).map((s) => <button key={s.id} type="button" aria-pressed={wrap.sticker === s.id} aria-label={s.label} className="chip p-1" onClick={() => setWrap({ ...wrap, sticker: s.id })}><Art name={s.id} className="h-9 w-9 object-contain" /></button>)}
+                  </Picker>
+                  <label htmlFor="tag" className="type-label mt-3 block">Gift tag</label>
+                  <input id="tag" value={wrap.tag} onChange={(e) => setWrap({ ...wrap, tag: e.target.value })} maxLength={24} className="sketch bg-paper font-hand mt-1 w-full px-3 py-1 text-2xl" />
+                </div>
+              </div>
+            </Pane>
+          ) : null}
+          {step === 5 ? (
+            <Pane title="One last look">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <figure><div className="paper-sheet -rotate-1"><PostcardFront card={card} /></div><figcaption className="type-label mt-2 text-center">Front</figcaption></figure>
+                <figure><div className="paper-sheet rotate-1"><PostcardBack card={card} /></div><figcaption className="type-label mt-2 text-center">Back</figcaption></figure>
+              </div>
+              <div className="mt-5 flex items-center gap-4">
+                <GiftBox wrap={wrap} className="h-28 w-24 shrink-0" />
+                <p className="text-sm">Wrapped with a tag that says <span className="font-hand text-xl">“{wrap.tag || "For you"}”</span>. {to.name} will not know it is from you unless you sign it.</p>
+              </div>
+              <label className="mt-5 flex items-start gap-3">
+                <input type="checkbox" checked={approved} onChange={(e) => setApproved(e.target.checked)} className="accent-primary mt-1 h-5 w-5" />
+                <span>I have read my gift and I am happy to send it to {to.name}.</span>
+              </label>
+              <button type="button" className="btn btn-red mt-5 text-xl" disabled={!approved} onClick={send}>Send a Little Magic</button>
+            </Pane>
+          ) : null}
+          <div className="mt-6 flex items-center justify-between">
+            <button type="button" className="link-ink" onClick={() => setStep(step - 1)} disabled={step === 0} hidden={step === 0}>Back</button>
+            <span />
+            {step < 5 ? <button type="button" className="btn btn-red" disabled={!canNext} onClick={() => { setStep(step + 1); play("paper"); }}>{step === 4 ? "Preview my gift" : "Next"}</button> : null}
+          </div>
+        </section>
+
+        {step < 5 ? (
+          <aside className="lg:sticky lg:top-4 lg:self-start" aria-label="Live postcard preview">
+            <p className="type-label mb-2">Live preview</p>
+            <div className="paper-sheet -rotate-1"><PostcardFront card={card} /></div>
+            <div className="paper-sheet mt-3 rotate-1"><PostcardBack card={card} /></div>
+            <div className="mt-2 flex items-center justify-between">
+              <Art name="obj-desk" className="w-20" />
+              <Art name="santa-coffee" className="w-20" />
+            </div>
+          </aside>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function Pane({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <motion.div initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }}>
+      <h2 className="mb-4 text-2xl font-black sm:text-3xl">{title}</h2>
+      {children}
+    </motion.div>
+  );
+}
+function Picker({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <fieldset className="mb-4">
+      <legend className="type-label mb-1.5">{label}</legend>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </fieldset>
+  );
+}

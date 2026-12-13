@@ -1,23 +1,103 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Art } from "@/components/Art";
+import { Envelope } from "@/components/Envelope";
+import { Logo, SoundToggle, useClubChores } from "@/components/Shell";
+import { BRAND } from "@/content/christmas";
+import { actions, useGame } from "@/game/store";
+import { play } from "@/lib/sound";
+import { useReady } from "@/lib/use-ready";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Santa’s Surprise Club — Give a little mystery. Unwrap a little magic." },
+      { name: "description", content: "An illustrated Christmas game: unwrap Santa’s forgotten gift, send a surprise postcard to someone new and grow your own hand-painted tree. Play alone or with friends." },
+      { property: "og:title", content: "Santa’s Surprise Club" },
+      { property: "og:description", content: "Give a little mystery. Unwrap a little magic. Play alone or with friends." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const g = useGame();
+  const ready = useReady();
+  const navigate = useNavigate();
+  useClubChores();
+  const returning = ready && g.welcomeClaimed;
+
+  const start = () => {
+    play("paper");
+    if (returning) return void navigate({ to: "/tree" });
+    actions.startPlayer();
+    void navigate({ to: "/welcome" });
+  };
+  const demo = () => {
+    play("paper");
+    actions.startDemo();
+    void navigate({ to: returning ? "/tree" : "/welcome" });
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col overflow-hidden px-5 sm:px-8">
+      <header className="relative z-20 flex items-center justify-between gap-4 py-4">
+        <Logo />
+        <nav aria-label="Main" className="flex items-center gap-4 text-sm sm:gap-6">
+          <Link to="/how-it-works" className="link-ink hidden sm:inline">How It Works</Link>
+          <SoundToggle />
+          <Link to="/settings" hash="account" className="link-ink">Sign In</Link>
+        </nav>
+      </header>
+
+      <main className="relative z-10 grid flex-1 items-center gap-6 pb-6 lg:grid-cols-[1.150fr_1fr] lg:gap-2">
+        <section className="relative">
+          <Art name="santa" alt="Engraved Santa emblem" className="w-20 -rotate-6 transition-transform duration-300 hover:rotate-6 sm:w-28" />
+          <p className="type-label text-orange mt-3">The North Pole’s most forgetful post office · est. last Christmas</p>
+          <h1 className="text-primary mt-2 text-[clamp(3.400rem,10.500vw,9rem)] leading-[0.84] font-black">
+            <span className="block">Santa’s</span>
+            <span className="block -rotate-1 pl-[0.400em] italic">Surprise</span>
+            <span className="flex items-center gap-[0.200em]">
+              Club <Art name="dec-stars" className="anim-twinkle w-[0.900em]" />
+            </span>
+          </h1>
+          <p className="font-display mt-5 text-2xl leading-tight font-semibold italic sm:text-3xl">
+            {BRAND.tagline[0]}
+            <br />
+            {BRAND.tagline[1]}
+          </p>
+          <p className="mt-4 max-w-md text-base sm:text-lg">
+            No friends to invite? No problem. <strong>There’s always room under our Christmas tree.</strong> Play alone or bring your people.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
+            <button type="button" className="btn btn-red text-lg sm:text-xl" onClick={start}>{returning ? "Back to My Tree" : "Start Playing"}</button>
+            <button type="button" className="btn btn-paper" onClick={demo}>Try a Demo</button>
+          </div>
+          <Link to="/clubs" className="group mt-5 inline-flex items-center gap-2">
+            <Art name="house" className="w-11 transition-transform group-hover:rotate-6" />
+            <span className="link-ink">Join a Friend’s Club</span>
+          </Link>
+          <Link to="/how-it-works" className="link-ink mt-4 block text-sm sm:hidden">How It Works</Link>
+        </section>
+
+        <section className="relative mx-auto h-[min(74svh,46rem)] w-full max-w-md lg:max-w-none" aria-label="A hand-painted Christmas tree with presents">
+          <Art name="tree" alt="Hand-painted Christmas tree" className="absolute bottom-[9%] left-1/2 h-[88%] -translate-x-1/2" fetchPriority="high" />
+          <Art name="gifts" className="absolute bottom-[4%] left-1/2 w-[78%] max-w-md -translate-x-1/2" />
+          <Art name="stella" className="anim-drift absolute top-[2%] left-[2%] w-[24%] max-w-36" />
+          <Art name="obj-bird-ornament" className="anim-drift absolute top-[20%] right-0 w-[22%] max-w-32 [animation-delay:-2s]" />
+          <Art name="dec-stars" className="anim-twinkle absolute top-[44%] left-[4%] w-[9%] [animation-delay:-3s]" />
+          <button type="button" onClick={start} className="group absolute bottom-0 left-0 w-[40%] max-w-52 -rotate-6 text-left transition-transform hover:-rotate-3" aria-label="A mysterious letter with a red wax seal. Open it to start playing.">
+            <Art name="obj-mouse-letter" className="anim-peek absolute -top-[38%] -left-[12%] w-[58%]" />
+            <Envelope className="relative z-10 w-full" to="You" />
+            <span className="font-hand absolute -top-7 right-0 rotate-6 text-xl">psst, for you</span>
+          </button>
+        </section>
+      </main>
+
+      <div className="anim-stroll pointer-events-none absolute bottom-1 left-0 z-0 w-16 sm:w-20" aria-hidden="true">
+        <Art name="pip" className="anim-hop w-full" />
+      </div>
     </div>
   );
 }
