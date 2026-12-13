@@ -120,6 +120,7 @@ function Workshop() {
           </p>
         </div>
       </div>
+      <Art name="fl-ribbon" className="mt-3 w-40" />
       <ol className="border-ink/25 my-5 flex gap-1 overflow-x-auto border-y border-dashed py-2 text-sm" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s}>

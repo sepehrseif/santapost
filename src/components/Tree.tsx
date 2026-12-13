@@ -11,7 +11,7 @@ export function Tree({ gifts, justHung, onPick }: { gifts: Gift[]; justHung: str
   const dragged = useRef(false);
   const hung = gifts.filter((g) => g.direction === "in" && g.pos);
   return (
-    <div ref={area} className="relative mx-auto aspect-[614/1100] h-[min(68svh,40rem)] max-w-full">
+    <div ref={area} className="relative mx-auto aspect-[614/1100] h-[min(60svh,36rem)] max-w-full">
       <Art name="tree" alt="Your hand-painted Christmas tree" className="h-full w-full" fetchPriority="high" />
       {hung.map((g) => (
         <motion.button
@@ -38,8 +38,7 @@ export function Tree({ gifts, justHung, onPick }: { gifts: Gift[]; justHung: str
           whileHover={{ scale: 1.15 }}
         >
           <span className="anim-sway block">
-            <span className="bg-ink mx-auto block h-2.5 w-px" />
-            <Art name={g.ornament} className="bg-background/90 w-full rounded-full p-[6%]" />
+            <Art name={g.ornament} className="bg-background border-butter w-full rounded-full border-2 p-[9%]" />
           </span>
         </motion.button>
       ))}

@@ -78,7 +78,6 @@ export function Unwrap({ gift, onDone, onCancel }: { gift: Gift; onDone: () => v
           ) : (
             <motion.div key="orn" className="text-center" initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", bounce: 0.55 }}>
               <div className="anim-sway mx-auto w-44">
-                <div className="bg-ink mx-auto h-10 w-0.5" />
                 <Art name={gift.ornament} alt={ORNAMENT_LABELS[gift.ornament] ?? "Ornament"} className="w-full" />
               </div>
               <p className="type-label mt-4">A new ornament</p>

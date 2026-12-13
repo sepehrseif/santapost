@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Seasonal content (copy, option lists, artwork names) lives in `src/content/`; screens never hard-code it. Why: the club should be re-skinnable for other celebrations.
+- Demo-only data lives in `src/content/samples.ts` and every use is labelled as a demo in the UI. Why: the app must never present invented people or deliveries as real.
+- Game rules are pure functions in `src/game/` (`matching.ts`, `earnedStamps`) with tests in `src/test/game.test.ts`; state and persistence go through `src/game/store.ts` only. Why: rules must be testable and movable to a server.
+- `src/services/interfaces.ts` holds the typed contracts for future server services; AI text goes through the `GiftWriter` interface, never a provider SDK in a screen. Why: providers stay replaceable and keys stay server-side.
+- Illustrations are webp files in `src/assets/art/`, rendered only through `<Art name>`. Why: one place to swap artwork.
+- Colors, fonts and motion utilities are tokens in `src/styles.css`; components use them, not raw color classes. Why: one palette swap re-skins everything.
+- Postcard text sizes use `cqw` units inside an `@container`. Why: the same card renders at any size and in the PNG export.
+- Saved progress is read after mount (`useReady`), never during server render. Why: avoids hydration mismatches.

@@ -17,7 +17,7 @@ export function DownloadCard({ gift }: { gift: Gift }) {
     if (!sheet.current) return;
     setState("busy");
     try {
-      setUrl(await toPng(sheet.current, { pixelRatio: 2, cacheBust: true }));
+      setUrl(await toPng(sheet.current, { pixelRatio: 2, backgroundColor: getComputedStyle(document.body).backgroundColor }));
       setState("idle");
     } catch {
       setState("error");

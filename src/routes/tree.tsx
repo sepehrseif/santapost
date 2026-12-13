@@ -30,7 +30,7 @@ function TreePage() {
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
       <section className="relative">
         <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
-          <h1 className="paper-sheet font-hand -rotate-2 px-5 py-1 text-4xl font-bold sm:text-5xl">{name}{name.endsWith("s") ? "’" : "’s"} Christmas Tree</h1>
+          <h1 className="scallop font-hand text-forest -rotate-2 px-5 py-1 text-4xl font-bold sm:text-5xl">{name}{name.endsWith("s") ? "’" : "’s"} Christmas Tree</h1>
           {g.mode === "demo" ? <span className="type-label bg-butter px-2 py-1">Demo visit</span> : null}
         </div>
         <Tree gifts={g.gifts} justHung={g.justHung} onPick={(x) => setPicked(x.id)} />

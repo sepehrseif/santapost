@@ -53,7 +53,7 @@ export function PostcardBack({ card }: { card: CardLike }) {
         <div className="border-ink/40 relative flex min-w-0 flex-col border-l pl-[3cqw]">
           <div className="relative ml-auto w-[46%]">
             <Art name={card.design.stamp} className="w-full rotate-3" />
-            <Art name="st-postmark" className="absolute -left-[75%] top-[18%] w-[120%] max-w-none -rotate-12 opacity-80 mix-blend-multiply" />
+            <Art name="st-postmark" className="absolute -left-[42%] top-[30%] w-[100%] max-w-none -rotate-12 opacity-80 mix-blend-multiply" />
           </div>
           <div className="mt-auto space-y-[2.200cqw]">
             <p className="border-ink/50 border-b pb-[0.600cqw]">

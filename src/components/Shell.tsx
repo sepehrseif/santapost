@@ -100,7 +100,7 @@ export function Says({ who = "pip", children, className = "" }: { who?: string; 
   return (
     <div className={`flex items-end gap-3 ${className}`}>
       <Art name={who} className="anim-jiggle w-20 shrink-0 sm:w-24" />
-      <div className="sketch bg-paper relative mb-6 max-w-md px-4 py-3">{children}</div>
+      <div className="scallop relative mb-6 max-w-md px-4 py-3">{children}</div>
     </div>
   );
 }

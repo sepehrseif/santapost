@@ -4,7 +4,7 @@ import { RIBBONS, SEALS } from "@/content/christmas";
 import type { Wrap } from "@/game/types";
 import { Art } from "./Art";
 
-const INK = "var(--ink)";
+const INK = "var(--forest)";
 const box = { transformBox: "fill-box", transformOrigin: "center" } as const;
 
 /** A hand-drawn wrapped present with a face and tiny boots. */
@@ -42,7 +42,7 @@ export function GiftBox({ wrap, ribbonOff = false, lidOff = false, shake = false
             <feDisplacementMap in="SourceGraphic" scale="3.500" />
           </filter>
         </defs>
-        <g filter={`url(#${id}-w)`} stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <g filter={`url(#${id}-w)`} stroke={INK} strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round">
           <path d="M76 196l-3 26M124 196l4 26" fill="none" />
           <path d="M73 222c-9-1-16 3-15 9l17 0zM128 222c9-1 17 3 16 9l-18 0z" fill="var(--primary)" />
           <motion.g style={box} animate={shake ? { x: [0, -7, 7, -6, 6, -3, 0], rotate: [0, -3, 3, -3, 2, -1, 0] } : { x: 0, rotate: 0 }} transition={{ duration: 0.7, repeat: shake ? 1 : 0 }}>

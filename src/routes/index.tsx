@@ -53,9 +53,9 @@ function Home() {
 
       <main className="relative z-10 grid flex-1 items-center gap-6 pb-6 lg:grid-cols-[1.150fr_1fr] lg:gap-2">
         <section className="relative">
-          <Art name="santa" alt="Engraved Santa emblem" className="w-20 -rotate-6 transition-transform duration-300 hover:rotate-6 sm:w-28" />
+          <Art name="santa" alt="Engraved Santa emblem" className="w-16 -rotate-6 transition-transform duration-300 hover:rotate-6 sm:w-20" />
           <p className="type-label text-orange mt-3">The North Pole’s most forgetful post office · est. last Christmas</p>
-          <h1 className="text-primary mt-2 text-[clamp(3.400rem,10.500vw,9rem)] leading-[0.84] font-black">
+          <h1 className="text-primary mt-2 text-[clamp(3.400rem,8.800vw,7.200rem)] leading-[0.84] font-black">
             <span className="block">Santa’s</span>
             <span className="block -rotate-1 pl-[0.400em] italic">Surprise</span>
             <span className="flex items-center gap-[0.200em]">
@@ -67,7 +67,8 @@ function Home() {
             <br />
             {BRAND.tagline[1]}
           </p>
-          <p className="mt-4 max-w-md text-base sm:text-lg">
+          <Art name="fl-divider" className="mt-4 w-56" />
+          <p className="mt-3 max-w-md text-base sm:text-lg">
             No friends to invite? No problem. <strong>There’s always room under our Christmas tree.</strong> Play alone or bring your people.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
@@ -82,15 +83,16 @@ function Home() {
         </section>
 
         <section className="relative mx-auto h-[min(74svh,46rem)] w-full max-w-md lg:max-w-none" aria-label="A hand-painted Christmas tree with presents">
-          <Art name="tree" alt="Hand-painted Christmas tree" className="absolute bottom-[9%] left-1/2 h-[88%] -translate-x-1/2" fetchPriority="high" />
+          <Art name="tree" alt="Hand-painted Christmas tree" className="absolute bottom-[9%] left-1/2 h-[80%] -translate-x-1/2" fetchPriority="high" />
           <Art name="gifts" className="absolute bottom-[4%] left-1/2 w-[78%] max-w-md -translate-x-1/2" />
-          <Art name="stella" className="anim-drift absolute top-[2%] left-[2%] w-[24%] max-w-36" />
-          <Art name="obj-bird-ornament" className="anim-drift absolute top-[20%] right-0 w-[22%] max-w-32 [animation-delay:-2s]" />
+          <Art name="fl-curtain" className="absolute -top-[2%] left-1/2 w-full max-w-xl -translate-x-1/2" />
+          <Art name="stella" className="anim-drift absolute top-[22%] left-0 w-[28%] max-w-40" />
+          <Art name="obj-bird-ornament" className="anim-drift absolute top-[34%] right-0 w-[22%] max-w-32 [animation-delay:-2s]" />
           <Art name="dec-stars" className="anim-twinkle absolute top-[44%] left-[4%] w-[9%] [animation-delay:-3s]" />
-          <button type="button" onClick={start} className="group absolute bottom-0 left-0 w-[40%] max-w-52 -rotate-6 text-left transition-transform hover:-rotate-3" aria-label="A mysterious letter with a red wax seal. Open it to start playing.">
+          <button type="button" onClick={start} className="group absolute bottom-[5%] left-0 z-10 w-[40%] max-w-52 -rotate-6 text-left transition-transform hover:-rotate-3" aria-label="A mysterious letter with a red wax seal. Open it to start playing.">
             <Art name="obj-mouse-letter" className="anim-peek absolute -top-[38%] -left-[12%] w-[58%]" />
             <Envelope className="relative z-10 w-full" to="You" />
-            <span className="font-hand absolute -top-7 right-0 rotate-6 text-xl">psst, for you</span>
+            <span className="font-hand bg-background/85 absolute -bottom-7 left-2 z-20 rotate-2 px-1 text-xl">psst, a letter for you</span>
           </button>
         </section>
       </main>

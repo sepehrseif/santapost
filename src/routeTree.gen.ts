@@ -10,6 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClubsRouteImport } from './routes/clubs'
+import { Route as ExchangeRouteImport } from './routes/exchange'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as MailboxRouteImport } from './routes/mailbox'
+import { Route as ScrapbookRouteImport } from './routes/scrapbook'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StampsRouteImport } from './routes/stamps'
 import { Route as TreeRouteImport } from './routes/tree'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WorkshopRouteImport } from './routes/workshop'
@@ -17,6 +24,41 @@ import { Route as WorkshopRouteImport } from './routes/workshop'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsRoute = ClubsRouteImport.update({
+  id: '/clubs',
+  path: '/clubs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExchangeRoute = ExchangeRouteImport.update({
+  id: '/exchange',
+  path: '/exchange',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MailboxRoute = MailboxRouteImport.update({
+  id: '/mailbox',
+  path: '/mailbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScrapbookRoute = ScrapbookRouteImport.update({
+  id: '/scrapbook',
+  path: '/scrapbook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StampsRoute = StampsRouteImport.update({
+  id: '/stamps',
+  path: '/stamps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TreeRoute = TreeRouteImport.update({
@@ -37,12 +79,26 @@ const WorkshopRoute = WorkshopRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/clubs': typeof ClubsRoute
+  '/exchange': typeof ExchangeRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/mailbox': typeof MailboxRoute
+  '/scrapbook': typeof ScrapbookRoute
+  '/settings': typeof SettingsRoute
+  '/stamps': typeof StampsRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/clubs': typeof ClubsRoute
+  '/exchange': typeof ExchangeRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/mailbox': typeof MailboxRoute
+  '/scrapbook': typeof ScrapbookRoute
+  '/settings': typeof SettingsRoute
+  '/stamps': typeof StampsRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
@@ -50,20 +106,68 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/clubs': typeof ClubsRoute
+  '/exchange': typeof ExchangeRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/mailbox': typeof MailboxRoute
+  '/scrapbook': typeof ScrapbookRoute
+  '/settings': typeof SettingsRoute
+  '/stamps': typeof StampsRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tree' | '/welcome' | '/workshop'
+  fullPaths:
+    | '/'
+    | '/clubs'
+    | '/exchange'
+    | '/how-it-works'
+    | '/mailbox'
+    | '/scrapbook'
+    | '/settings'
+    | '/stamps'
+    | '/tree'
+    | '/welcome'
+    | '/workshop'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tree' | '/welcome' | '/workshop'
-  id: '__root__' | '/' | '/tree' | '/welcome' | '/workshop'
+  to:
+    | '/'
+    | '/clubs'
+    | '/exchange'
+    | '/how-it-works'
+    | '/mailbox'
+    | '/scrapbook'
+    | '/settings'
+    | '/stamps'
+    | '/tree'
+    | '/welcome'
+    | '/workshop'
+  id:
+    | '__root__'
+    | '/'
+    | '/clubs'
+    | '/exchange'
+    | '/how-it-works'
+    | '/mailbox'
+    | '/scrapbook'
+    | '/settings'
+    | '/stamps'
+    | '/tree'
+    | '/welcome'
+    | '/workshop'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ClubsRoute: typeof ClubsRoute
+  ExchangeRoute: typeof ExchangeRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  MailboxRoute: typeof MailboxRoute
+  ScrapbookRoute: typeof ScrapbookRoute
+  SettingsRoute: typeof SettingsRoute
+  StampsRoute: typeof StampsRoute
   TreeRoute: typeof TreeRoute
   WelcomeRoute: typeof WelcomeRoute
   WorkshopRoute: typeof WorkshopRoute
@@ -76,6 +180,55 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs': {
+      id: '/clubs'
+      path: '/clubs'
+      fullPath: '/clubs'
+      preLoaderRoute: typeof ClubsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exchange': {
+      id: '/exchange'
+      path: '/exchange'
+      fullPath: '/exchange'
+      preLoaderRoute: typeof ExchangeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mailbox': {
+      id: '/mailbox'
+      path: '/mailbox'
+      fullPath: '/mailbox'
+      preLoaderRoute: typeof MailboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scrapbook': {
+      id: '/scrapbook'
+      path: '/scrapbook'
+      fullPath: '/scrapbook'
+      preLoaderRoute: typeof ScrapbookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stamps': {
+      id: '/stamps'
+      path: '/stamps'
+      fullPath: '/stamps'
+      preLoaderRoute: typeof StampsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tree': {
@@ -104,6 +257,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ClubsRoute: ClubsRoute,
+  ExchangeRoute: ExchangeRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  MailboxRoute: MailboxRoute,
+  ScrapbookRoute: ScrapbookRoute,
+  SettingsRoute: SettingsRoute,
+  StampsRoute: StampsRoute,
   TreeRoute: TreeRoute,
   WelcomeRoute: WelcomeRoute,
   WorkshopRoute: WorkshopRoute,
