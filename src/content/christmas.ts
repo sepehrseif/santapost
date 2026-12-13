@@ -224,3 +224,23 @@ export const WELCOME_GIFTS: { match: string; title: string; message: string; tem
     paper: "rose",
   },
 ];
+
+/** Copy and stamp artwork for the mailbox, one entry per kind of post. */
+export const MAILBOX = {
+  title: "Mailbox",
+  lead: "Everything the Post Bird has carried to your door.",
+  empty: "No post yet. The Post Bird is stretching her wings.",
+  emptyHint: "Send a gift from the workshop and something may come back.",
+  fresh: "Just in",
+  earlier: "Earlier post",
+  emailNote: "Email alerts are off. Nothing leaves this page in this version.",
+  sceneAlt: "A hedgehog standing on a goose posts a letter into a snowy red post box while a robin watches",
+  kinds: {
+    gift: { label: "Incoming gift", stamp: "st-first-gift" },
+    thanks: { label: "Thank-you note", stamp: "st-elf" },
+    reaction: { label: "Reaction", stamp: "st-smiles" },
+    invite: { label: "Invitation", stamp: "st-mystery" },
+    match: { label: "Match", stamp: "st-helper" },
+    stamp: { label: "New stamp", stamp: "st-collector" },
+  },
+} as const;
