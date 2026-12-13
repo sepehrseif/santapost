@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ORNAMENT_LABELS } from "@/content/christmas";
 import type { Gift } from "@/game/types";
+import { duckMusic } from "@/lib/audio";
 import { play } from "@/lib/sound";
 import { useCalm } from "@/lib/use-ready";
 import { Art } from "./Art";
@@ -30,6 +31,8 @@ export function Unwrap({ gift, onDone, onCancel }: { gift: Gift; onDone: () => v
   const calm = useCalm();
   const [stage, setStage] = useState<Stage>("focus");
 
+  // The music steps back for the whole unwrapping and returns when it closes.
+  useEffect(() => duckMusic(), []);
   useEffect(() => {
     if (stage !== "burst") return;
     const t = window.setTimeout(() => setStage("card"), calm ? 200 : 1900);
@@ -43,8 +46,9 @@ export function Unwrap({ gift, onDone, onCancel }: { gift: Gift; onDone: () => v
 
   const next = () => {
     if (stage === "focus") { play("ribbon"); setStage("ribbon"); }
-    else if (stage === "ribbon") { play("paper"); window.setTimeout(() => play("open"), 500); setStage("burst"); }
-    else if (stage === "card") { play("bell"); setStage("ornament"); }
+    // Tear now; the reveal sparkle is timed to the confetti (or straight away in calm motion).
+    else if (stage === "ribbon") { play("tear"); play("reveal", calm ? 0.15 : 0.75); setStage("burst"); }
+    else if (stage === "card") { play("ornament"); setStage("ornament"); }
     else if (stage === "ornament") onDone();
   };
   const boxed = stage === "focus" || stage === "ribbon" || stage === "burst";
@@ -89,9 +93,9 @@ export function Unwrap({ gift, onDone, onCancel }: { gift: Gift; onDone: () => v
       </div>
       <div className="flex flex-col items-center gap-3 pb-2">
         {stage === "focus" ? <p className="font-hand text-2xl">Drag the present upward, or use the button.</p> : null}
-        <button type="button" autoFocus className="btn btn-red min-w-56" onClick={next} disabled={stage === "burst"}>{HINT[stage]}</button>
+        <button type="button" autoFocus className="btn btn-red min-w-56" data-sfx={stage === "ornament" ? "click" : "none"} onClick={next} disabled={stage === "burst"}>{HINT[stage]}</button>
         <div className="flex gap-5 text-sm">
-          {boxed ? <button type="button" className="link-ink" onClick={() => setStage("card")}>Skip the animation</button> : null}
+          {boxed ? <button type="button" className="link-ink" onClick={() => { play("reveal"); setStage("card"); }}>Skip the animation</button> : null}
           {stage === "focus" ? <button type="button" className="link-ink" onClick={onCancel}>Not now</button> : null}
         </div>
       </div>

@@ -24,7 +24,7 @@ function Settings() {
   }, [ready, g.player]);
 
   const toggles = [
-    { key: "sound" as const, label: "Sound effects", note: "Paper, stamps, ribbons and small bells. Off by default." },
+    { key: "sound" as const, label: "Sound", note: "Music and small sound effects. Off by default. Tap the bell at the top of any page for separate volumes." },
     { key: "calm" as const, label: "Calm motion", note: "Stops the wiggles and skips the unwrapping animation." },
   ];
   return (

@@ -51,7 +51,7 @@ function Workshop() {
             </motion.div>
             <motion.div className="absolute bottom-6 left-1/2 w-56" initial={{ x: "-50%", y: 0 }} animate={{ x: ["-50%", "-50%", "120%"], y: [0, 0, -260], rotate: [0, 0, -12] }} transition={{ duration: 3.4, times: [0, 0.68, 1], ease: "easeIn" }} onAnimationComplete={() => setFlying(false)}>
               <Envelope to={sent.toName} className="w-full" />
-              <motion.div className="absolute top-[18%] left-[34%] w-[34%]" initial={{ scale: 3, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 0.9, rotate: -14 }} transition={{ delay: 1.2, duration: 0.25 }} onAnimationStart={() => window.setTimeout(() => play("stamp"), 1300)}>
+              <motion.div className="absolute top-[18%] left-[34%] w-[34%]" initial={{ scale: 3, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 0.9, rotate: -14 }} transition={{ delay: 1.2, duration: 0.25 }}>
                 <Art name="st-postmark" className="mix-blend-multiply" />
               </motion.div>
               <motion.div className="absolute -top-[70%] left-[20%] w-[62%]" initial={{ x: -260, y: -80, opacity: 0 }} animate={{ x: 0, y: 0, opacity: 1 }} transition={{ delay: 1.6, duration: 0.7 }}>
@@ -101,7 +101,13 @@ function Workshop() {
   const restyle = async (style: "funnier" | "sweeter") => setMessage(await localWriter.restyle(message, style));
   const send = () => {
     const made = actions.sendGift({ kind, tone, title: title.trim() || "A Little Surprise", message: message.trim(), design, wrap });
-    if (made) { play("paper"); setFlying(true); setSent(made); window.scrollTo({ top: 0 }); }
+    if (made) {
+      // Sleigh bells as it leaves; the postmark thump is timed to land with the stamp in the animation.
+      play("sleigh");
+      if (!calm) play("stamp", 1.25);
+      setFlying(true); setSent(made);
+      window.scrollTo({ top: 0 });
+    }
   };
   const canNext = step !== 2 || message.trim().length > 0;
 
@@ -135,7 +141,7 @@ function Workshop() {
         <section className="min-w-0">
           {step === 0 ? (
             <Pane title="What are you sending?">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-sfx="paper">
                 {KINDS.map((k) => (
                   <button key={k.id} type="button" aria-pressed={kind === k.id} className="chip flex flex-col items-center gap-1 p-3 text-center" onClick={() => { setKind(k.id); if (k.id === "surprise") { setTone(pick(TONES).id); setDesign((d) => ({ ...d, template: pick(TEMPLATES.filter((t) => !locked(t.unlock))).id, paper: pick(PAPERS).id })); } }}>
                     <Art name={k.art} className="w-16" />
@@ -202,8 +208,8 @@ function Workshop() {
                 <button type="button" aria-pressed={design.font === "hand"} className="chip font-hand text-xl" onClick={() => setDesign({ ...design, font: "hand" })}>Handwritten</button>
                 <button type="button" aria-pressed={design.font === "type"} className="chip font-type text-sm" onClick={() => setDesign({ ...design, font: "type" })}>Typewriter</button>
               </Picker>
-              <Picker label="Postage stamp">
-                {POSTAGE.map((s) => <button key={s.id} type="button" aria-pressed={design.stamp === s.id} aria-label={s.label} className="chip p-1" onClick={() => { setDesign({ ...design, stamp: s.id }); play("stamp"); }}><Art name={s.id} className="w-12" /></button>)}
+              <Picker label="Postage stamp" sfx="stamp">
+                {POSTAGE.map((s) => <button key={s.id} type="button" aria-pressed={design.stamp === s.id} aria-label={s.label} className="chip p-1" onClick={() => setDesign({ ...design, stamp: s.id })}><Art name={s.id} className="w-12" /></button>)}
               </Picker>
               <Picker label="Stickers (up to four)">
                 {STICKERS.map((s) => {
@@ -219,13 +225,13 @@ function Workshop() {
                 <GiftBox wrap={wrap} className="anim-jiggle mx-auto h-52 w-44" />
                 <div>
                   <Picker label="Wrapping paper">
-                    {WRAP_PAPERS.map((p) => <button key={p.id} type="button" disabled={locked(p.unlock)} aria-pressed={wrap.paper === p.id} className="chip text-sm disabled:cursor-not-allowed disabled:opacity-40" onClick={() => { setWrap({ ...wrap, paper: p.id }); play("paper"); }}>{locked(p.unlock) ? `${p.label} (locked: ${stampName(p.unlock)})` : p.label}</button>)}
+                    {WRAP_PAPERS.map((p) => <button key={p.id} type="button" disabled={locked(p.unlock)} aria-pressed={wrap.paper === p.id} className="chip text-sm disabled:cursor-not-allowed disabled:opacity-40" onClick={() => setWrap({ ...wrap, paper: p.id })}>{locked(p.unlock) ? `${p.label} (locked: ${stampName(p.unlock)})` : p.label}</button>)}
                   </Picker>
                   <Picker label="Ribbon">
-                    {RIBBONS.map((r) => <button key={r.id} type="button" aria-pressed={wrap.ribbon === r.id} aria-label={`${r.label} ribbon`} title={r.label} className="chip h-10 w-10 p-0" style={{ background: r.color }} onClick={() => { setWrap({ ...wrap, ribbon: r.id }); play("ribbon"); }} />)}
+                    {RIBBONS.map((r) => <button key={r.id} type="button" aria-pressed={wrap.ribbon === r.id} aria-label={`${r.label} ribbon`} title={r.label} className="chip h-10 w-10 p-0" style={{ background: r.color }} onClick={() => setWrap({ ...wrap, ribbon: r.id })} />)}
                   </Picker>
-                  <Picker label="Wax seal">
-                    {SEALS.map((s) => <button key={s.id} type="button" aria-pressed={wrap.seal === s.id} aria-label={s.label} title={s.label} className="chip h-10 w-10 rounded-full p-0" style={{ background: s.color }} onClick={() => { setWrap({ ...wrap, seal: s.id }); play("stamp"); }} />)}
+                  <Picker label="Wax seal" sfx="stamp">
+                    {SEALS.map((s) => <button key={s.id} type="button" aria-pressed={wrap.seal === s.id} aria-label={s.label} title={s.label} className="chip h-10 w-10 rounded-full p-0" style={{ background: s.color }} onClick={() => setWrap({ ...wrap, seal: s.id })} />)}
                   </Picker>
                   <Picker label="Sticker">
                     <button type="button" aria-pressed={!wrap.sticker} className="chip text-sm" onClick={() => setWrap({ ...wrap, sticker: null })}>None</button>
@@ -257,7 +263,7 @@ function Workshop() {
           <div className="mt-6 flex items-center justify-between">
             <button type="button" className="link-ink" onClick={() => setStep(step - 1)} disabled={step === 0} hidden={step === 0}>Back</button>
             <span />
-            {step < 5 ? <button type="button" className="btn btn-red" disabled={!canNext} onClick={() => { setStep(step + 1); play("paper"); }}>{step === 4 ? "Preview my gift" : "Next"}</button> : null}
+            {step < 5 ? <button type="button" className="btn btn-red" disabled={!canNext} onClick={() => setStep(step + 1)}>{step === 4 ? "Preview my gift" : "Next"}</button> : null}
           </div>
         </section>
 
@@ -285,9 +291,10 @@ function Pane({ title, children }: { title: string; children: React.ReactNode })
     </motion.div>
   );
 }
-function Picker({ label, children }: { label: string; children: React.ReactNode }) {
+/** A row of choices. Picking a card or wrapping makes a paper sound; stamps and seals make a stamp tap. */
+function Picker({ label, children, sfx = "paper" }: { label: string; children: React.ReactNode; sfx?: "paper" | "stamp" }) {
   return (
-    <fieldset className="mb-4">
+    <fieldset className="mb-4" data-sfx={sfx}>
       <legend className="type-label mb-1.5">{label}</legend>
       <div className="flex flex-wrap gap-2">{children}</div>
     </fieldset>

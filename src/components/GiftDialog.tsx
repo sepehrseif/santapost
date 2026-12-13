@@ -65,7 +65,7 @@ export function GiftDialog({ gift, onClose }: { gift: Gift | null; onClose: () =
                   <p className="type-label mb-2">How did it land?</p>
                   <div className="flex flex-wrap gap-2">
                     {REACTIONS.map((r) => (
-                      <button key={r} type="button" className="chip text-sm" aria-pressed={gift.reactions.includes(r)} onClick={() => { actions.react(gift.id, r); play("bell"); }}>{r}</button>
+                      <button key={r} type="button" className="chip text-sm" aria-pressed={gift.reactions.includes(r)} onClick={() => actions.react(gift.id, r)}>{r}</button>
                     ))}
                   </div>
                 </div>

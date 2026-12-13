@@ -2,9 +2,9 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Art } from "@/components/Art";
 import { Envelope } from "@/components/Envelope";
 import { Logo, SoundToggle, useClubChores } from "@/components/Shell";
+import { MusicCredits } from "@/components/SoundPanel";
 import { BRAND } from "@/content/christmas";
 import { actions, useGame } from "@/game/store";
-import { play } from "@/lib/sound";
 import { useReady } from "@/lib/use-ready";
 
 export const Route = createFileRoute("/")({
@@ -29,13 +29,11 @@ function Home() {
   const returning = ready && g.welcomeClaimed;
 
   const start = () => {
-    play("paper");
     if (returning) return void navigate({ to: "/tree" });
     actions.startPlayer();
     void navigate({ to: "/welcome" });
   };
   const demo = () => {
-    play("paper");
     actions.startDemo();
     void navigate({ to: returning ? "/tree" : "/welcome" });
   };
@@ -96,6 +94,10 @@ function Home() {
           </button>
         </section>
       </main>
+
+      <footer className="type-label text-muted-foreground relative z-10 pb-2 text-right">
+        <MusicCredits />
+      </footer>
 
       <div className="anim-stroll pointer-events-none absolute bottom-1 left-0 z-0 w-16 sm:w-20" aria-hidden="true">
         <Art name="pip" className="anim-hop w-full" />

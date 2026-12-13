@@ -9,7 +9,6 @@ import { Tree } from "@/components/Tree";
 import { Unwrap } from "@/components/Unwrap";
 import { actions, useGame } from "@/game/store";
 import type { Gift } from "@/game/types";
-import { play } from "@/lib/sound";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/tree")({
@@ -36,7 +35,7 @@ function TreePage() {
         <Tree gifts={g.gifts} justHung={g.justHung} onPick={(x) => setPicked(x.id)} />
         <div className="relative -mt-[9%] flex min-h-28 flex-wrap items-end justify-center gap-2">
           {waiting.map((x, i) => (
-            <button key={x.id} type="button" onClick={() => { play("bell"); setOpening(x); }} className="group text-center" aria-label={`Unopened present${x.source === "welcome" ? " from Santa" : ""}. Unwrap it.`}>
+            <button key={x.id} type="button" onClick={() => setOpening(x)} className="group text-center" aria-label={`Unopened present${x.source === "welcome" ? " from Santa" : ""}. Unwrap it.`}>
               <GiftBox wrap={x.wrap} className={`h-32 w-28 transition-transform group-hover:-translate-y-2 sm:h-40 sm:w-32 ${i % 2 ? "anim-hop" : "anim-jiggle"}`} />
               <span className="font-hand bg-background/90 -mt-1 block text-xl">{x.wrap.tag || "Open me"}</span>
             </button>

@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { ORNAMENT_LABELS } from "@/content/christmas";
 import { actions } from "@/game/store";
 import type { Gift } from "@/game/types";
+import { play } from "@/lib/sound";
 import { Art } from "./Art";
 
 /** The painted tree with every unwrapped gift hanging on it as an ornament. */
@@ -27,7 +28,8 @@ export function Tree({ gifts, justHung, onPick }: { gifts: Gift[]; justHung: str
             if (r) actions.moveOrnament(g.id, { x: clamp(((info.point.x - r.left - window.scrollX) / r.width) * 100, 8, 92), y: clamp(((info.point.y - r.top - window.scrollY) / r.height) * 100 - 4, 10, 84) });
             window.setTimeout(() => { dragged.current = false; }, 50);
           }}
-          onClick={() => { if (!dragged.current) onPick(g); }}
+          data-sfx="none"
+          onClick={() => { if (!dragged.current) { play("ornament"); onPick(g); } }}
           aria-label={`${ORNAMENT_LABELS[g.ornament] ?? "Ornament"}: ${g.title}, from ${g.fromName}. Open postcard.`}
           className="absolute w-[15%] -translate-x-1/2 cursor-grab touch-none active:cursor-grabbing"
           style={{ left: `${g.pos?.x ?? 50}%`, top: `${g.pos?.y ?? 50}%` }}

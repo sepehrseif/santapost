@@ -95,7 +95,18 @@ export interface GameState {
   notices: Notice[];
   clubs: Club[];
   stamps: Record<string, string>;
-  settings: { sound: boolean; calm: boolean; emailAlerts: boolean };
+  settings: {
+    /** Master switch. Off until the player turns sound on. */
+    sound: boolean;
+    music: boolean;
+    sfx: boolean;
+    /** 0 to 1 */
+    musicVolume: number;
+    /** 0 to 1 */
+    sfxVolume: number;
+    calm: boolean;
+    emailAlerts: boolean;
+  };
   exchange: "idle" | "waiting";
   assignment: Recipient | null;
   pending: Pending[];

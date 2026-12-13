@@ -6,6 +6,7 @@ import { Envelope, WaxSeal } from "@/components/Envelope";
 import { Logo, Says, SoundToggle, useClubChores } from "@/components/Shell";
 import { AVATARS, QUESTIONS, SANTA_LETTER } from "@/content/christmas";
 import { actions, useGame } from "@/game/store";
+import { duckMusic } from "@/lib/audio";
 import { play } from "@/lib/sound";
 import { seo } from "@/lib/seo";
 import { useCalm, useReady } from "@/lib/use-ready";
@@ -29,12 +30,15 @@ function Welcome() {
     if (ready && g.mode === "none") actions.startPlayer();
   }, [ready, g.mode]);
 
+  // The music steps back while Santa's letter is on the table, and returns afterwards.
+  const reading = step !== "persona";
+  useEffect(() => (reading ? duckMusic() : undefined), [reading]);
+
   const finish = () => {
     actions.claimWelcome();
     void navigate({ to: "/tree" });
   };
   const findGift = () => {
-    play("bell");
     if (g.player) finish();
     else setStep("persona");
   };
@@ -53,7 +57,7 @@ function Welcome() {
                 to={g.player?.name ?? "You (yes, you)"}
                 className="w-full"
                 seal={
-                  <button type="button" autoFocus onClick={() => { play("paper"); actions.seeWelcome(); setStep("letter"); }} className="anim-jiggle block w-full rounded-full" aria-label="Break the red wax seal and open Santa’s letter">
+                  <button type="button" autoFocus onClick={() => { play("envelope"); actions.seeWelcome(); setStep("letter"); }} className="anim-jiggle block w-full rounded-full" aria-label="Break the red wax seal and open Santa’s letter">
                     <WaxSeal />
                   </button>
                 }
@@ -106,7 +110,6 @@ function Persona({ onDone }: { onDone: () => void }) {
     onDone();
   };
   const answer = (value: string | null) => {
-    play("pencil");
     const a = value && q ? { ...answers, [q.id]: value } : answers;
     setAnswers(a);
     setOwn("");

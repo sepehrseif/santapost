@@ -16,7 +16,7 @@ export const initialState: GameState = {
   notices: [],
   clubs: [],
   stamps: {},
-  settings: { sound: false, calm: false, emailAlerts: false },
+  settings: { sound: false, music: true, sfx: true, musicVolume: 0.4, sfxVolume: 0.7, calm: false, emailAlerts: false },
   exchange: "idle",
   assignment: null,
   pending: [],
@@ -34,7 +34,11 @@ function load() {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...initialState, ...(JSON.parse(raw) as Partial<GameState>) };
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<GameState>;
+      // Settings merge key by key so progress saved before a setting existed still gets its default.
+      state = { ...initialState, ...saved, settings: { ...initialState.settings, ...saved.settings } };
+    }
   } catch {
     state = initialState;
   }
@@ -208,7 +212,7 @@ export const actions = {
   readNotices() {
     set((s) => (s.notices.some((n) => !n.read) ? { ...s, notices: s.notices.map((n) => ({ ...n, read: true })) } : s));
   },
-  setSetting(key: keyof GameState["settings"], value: boolean) {
+  setSetting<K extends keyof GameState["settings"]>(key: K, value: GameState["settings"][K]) {
     set((s) => ({ ...s, settings: { ...s.settings, [key]: value } }));
   },
   setExchange(v: GameState["exchange"]) {

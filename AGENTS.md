@@ -39,3 +39,7 @@ use the editor.
 - Colors, fonts and motion utilities are tokens in `src/styles.css`; components use them, not raw color classes. Why: one palette swap re-skins everything.
 - Postcard text sizes use `cqw` units inside an `@container`. Why: the same card renders at any size and in the PNG export.
 - Saved progress is read after mount (`useReady`), never during server render. Why: avoids hydration mismatches.
+
+- All sound goes through one shared engine: music and buses in `src/lib/audio.ts`, effects via `play()` in `src/lib/sound.ts`, on/off and loudness rules as pure functions in `src/game/sound-rules.ts`; never create another `Audio` or `AudioContext`. Why: one player means no overlap or restarts between pages.
+- Ordinary buttons get their click from the global listener in `AudioHost`; a special sound is either a `play()` call in the handler or a `data-sfx` attribute on the button or a parent. Why: no stacked sounds, and new buttons need no wiring.
+- Every audio file is listed with source, licence and edits in `src/content/audio-credits.ts` and the README's "Audio sources". Why: attribution is a licence requirement.

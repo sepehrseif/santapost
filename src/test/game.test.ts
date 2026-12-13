@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { matchRound } from "@/game/matching";
 import { earnedStamps, initialState } from "@/game/store";
+import { allowSfx, DUCK, MAX_VOICES, musicGain, sfxGain, wantsMusic, wantsSfx } from "@/game/sound-rules";
 import type { Gift } from "@/game/types";
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i}`);
@@ -56,5 +57,41 @@ describe("Collectible stamps", () => {
     expect(earnedStamps({ ...initialState, gifts: four })).not.toContain("smiles");
     expect(earnedStamps({ ...initialState, gifts: [...four, gift({ direction: "out" })] })).toContain("smiles");
     expect(earnedStamps({ ...initialState, gifts: [gift({ thankYou: "Thanks!" })] })).toContain("elf");
+  });
+});
+
+describe("Sound rules", () => {
+  const first = initialState.settings;
+  const on = { ...first, sound: true };
+  it("starts silent for first-time visitors", () => {
+    expect(wantsMusic(first, false)).toBe(false);
+    expect(wantsSfx(first)).toBe(false);
+    expect(sfxGain(first)).toBe(0);
+  });
+  it("plays music once sound is turned on, at a quiet background level", () => {
+    expect(wantsMusic(on, false)).toBe(true);
+    expect(musicGain(on, false)).toBeGreaterThan(0);
+    expect(musicGain(on, false)).toBeLessThan(0.35);
+  });
+  it("pauses music while the tab is hidden", () => {
+    expect(wantsMusic(on, true)).toBe(false);
+  });
+  it("lets music and effects be switched off separately, and mute all silences both", () => {
+    expect(wantsMusic({ ...on, music: false }, false)).toBe(false);
+    expect(wantsSfx({ ...on, music: false })).toBe(true);
+    expect(wantsSfx({ ...on, sfx: false })).toBe(false);
+    expect(wantsMusic({ ...on, sfx: false }, false)).toBe(true);
+    const muted = { ...on, sound: false };
+    expect(wantsMusic(muted, false) || wantsSfx(muted)).toBe(false);
+  });
+  it("lowers the music during special moments and restores the same volume after", () => {
+    expect(musicGain(on, true)).toBeCloseTo(musicGain(on, false) * DUCK);
+    expect(musicGain(on, true)).toBeLessThan(musicGain(on, false));
+  });
+  it("stops rapid taps from piling up", () => {
+    expect(allowSfx("click", undefined, 1000, 0)).toBe(true);
+    expect(allowSfx("click", 1000, 1020, 0)).toBe(false);
+    expect(allowSfx("click", 1000, 1200, 0)).toBe(true);
+    expect(allowSfx("chime", undefined, 1000, MAX_VOICES)).toBe(false);
   });
 });

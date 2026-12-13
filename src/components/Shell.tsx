@@ -5,6 +5,7 @@ import { actions, useGame } from "@/game/store";
 import { play } from "@/lib/sound";
 import { useReady } from "@/lib/use-ready";
 import { Art } from "./Art";
+import { MusicCredits, SoundToggle } from "./SoundPanel";
 
 export function Logo({ small = false }: { small?: boolean }) {
   return (
@@ -15,15 +16,7 @@ export function Logo({ small = false }: { small?: boolean }) {
   );
 }
 
-export function SoundToggle() {
-  const on = useGame().settings.sound;
-  return (
-    <button type="button" role="switch" aria-checked={on} onClick={() => { actions.setSetting("sound", !on); if (!on) setTimeout(() => play("bell"), 30); }} className="group flex items-center gap-1.5 text-sm font-medium">
-      <Art name="obj-bell" className={`w-8 ${on ? "anim-jiggle" : "opacity-60 grayscale"}`} />
-      <span className="link-ink">Sound {on ? "on" : "off"}</span>
-    </button>
-  );
-}
+export { SoundToggle };
 
 const NAV = [
   { to: "/tree", label: "My Tree", art: "tree" },
@@ -51,7 +44,8 @@ export function useClubChores() {
     if (!newest) return;
     if (seen.current && seen.current !== newest.id && Date.now() - new Date(newest.at).getTime() < 4000) {
       toast(newest.text);
-      play("bell");
+      // A gift arriving gets its own recognisable chime; other news gets a single bell.
+      play(newest.kind === "gift" ? "chime" : "bell");
     }
     seen.current = newest.id;
   }, [newest]);
@@ -89,7 +83,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <main className="flex-1 py-6 sm:py-8">{children}</main>
       <footer className="type-label text-muted-foreground flex flex-wrap justify-between gap-2 py-5">
         <span>Santa’s Surprise Club · progress is kept on this device</span>
-        <Link to="/how-it-works" className="hover:text-primary">How it works</Link>
+        <span className="flex flex-wrap gap-x-4 gap-y-1">
+          <MusicCredits />
+          <Link to="/how-it-works" className="hover:text-primary">How it works</Link>
+        </span>
       </footer>
     </div>
   );
