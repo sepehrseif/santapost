@@ -433,3 +433,5 @@ export const TRANSITION_COPY = {
   retry: "Your present is safe. Please try opening your tree again.",
   unwrapping: "A little Christmas magic is on its way…",
 };
+
+export const SOUND_MUTED_COPY = "Everything is quiet. Turn sound on whenever you like.";
