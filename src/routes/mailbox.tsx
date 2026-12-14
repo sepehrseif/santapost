@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Art } from "@/components/Art";
+import { AccountPost } from "@/components/club/AccountPost";
 import { NeedsPlayer, Shell } from "@/components/Shell";
 import { MAILBOX } from "@/content/christmas";
 import { actions, useGame } from "@/game/store";
@@ -9,7 +10,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/mailbox")({
   head: () => seo("Magical Mailbox", "Incoming gifts, thank-you notes, reactions and invitations, delivered by the Post Bird."),
-  component: () => <Shell><NeedsPlayer><Mailbox /></NeedsPlayer></Shell>,
+  component: () => <Shell><AccountPost /><NeedsPlayer><Mailbox /></NeedsPlayer></Shell>,
 });
 
 const TILT = ["-rotate-1", "rotate-[0.6deg]", "-rotate-[0.4deg]", "rotate-1"];

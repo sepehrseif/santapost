@@ -10,20 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClubsRouteImport } from './routes/clubs'
 import { Route as ExchangeRouteImport } from './routes/exchange'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as MailboxRouteImport } from './routes/mailbox'
+import { Route as PassportRouteImport } from './routes/passport'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScrapbookRouteImport } from './routes/scrapbook'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StampsRouteImport } from './routes/stamps'
 import { Route as TreeRouteImport } from './routes/tree'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WorkshopRouteImport } from './routes/workshop'
+import { Route as ClubsClubIdRouteImport } from './routes/clubs_.$clubId'
+import { Route as ClubsNewRouteImport } from './routes/clubs_.new'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClubsRoute = ClubsRouteImport.update({
@@ -44,6 +55,16 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
 const MailboxRoute = MailboxRouteImport.update({
   id: '/mailbox',
   path: '/mailbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PassportRoute = PassportRouteImport.update({
+  id: '/passport',
+  path: '/passport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScrapbookRoute = ScrapbookRouteImport.update({
@@ -76,101 +97,158 @@ const WorkshopRoute = WorkshopRouteImport.update({
   path: '/workshop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClubsClubIdRoute = ClubsClubIdRouteImport.update({
+  id: '/clubs_/$clubId',
+  path: '/clubs/$clubId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsNewRoute = ClubsNewRouteImport.update({
+  id: '/clubs_/new',
+  path: '/clubs/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
   '/exchange': typeof ExchangeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
+  '/passport': typeof PassportRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
+  '/clubs/$clubId': typeof ClubsClubIdRoute
+  '/clubs/new': typeof ClubsNewRoute
+  '/invite/$token': typeof InviteTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
   '/exchange': typeof ExchangeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
+  '/passport': typeof PassportRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
+  '/clubs/$clubId': typeof ClubsClubIdRoute
+  '/clubs/new': typeof ClubsNewRoute
+  '/invite/$token': typeof InviteTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
   '/exchange': typeof ExchangeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
+  '/passport': typeof PassportRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
+  '/clubs_/$clubId': typeof ClubsClubIdRoute
+  '/clubs_/new': typeof ClubsNewRoute
+  '/invite/$token': typeof InviteTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/clubs'
     | '/exchange'
     | '/how-it-works'
     | '/mailbox'
+    | '/passport'
+    | '/reset-password'
     | '/scrapbook'
     | '/settings'
     | '/stamps'
     | '/tree'
     | '/welcome'
     | '/workshop'
+    | '/clubs/$clubId'
+    | '/clubs/new'
+    | '/invite/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/clubs'
     | '/exchange'
     | '/how-it-works'
     | '/mailbox'
+    | '/passport'
+    | '/reset-password'
     | '/scrapbook'
     | '/settings'
     | '/stamps'
     | '/tree'
     | '/welcome'
     | '/workshop'
+    | '/clubs/$clubId'
+    | '/clubs/new'
+    | '/invite/$token'
   id:
     | '__root__'
     | '/'
+    | '/auth'
     | '/clubs'
     | '/exchange'
     | '/how-it-works'
     | '/mailbox'
+    | '/passport'
+    | '/reset-password'
     | '/scrapbook'
     | '/settings'
     | '/stamps'
     | '/tree'
     | '/welcome'
     | '/workshop'
+    | '/clubs_/$clubId'
+    | '/clubs_/new'
+    | '/invite/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   ClubsRoute: typeof ClubsRoute
   ExchangeRoute: typeof ExchangeRoute
   HowItWorksRoute: typeof HowItWorksRoute
   MailboxRoute: typeof MailboxRoute
+  PassportRoute: typeof PassportRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ScrapbookRoute: typeof ScrapbookRoute
   SettingsRoute: typeof SettingsRoute
   StampsRoute: typeof StampsRoute
   TreeRoute: typeof TreeRoute
   WelcomeRoute: typeof WelcomeRoute
   WorkshopRoute: typeof WorkshopRoute
+  ClubsClubIdRoute: typeof ClubsClubIdRoute
+  ClubsNewRoute: typeof ClubsNewRoute
+  InviteTokenRoute: typeof InviteTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -180,6 +258,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clubs': {
@@ -208,6 +293,20 @@ declare module '@tanstack/react-router' {
       path: '/mailbox'
       fullPath: '/mailbox'
       preLoaderRoute: typeof MailboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passport': {
+      id: '/passport'
+      path: '/passport'
+      fullPath: '/passport'
+      preLoaderRoute: typeof PassportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scrapbook': {
@@ -252,21 +351,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkshopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clubs_/$clubId': {
+      id: '/clubs_/$clubId'
+      path: '/clubs/$clubId'
+      fullPath: '/clubs/$clubId'
+      preLoaderRoute: typeof ClubsClubIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs_/new': {
+      id: '/clubs_/new'
+      path: '/clubs/new'
+      fullPath: '/clubs/new'
+      preLoaderRoute: typeof ClubsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   ClubsRoute: ClubsRoute,
   ExchangeRoute: ExchangeRoute,
   HowItWorksRoute: HowItWorksRoute,
   MailboxRoute: MailboxRoute,
+  PassportRoute: PassportRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ScrapbookRoute: ScrapbookRoute,
   SettingsRoute: SettingsRoute,
   StampsRoute: StampsRoute,
   TreeRoute: TreeRoute,
   WelcomeRoute: WelcomeRoute,
   WorkshopRoute: WorkshopRoute,
+  ClubsClubIdRoute: ClubsClubIdRoute,
+  ClubsNewRoute: ClubsNewRoute,
+  InviteTokenRoute: InviteTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

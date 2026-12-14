@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { AccountSection } from "@/components/Account";
 import { Art } from "@/components/Art";
 import { Shell } from "@/components/Shell";
 import { AVATARS } from "@/content/christmas";
@@ -40,7 +41,7 @@ function Settings() {
         ))}
         <label className="paper-sheet flex items-center gap-4 p-4 opacity-70">
           <input type="checkbox" className="h-6 w-6" disabled checked={false} readOnly />
-          <span><span className="font-display block text-xl font-bold">Email alerts</span><span className="text-sm">Not available yet. This version never sends email.</span></span>
+          <span><span className="font-display block text-xl font-bold">Email alerts</span><span className="text-sm">Not available yet. The club does not send its own emails so far; the only email you get is the one that confirms your account.</span></span>
         </label>
       </section>
 
@@ -56,10 +57,7 @@ function Settings() {
         </form>
       ) : null}
 
-      <section id="account" className="mt-10 scroll-mt-6">
-        <h2 className="text-2xl font-black">Sign in and accounts</h2>
-        <p className="mt-2">You do not need an account to play. Your tree, postcards and stamps are saved in this browser on this device. Online accounts, which carry your tree between devices and open the worldwide exchange, are not switched on in this first version.</p>
-      </section>
+      <AccountSection />
 
       <section className="border-ink/25 mt-10 border-t border-dashed pt-6">
         <h2 className="text-2xl font-black">Start over</h2>

@@ -57,3 +57,29 @@ Changes (`bell-click.wav`): shortened to the first 0.5 s with a 0.28 s fade-out,
 **Other sound effects**
 
 Paper, envelope, stamp, sleigh-bell flourish, gift chime, ornament chime, ribbon, paper tear and reveal are synthesized at runtime by `src/lib/sound.ts` with the Web Audio API. No recordings are used for them, so there is nothing to license or attribute. If a recorded effect is added later, list its source, author and licence here and in `src/content/audio-credits.ts`.
+
+## Accounts, clubs and invitations (Phase 1)
+
+The demo still runs entirely in the browser. Real accounts, clubs and invitations use Lovable Cloud.
+
+**Sign-in:** Google, and email with password (email verification on, password reset at `/reset-password`). Sessions persist. Guests can play the whole demo without an account.
+
+**Pages:** `/auth`, `/reset-password`, `/passport` (My Christmas Passport), `/clubs`, `/clubs/new`, `/clubs/$clubId`, `/invite/$token`.
+
+**Database tables** (migrations in `drizzle/migrations/`): `profiles`, `user_preferences`, `clubs`, `club_members`, `invitations`, `notifications`, `email_delivery_logs`. Every table has row-level security; visitors who are not signed in have no access at all.
+
+**Where things live**
+- `src/lib/club-rules.ts`: pure rules (invitation state, joining, email match, time zones), tested in `src/test/club-rules.test.ts`.
+- `src/lib/club-schemas.ts`: input validation shared by forms and server.
+- `src/lib/clubs.functions.ts`, `src/lib/invitations.functions.ts`: server functions for every write. `src/lib/clubs.server.ts`: privileged helpers, server only.
+- `src/services/account.ts`: browser reads under row-level security.
+- `src/lib/session.ts`, `src/components/Account.tsx`: who is signed in, sign-out, the Sign In control.
+- `src/components/club/`: club form, invitation composer and letter, account post, practice (demo) houses.
+- `src/content/club.ts`: all copy for these features.
+
+**Invitation links** look like `/invite/open#<secret>`. Only a hash of the secret is stored, links expire after 21 days and can be revoked or replaced.
+
+**Email:** account verification and password-reset emails are sent by Lovable Cloud's built-in sender. Invitation, acceptance and welcome emails are not built yet: they need a sender domain the owner controls (More → Emails). Until then invitations are shared by link, and nothing in the app claims an email was sent.
+
+**Working through GitHub:** change the database only by asking Lovable (never edit `drizzle/` or `supabase/` by hand), keep secrets out of the repo, and run `bunx vitest run` before pushing. `.env` holds only public values and must stay committed.
+

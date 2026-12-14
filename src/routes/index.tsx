@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { AccountLink } from "@/components/Account";
 import { Art } from "@/components/Art";
 import { Envelope } from "@/components/Envelope";
 import { Logo, SoundToggle, useClubChores } from "@/components/Shell";
@@ -45,7 +46,7 @@ function Home() {
         <nav aria-label="Main" className="flex items-center gap-4 text-sm sm:gap-6">
           <Link to="/how-it-works" className="link-ink hidden sm:inline">How It Works</Link>
           <SoundToggle />
-          <Link to="/settings" hash="account" className="link-ink">Sign In</Link>
+          <AccountLink />
         </nav>
       </header>
 

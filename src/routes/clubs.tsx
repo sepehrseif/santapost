@@ -1,128 +1,146 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
+import { SignInNeeded } from "@/components/Account";
 import { Art } from "@/components/Art";
-import { NeedsPlayer, Says, Shell } from "@/components/Shell";
-import { STICKERS } from "@/content/christmas";
-import { actions, useGame } from "@/game/store";
-import type { Club } from "@/game/types";
+import { PracticeClubs } from "@/components/club/PracticeClubs";
+import { Says, Shell } from "@/components/Shell";
+import { STATUS_LABELS, trouble } from "@/content/club";
+import { useGame } from "@/game/store";
+import { normaliseCode } from "@/lib/club-rules";
+import { joinClub } from "@/lib/clubs.functions";
 import { play } from "@/lib/sound";
 import { seo } from "@/lib/seo";
+import { useSession } from "@/lib/session";
+import { useReady } from "@/lib/use-ready";
+import { myClubsQuery } from "@/services/account";
 
 export const Route = createFileRoute("/clubs")({
-  head: () => seo("Friends Clubs", "Start a private Secret Santa house for friends, family or coworkers with a room code and an invitation link."),
-  component: () => <Shell><NeedsPlayer><Clubs /></NeedsPlayer></Shell>,
+  validateSearch: (s: Record<string, unknown>): { code?: string } => {
+    const code = typeof s["code"] === "string" ? normaliseCode(s["code"]) : "";
+    return code ? { code } : {};
+  },
+  head: () => seo("Friends Clubs", "Start a private Secret Santa house for friends, family or coworkers, and invite each person with their own Christmas letter."),
+  component: () => <Shell><Clubs /></Shell>,
 });
 
 function Clubs() {
-  const g = useGame();
-  const [name, setName] = useState("");
-  const [emblem, setEmblem] = useState("dec-wreath");
-  const [code, setCode] = useState("");
-  const [joinMsg, setJoinMsg] = useState<string | null>(null);
-
-  const join = (e: React.FormEvent) => {
-    e.preventDefault();
-    const c = g.clubs.find((x) => x.code === code.trim().toUpperCase());
-    setJoinMsg(c ? `You are already in ${c.name}. It is listed below.` : "That house is not on this device. Joining a friend’s club from another device arrives once online accounts are switched on.");
-  };
-
+  const { ready, user } = useSession();
+  const search = Route.useSearch();
+  const here = search.code ? `/clubs?code=${search.code}` : "/clubs";
+  const hasGame = useGame().mode !== "none";
+  const mounted = useReady();
   return (
     <div>
       <div className="grid items-end gap-6 md:grid-cols-[1fr_14rem]">
         <div>
           <p className="type-label text-orange">Private Secret Santa</p>
           <h1 className="text-4xl leading-none font-black sm:text-6xl">Friends clubs</h1>
-          <p className="mt-3 max-w-xl">Every club is a little house. The host gets a room code and an invitation link, starts the round, and everyone draws one person in secret.</p>
+          <p className="mt-3 max-w-xl">Every club is a little house. The organizer writes each friend a personal letter, everyone moves in, and names are drawn in secret.</p>
         </div>
         <Art name="house" className="anim-hop mx-auto w-36" />
       </div>
-      <p className="bg-butter type-label mt-4 inline-block px-2 py-1">First version · clubs live on this device, so try a round with demo members</p>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <form className="paper-sheet -rotate-1 p-5" onSubmit={(e) => { e.preventDefault(); actions.createClub(name, emblem); setName(""); play("bell"); }}>
-          <h2 className="text-2xl font-black">Build a new house</h2>
-          <label htmlFor="club" className="type-label mt-3 block">Club name</label>
-          <input id="club" value={name} onChange={(e) => setName(e.target.value)} maxLength={28} placeholder="The Cosy Cabin" className="sketch bg-background font-hand mt-1 w-full px-3 py-1 text-2xl" />
-          <fieldset className="mt-3">
-            <legend className="type-label">Emblem</legend>
-            <div className="mt-1 flex flex-wrap gap-2">
-              {STICKERS.map((s) => <button key={s.id} type="button" aria-pressed={emblem === s.id} aria-label={s.label} className="chip p-1" onClick={() => setEmblem(s.id)}><Art name={s.id} className="h-9 w-9 object-contain" /></button>)}
-            </div>
-          </fieldset>
-          <button className="btn btn-red mt-4">Create my club</button>
-        </form>
-        <form className="paper-sheet rotate-1 p-5" onSubmit={join}>
-          <h2 className="text-2xl font-black">Join with a room code</h2>
-          <label htmlFor="code" className="type-label mt-3 block">Room code</label>
-          <input id="code" value={code} onChange={(e) => setCode(e.target.value)} maxLength={6} placeholder="ABC123" className="sketch bg-background font-type mt-1 w-full px-3 py-2 text-xl tracking-[0.300em] uppercase" />
-          <button className="btn btn-paper mt-4" disabled={code.trim().length < 4}>Knock on the door</button>
-          {joinMsg ? <p role="status" className="mt-3 text-sm">{joinMsg}</p> : null}
-        </form>
+      <div className="mt-8">
+        {!ready ? (
+          <div className="min-h-40" role="status" aria-label="Loading" />
+        ) : user ? (
+          <RealClubs userId={user.id} code={search.code ?? ""} />
+        ) : (
+          <div className="grid items-start gap-6 md:grid-cols-2">
+            <SignInNeeded title="Start a real club with friends" redirect={here}>
+              <p>A real house works across everyone’s devices, so it needs to know who is who. Sign in to build one or to move into a friend’s.</p>
+            </SignInNeeded>
+            <JoinForm code={search.code ?? ""} signedIn={false} />
+          </div>
+        )}
       </div>
 
-      <div className="mt-10 space-y-8">
-        {g.clubs.map((c) => <ClubHouse key={c.id} club={c} />)}
-        {g.clubs.length === 0 ? <Says who="house"><p>No houses yet. Build one and I will keep the lights on.</p></Says> : null}
-      </div>
+      {mounted && (hasGame || !user) ? (
+        <section className="border-ink/25 mt-12 border-t border-dashed pt-7" aria-label="Practice houses">
+          <h2 className="text-3xl font-black">Just practising?</h2>
+          <p className="mt-1 mb-4 max-w-xl text-sm">Try a round with demo members. Nothing here is sent to anyone.</p>
+          {hasGame ? <PracticeClubs /> : <p>Start the demo from the <Link to="/" className="link-ink">front page</Link> to build a practice house.</p>}
+        </section>
+      ) : null}
     </div>
   );
 }
 
-function ClubHouse({ club: c }: { club: Club }) {
-  const g = useGame();
-  const link = typeof window === "undefined" ? "" : `${window.location.origin}/clubs?code=${c.code}`;
-  const mine = c.assignments ? c.members.find((m) => m.id === c.assignments?.["me"]) : null;
-  const iSent = c.sent.includes("me");
-  const ready = c.members.filter((m) => m.ready).length;
-  const copy = async (text: string, what: string) => {
-    try { await navigator.clipboard.writeText(text); toast(`${what} copied.`); } catch { toast(text); }
+function JoinForm({ code: initial, signedIn }: { code: string; signedIn: boolean }) {
+  const [code, setCode] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const join = useServerFn(joinClub);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const tidy = normaliseCode(code);
+    if (!signedIn) return void navigate({ to: "/auth", search: { redirect: `/clubs?code=${tidy}` } });
+    setBusy(true);
+    setProblem(null);
+    try {
+      const result = await join({ data: { code: tidy } });
+      if (!result.ok) return setProblem(trouble(result.code));
+      play("bell");
+      await queryClient.invalidateQueries({ queryKey: ["clubs"] });
+      toast(result.already ? "You already live in this house." : "You’re officially on the nice list.");
+      void navigate({ to: "/clubs/$clubId", params: { clubId: result.clubId } });
+    } catch {
+      setProblem(trouble("error"));
+    } finally {
+      setBusy(false);
+    }
   };
   return (
-    <section className="scallop p-5 sm:p-7" aria-label={c.name}>
-      <div className="flex flex-wrap items-center gap-4">
-        <Art name={c.emblem} className="h-16 w-16 object-contain" />
-        <div className="min-w-0 flex-1 basis-56">
-          <h2 className="text-3xl leading-none font-black">{c.name}</h2>
-          <p className="type-label mt-1">Room code <button type="button" className="bg-background border-ink border px-2 py-0.5 tracking-[0.250em]" onClick={() => copy(c.code, "Room code")}>{c.code}</button> · round {c.round || "not started"} · you are the host</p>
+    <form className="paper-sheet rotate-1 p-5" onSubmit={(e) => void submit(e)}>
+      <h2 className="text-2xl font-black">Join with a club code</h2>
+      <label htmlFor="code" className="type-label mt-3 block">Six letters and numbers</label>
+      <input id="code" value={code} onChange={(e) => setCode(e.target.value)} maxLength={8} placeholder="ABC123" autoCapitalize="characters" autoComplete="off" className="field font-type mt-1 text-xl tracking-[0.300em] uppercase" />
+      <button className="btn btn-paper mt-4" data-sfx="none" disabled={busy || normaliseCode(code).length !== 6}>{busy ? "Knocking..." : "Knock on the door"}</button>
+      {!signedIn ? <p className="mt-3 text-sm">You will be asked to sign in first, then brought straight back here.</p> : null}
+      {problem ? <p role="alert" className="bg-butter/60 border-primary mt-3 border-l-4 px-3 py-2 text-sm">{problem}</p> : null}
+    </form>
+  );
+}
+
+function RealClubs({ userId, code }: { userId: string; code: string }) {
+  const clubs = useQuery(myClubsQuery(userId));
+  return (
+    <div>
+      <div className="grid items-start gap-6 md:grid-cols-2">
+        <div className="paper-sheet -rotate-1 p-5">
+          <h2 className="text-2xl font-black">Build a new house</h2>
+          <p className="mt-2 text-sm">Name it, set the budget and the dates, then write each friend their own letter.</p>
+          <Link to="/clubs/new" className="btn btn-red mt-4">Create a club</Link>
         </div>
-        <button type="button" className="btn btn-paper btn-sm" onClick={() => copy(link, "Invitation link")}>Copy invitation link</button>
+        <JoinForm code={code} signedIn />
       </div>
 
-      <ul className="mt-5 flex flex-wrap gap-4" aria-label="Members">
-        {c.members.map((m) => (
-          <li key={m.id} className="w-20 text-center">
-            <Art name={m.avatar} className="bg-background sketch mx-auto w-16 p-1" />
-            <p className="font-display leading-tight font-bold">{m.id === "me" ? "You" : m.name}</p>
-            <p className="type-label text-muted-foreground">{m.demo ? "demo" : "host"} · {c.assignments ? (c.sent.includes(m.id) ? "sent" : "writing") : m.ready ? "ready" : "not ready"}</p>
-          </li>
-        ))}
+      <h2 className="mt-10 text-3xl font-black">Your houses</h2>
+      {clubs.isPending ? <div className="py-8 text-center" role="status"><Art name="reindeer" className="anim-jiggle mx-auto w-24" /><p className="font-hand mt-2 text-2xl">Sweeping the doorsteps...</p></div> : null}
+      {clubs.isError ? <p role="alert" className="mt-3">{trouble("error")} <button type="button" className="link-ink" onClick={() => void clubs.refetch()}>Try again</button></p> : null}
+      {clubs.data?.length === 0 ? <Says who="house" className="mt-4"><p>No houses yet. Build one, or knock on a friend’s door with their code.</p></Says> : null}
+      <ul className="mt-5 space-y-5">
+        {(clubs.data ?? []).map((c, i) => {
+          const members = c.club_members.filter((m) => m.membership_status === "active").length;
+          return (
+            <li key={c.id}>
+              <Link to="/clubs/$clubId" params={{ clubId: c.id }} className={`scallop group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4 transition-transform hover:rotate-0 sm:p-5 ${i % 2 ? "rotate-[0.4deg]" : "-rotate-[0.4deg]"}`}>
+                <Art name={c.emblem} className="h-14 w-14 object-contain transition-transform group-hover:-rotate-6 sm:h-16 sm:w-16" />
+                <span className="min-w-0">
+                  <span className="font-display block truncate text-2xl leading-tight font-black sm:text-3xl">{c.name}</span>
+                  <span className="type-label mt-1 block">{c.organizer_id === userId ? "You organize" : "Member"} · {members} {members === 1 ? "person" : "people"} · {STATUS_LABELS[c.status] ?? c.status}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
-
-      <div className="border-ink/25 mt-5 flex flex-wrap items-center gap-3 border-t border-dashed pt-4">
-        <button type="button" className="btn btn-paper btn-sm" onClick={() => actions.addDemoMember(c.id)} disabled={c.members.length >= 5}>Add a demo member</button>
-        <button type="button" className="btn btn-green btn-sm" disabled={c.members.length < 2 || (!!c.assignments && !iSent)} onClick={() => { actions.startRound(c.id); play("bell"); }}>{c.round ? "Start another round" : `Start the round (${ready} ready)`}</button>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="accent-primary h-4 w-4" checked={c.guessing} onChange={(e) => actions.updateClub(c.id, (x) => ({ ...x, guessing: e.target.checked }))} />
-          Let members guess their sender
-        </label>
-        <button type="button" className="link-ink ml-auto text-sm" onClick={() => { if (window.confirm(`Close ${c.name} for good?`)) actions.removeClub(c.id); }}>Close club</button>
-      </div>
-      {c.members.length < 2 ? <p className="mt-3 text-sm">A round needs two or more members.</p> : null}
-      {c.members.length >= 2 && c.members.length < 4 ? <p className="mt-3 text-sm">Heads up: with fewer than four members it is easy to work out who sent what, so secrecy is limited.</p> : null}
-
-      {c.assignments ? (
-        <div className="bg-background sketch mt-5 p-4">
-          <p className="type-label">Delivery progress · {c.sent.length} of {c.members.length} gifts sent (demo members send automatically)</p>
-          {mine && !iSent && g.assignment?.clubId === c.id ? (
-            <p className="mt-2">Your secret recipient is <strong>{mine.name}</strong>. Only you can see this. <Link to="/workshop" className="btn btn-red btn-sm ml-2">Create their gift</Link></p>
-          ) : iSent ? (
-            <p className="mt-2">Your gift is delivered. Gifts stay private unless the person who received one chooses to share it.</p>
-          ) : (
-            <p className="mt-2">Your recipient was replaced by a newer assignment. Start another round to draw again.</p>
-          )}
-        </div>
-      ) : null}
-    </section>
+    </div>
   );
 }

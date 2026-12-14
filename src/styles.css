@@ -164,6 +164,30 @@
   background: var(--forest);
   color: var(--primary-foreground);
 }
+/* Google's own button colours, required by its branding rules; the shape stays ours. */
+@utility btn-google {
+  background: #ffffff;
+  color: #1f1f1f;
+  border-color: #747775;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  gap: 10px;
+  padding: 0.7rem 12px;
+}
+@utility field {
+  border: 1.5px solid var(--blue-ink);
+  border-radius: var(--wobble-soft);
+  background: var(--background);
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
 @utility btn-sm {
   font-size: 0.9rem;
   padding: 0.5rem 1rem;

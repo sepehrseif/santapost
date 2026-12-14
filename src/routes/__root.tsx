@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { MerryShipmasCounter } from "@/components/Shell";
 import { AudioHost } from "@/components/SoundPanel";
+import { AuthHost } from "@/components/Account";
 
 function NotFoundComponent() {
   return (
@@ -136,6 +137,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <AudioHost />
+      <AuthHost />
       <MerryShipmasCounter />
       <Toaster position="top-center" />
     </QueryClientProvider>

@@ -4,6 +4,10 @@ import { toast } from "sonner";
 import { actions, useGame } from "@/game/store";
 import { play } from "@/lib/sound";
 import { useReady } from "@/lib/use-ready";
+import { useQuery } from "@tanstack/react-query";
+import { useSession } from "@/lib/session";
+import { notificationsQuery } from "@/services/account";
+import { AccountLink } from "./Account";
 import { Art } from "./Art";
 import { MusicCredits, SoundToggle } from "./SoundPanel";
 
@@ -55,14 +59,17 @@ export function Shell({ children }: { children: ReactNode }) {
   const g = useGame();
   const ready = useReady();
   useClubChores();
-  const unread = ready ? g.notices.filter((n) => !n.read).length : 0;
+  const { user } = useSession();
+  const post = useQuery({ ...notificationsQuery(user?.id ?? ""), enabled: !!user });
+  const unread = (ready ? g.notices.filter((n) => !n.read).length : 0) + (user ? (post.data ?? []).filter((n) => !n.read_at).length : 0);
   return (
     <div className="mx-auto flex min-h-svh max-w-6xl flex-col px-4 sm:px-6">
       <header className="flex items-center justify-between gap-3 py-3">
         <Logo small />
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <SoundToggle />
-          <Link to="/settings" className="link-ink text-sm">Settings</Link>
+          <Link to="/settings" className="link-ink hidden text-sm sm:inline">Settings</Link>
+          <AccountLink />
         </div>
       </header>
       <nav aria-label="Club rooms" className="border-ink/20 -mx-4 overflow-x-auto border-y border-dashed px-4 sm:mx-0 sm:px-0">
@@ -82,9 +89,10 @@ export function Shell({ children }: { children: ReactNode }) {
       </nav>
       <main className="flex-1 py-6 sm:py-8">{children}</main>
       <footer className="type-label text-muted-foreground flex flex-wrap justify-between gap-2 py-5">
-        <span>Santa’s Surprise Club · progress is kept on this device</span>
+        <span>Santa’s Surprise Club · your tree and gifts are kept on this device</span>
         <span className="flex flex-wrap gap-x-4 gap-y-1">
           <MusicCredits />
+          <Link to="/settings" className="hover:text-primary">Settings</Link>
           <Link to="/how-it-works" className="hover:text-primary">How it works</Link>
         </span>
       </footer>

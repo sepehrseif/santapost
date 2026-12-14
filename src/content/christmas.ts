@@ -233,7 +233,7 @@ export const MAILBOX = {
   emptyHint: "Send a gift from the workshop and something may come back.",
   fresh: "Just in",
   earlier: "Earlier post",
-  emailNote: "Email alerts are off. Nothing leaves this page in this version.",
+  emailNote: "Email alerts are off. The club does not send its own emails yet.",
   sceneAlt: "A hedgehog standing on a goose posts a letter into a snowy red post box while a robin watches",
   kinds: {
     gift: { label: "Incoming gift", stamp: "st-first-gift" },
