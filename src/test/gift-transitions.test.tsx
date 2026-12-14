@@ -17,15 +17,24 @@ vi.mock("@/components/Shell", () => ({
   Says: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   useClubChores: () => {},
 }));
-const mocks = vi.hoisted(() => ({ navigate: vi.fn(), claim: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  navigate: vi.fn(),
+  claim: vi.fn(),
+  player: { name: "Guest" } as { name: string } | null,
+}));
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (options: unknown) => ({ options }),
   useNavigate: () => mocks.navigate,
   Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
 }));
 vi.mock("@/game/store", () => ({
-  useGame: () => ({ mode: "demo", player: { name: "Guest" }, welcomeClaimed: false }),
-  actions: { claimWelcome: mocks.claim, seeWelcome: vi.fn(), startPlayer: vi.fn() },
+  useGame: () => ({ mode: "demo", player: mocks.player, welcomeClaimed: false }),
+  actions: {
+    claimWelcome: mocks.claim,
+    seeWelcome: vi.fn(),
+    startPlayer: vi.fn(),
+    savePlayer: vi.fn(),
+  },
 }));
 import { Unwrap } from "@/components/Unwrap";
 import { Route } from "@/routes/welcome";
@@ -46,6 +55,7 @@ afterEach(() => {
 beforeEach(() => {
   mocks.navigate.mockReset();
   mocks.claim.mockReset();
+  mocks.player = { name: "Guest" };
 });
 
 describe("gift transitions", () => {
@@ -73,6 +83,27 @@ describe("gift transitions", () => {
     await act(async () => reject(new Error("Offline")));
     expect(screen.getByRole("status")).toHaveTextContent("Please try");
     expect(screen.getByRole("button", { name: "Find My Missing Gift" })).toBeEnabled();
+  });
+
+  it("shows progress and a retry to a new player who has just answered the questions", async () => {
+    mocks.player = null;
+    let reject!: (reason: Error) => void;
+    mocks.navigate.mockImplementation(
+      () =>
+        new Promise((_, no) => {
+          reject = no;
+        }),
+    );
+    render(<Welcome />);
+    fireEvent.click(screen.getByRole("button", { name: /break the red wax seal/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Find My Missing Gift" }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip the questions" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Finding your present");
+    await act(async () => reject(new Error("Offline")));
+    expect(screen.getByRole("status")).toHaveTextContent("Please try");
+    fireEvent.click(screen.getByRole("button", { name: "Find My Missing Gift" }));
+    expect(mocks.claim).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("status")).toHaveTextContent("Finding your present");
   });
 
   it("shows an ornament immediately after the postcard, before hanging it", () => {

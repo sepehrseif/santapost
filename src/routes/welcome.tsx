@@ -156,7 +156,9 @@ function Welcome() {
             </motion.article>
           ) : null}
 
-          {step === "persona" ? <Persona key="persona" onDone={finish} /> : null}
+          {step === "persona" ? (
+            <Persona key="persona" onDone={finish} busy={finding} problem={findError} />
+          ) : null}
         </>
       </main>
       <footer className="pb-5 text-center text-sm">
@@ -170,7 +172,15 @@ function Welcome() {
   );
 }
 
-function Persona({ onDone }: { onDone: () => void }) {
+function Persona({
+  onDone,
+  busy,
+  problem,
+}: {
+  onDone: () => void;
+  busy: boolean;
+  problem: boolean;
+}) {
   const [questions] = useState(() => [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 3));
   const [i, setI] = useState(-1);
   const [name, setName] = useState("");
@@ -197,110 +207,123 @@ function Persona({ onDone }: { onDone: () => void }) {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      {i === -1 ? (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setI(0);
-          }}
-        >
-          <Says>
-            <h1 className="text-2xl font-black">
-              I’m Pip. What should the elves write on your nameplate?
-            </h1>
-          </Says>
-          <label htmlFor="name" className="type-label mt-2 block">
-            Your club name
-          </label>
-          <input
-            id="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            maxLength={20}
-            autoFocus
-            placeholder="Mystery Guest"
-            className="sketch font-hand bg-paper mt-1 w-full px-4 py-2 text-3xl"
-          />
-          <fieldset className="mt-5">
-            <legend className="type-label">Pick a face</legend>
-            <div className="mt-2 grid grid-cols-4 gap-2">
-              {AVATARS.map((a) => (
-                <button
-                  key={a.id}
-                  type="button"
-                  aria-pressed={avatar === a.id}
-                  aria-label={a.label}
-                  onClick={() => setAvatar(a.id)}
-                  className="chip flex justify-center p-2"
-                >
-                  <Art name={a.id} className="w-16" />
+      {/* New players finish here, so progress and retry must show on this step too. */}
+      <div inert={busy} aria-busy={busy} className={busy ? "opacity-60" : ""}>
+        {i === -1 ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setI(0);
+            }}
+          >
+            <Says>
+              <h1 className="text-2xl font-black">
+                I’m Pip. What should the elves write on your nameplate?
+              </h1>
+            </Says>
+            <label htmlFor="name" className="type-label mt-2 block">
+              Your club name
+            </label>
+            <input
+              id="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={20}
+              autoFocus
+              placeholder="Mystery Guest"
+              className="sketch font-hand bg-paper mt-1 w-full px-4 py-2 text-3xl"
+            />
+            <fieldset className="mt-5">
+              <legend className="type-label">Pick a face</legend>
+              <div className="mt-2 grid grid-cols-4 gap-2">
+                {AVATARS.map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    aria-pressed={avatar === a.id}
+                    aria-label={a.label}
+                    onClick={() => setAvatar(a.id)}
+                    className="chip flex justify-center p-2"
+                  >
+                    <Art name={a.id} className="w-16" />
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <button className="btn btn-red">Next: three quick questions</button>
+              <button type="button" className="link-ink text-sm" onClick={() => save({})}>
+                Skip the questions
+              </button>
+            </div>
+          </form>
+        ) : q ? (
+          <div>
+            <p className="type-label text-muted-foreground">
+              Question {i + 1} of {questions.length} · answers stay private
+            </p>
+            <Says>
+              <h1 className="text-2xl font-black">{q.text}</h1>
+            </Says>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {q.options.map((o) => (
+                <button key={o} type="button" className="chip" onClick={() => answer(o)}>
+                  {o}
                 </button>
               ))}
             </div>
-          </fieldset>
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button className="btn btn-red">Next: three quick questions</button>
-            <button type="button" className="link-ink text-sm" onClick={() => save({})}>
-              Skip the questions
-            </button>
-          </div>
-        </form>
-      ) : q ? (
-        <div>
-          <p className="type-label text-muted-foreground">
-            Question {i + 1} of {questions.length} · answers stay private
-          </p>
-          <Says>
-            <h1 className="text-2xl font-black">{q.text}</h1>
-          </Says>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {q.options.map((o) => (
-              <button key={o} type="button" className="chip" onClick={() => answer(o)}>
-                {o}
-              </button>
-            ))}
-          </div>
-          <form
-            className="mt-3 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (own.trim()) answer(own.trim());
-            }}
-          >
-            <label htmlFor="own" className="sr-only">
-              Or write your own answer
-            </label>
-            <input
-              id="own"
-              value={own}
-              onChange={(e) => setOwn(e.target.value)}
-              maxLength={80}
-              placeholder="Or write your own..."
-              className="sketch bg-paper min-w-0 flex-1 px-3 py-2"
-            />
-            <button className="btn btn-paper btn-sm" disabled={!own.trim()}>
-              Add
-            </button>
-          </form>
-          <div className="mt-5 flex flex-wrap gap-5 text-sm">
-            <button
-              type="button"
-              className="link-ink"
-              onClick={() =>
-                answer(q.options[Math.floor(Math.random() * q.options.length)] ?? null)
-              }
+            <form
+              className="mt-3 flex gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (own.trim()) answer(own.trim());
+              }}
             >
-              Surprise me instead
-            </button>
-            <button type="button" className="link-ink" onClick={() => answer(null)}>
-              Skip this one
-            </button>
+              <label htmlFor="own" className="sr-only">
+                Or write your own answer
+              </label>
+              <input
+                id="own"
+                value={own}
+                onChange={(e) => setOwn(e.target.value)}
+                maxLength={80}
+                placeholder="Or write your own..."
+                className="sketch bg-paper min-w-0 flex-1 px-3 py-2"
+              />
+              <button className="btn btn-paper btn-sm" disabled={!own.trim()}>
+                Add
+              </button>
+            </form>
+            <div className="mt-5 flex flex-wrap gap-5 text-sm">
+              <button
+                type="button"
+                className="link-ink"
+                onClick={() =>
+                  answer(q.options[Math.floor(Math.random() * q.options.length)] ?? null)
+                }
+              >
+                Surprise me instead
+              </button>
+              <button type="button" className="link-ink" onClick={() => answer(null)}>
+                Skip this one
+              </button>
+            </div>
+            <p className="text-muted-foreground mt-6 text-xs">
+              Only the gift-suggestion helper reads your answers. Other players never see them.
+            </p>
           </div>
-          <p className="text-muted-foreground mt-6 text-xs">
-            Only the gift-suggestion helper reads your answers. Other players never see them.
-          </p>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <p role="status" className="font-hand text-xl">
+          {problem ? TRANSITION_COPY.retry : busy ? TRANSITION_COPY.finding : ""}
+        </p>
+        {problem && !busy ? (
+          <button type="button" className="btn btn-red" onClick={onDone}>
+            {TRANSITION_COPY.find}
+          </button>
+        ) : null}
+      </div>
     </motion.div>
   );
 }
