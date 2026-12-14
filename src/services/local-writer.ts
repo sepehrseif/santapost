@@ -1,3 +1,4 @@
+/** Provides offline message suggestions for the demo. */
 import type { GiftKind, Tone } from "@/game/types";
 import type { GiftWriter } from "./interfaces";
 

@@ -1,3 +1,4 @@
+/** Displays a decorated invitation letter. */
 import { Art } from "@/components/Art";
 import { PAPERS, SEALS } from "@/content/christmas";
 

@@ -1,3 +1,4 @@
+/** Assigns gift recipients without changing saved state. */
 /**
  * Secret Santa matching. Runs locally for demo and club rounds on this device;
  * production matching must run on the server with the same rules.

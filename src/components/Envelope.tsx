@@ -1,3 +1,4 @@
+/** Draws the envelope and wax seal used for letters. */
 import type { ReactNode } from "react";
 import { Art } from "./Art";
 

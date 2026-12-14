@@ -1,3 +1,4 @@
+/** Keeps local demo progress, saves it, and notifies screens when it changes. */
 import { useSyncExternalStore } from "react";
 import { ACHIEVEMENTS, TEMPLATES, WELCOME_GIFTS } from "@/content/christmas";
 import { DEMO_MEMBERS, DEMO_RECIPIENTS, DEMO_REPLIES } from "@/content/samples";

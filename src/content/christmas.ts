@@ -1,3 +1,4 @@
+/** Stores seasonal text, choices and artwork names used by game screens. */
 /**
  * Everything seasonal lives here (copy, artwork names, options) so the club can
  * later host other celebrations by swapping this file and the palette in styles.css.
@@ -35,41 +36,94 @@ export const QUESTIONS = [
   {
     id: "evening",
     text: "What does your perfect winter evening look like?",
-    options: ["Reading with hot chocolate", "Gaming until midnight", "Cooking something delicious", "Exploring somewhere new", "Hanging out with friends", "Doing absolutely nothing"],
+    options: [
+      "Reading with hot chocolate",
+      "Gaming until midnight",
+      "Cooking something delicious",
+      "Exploring somewhere new",
+      "Hanging out with friends",
+      "Doing absolutely nothing",
+    ],
   },
   {
     id: "smile",
     text: "What kind of surprise would make you smile?",
-    options: ["Something hilarious", "Something meaningful", "Something creative", "Something strange", "Something completely unexpected"],
+    options: [
+      "Something hilarious",
+      "Something meaningful",
+      "Something creative",
+      "Something strange",
+      "Something completely unexpected",
+    ],
   },
   {
     id: "decoration",
     text: "If you were a Christmas decoration, what would you be?",
-    options: ["A mysterious golden star", "A chaotic string of lights", "A cozy candle", "A ridiculous dancing reindeer"],
+    options: [
+      "A mysterious golden star",
+      "A chaotic string of lights",
+      "A cozy candle",
+      "A ridiculous dancing reindeer",
+    ],
   },
   {
     id: "snack",
     text: "Which snack would you leave out for Santa?",
-    options: ["Classic cookies and milk", "Something suspiciously spicy", "A cheese board, obviously", "Whatever is left in the cupboard"],
+    options: [
+      "Classic cookies and milk",
+      "Something suspiciously spicy",
+      "A cheese board, obviously",
+      "Whatever is left in the cupboard",
+    ],
   },
   {
     id: "talent",
     text: "What is your secret winter talent?",
-    options: ["Wrapping gifts beautifully", "Wrapping gifts terribly", "Finding the best blanket", "Starting snowball diplomacy"],
+    options: [
+      "Wrapping gifts beautifully",
+      "Wrapping gifts terribly",
+      "Finding the best blanket",
+      "Starting snowball diplomacy",
+    ],
   },
   {
     id: "song",
     text: "A carol comes on. What do you do?",
-    options: ["Sing every word, loudly", "Hum and pretend I know it", "Start an unplanned dance", "Quietly leave the room"],
+    options: [
+      "Sing every word, loudly",
+      "Hum and pretend I know it",
+      "Start an unplanned dance",
+      "Quietly leave the room",
+    ],
   },
 ];
 
 export const KINDS: { id: GiftKind; label: string; art: string; blurb: string }[] = [
-  { id: "postcard", label: "Funny Christmas postcard", art: "orn-gingerbread", blurb: "A grin in the post." },
+  {
+    id: "postcard",
+    label: "Funny Christmas postcard",
+    art: "orn-gingerbread",
+    blurb: "A grin in the post.",
+  },
   { id: "letter", label: "Heartfelt letter", art: "orn-envelope", blurb: "A few honest words." },
-  { id: "award", label: "Personalized award", art: "orn-star", blurb: "For outstanding something." },
-  { id: "fortune", label: "Mysterious fortune", art: "orn-candle", blurb: "The year ahead, roughly." },
-  { id: "encouragement", label: "Magical encouragement", art: "orn-mitten", blurb: "A tiny push forward." },
+  {
+    id: "award",
+    label: "Personalized award",
+    art: "orn-star",
+    blurb: "For outstanding something.",
+  },
+  {
+    id: "fortune",
+    label: "Mysterious fortune",
+    art: "orn-candle",
+    blurb: "The year ahead, roughly.",
+  },
+  {
+    id: "encouragement",
+    label: "Magical encouragement",
+    art: "orn-mitten",
+    blurb: "A tiny push forward.",
+  },
   { id: "surprise", label: "Random surprise", art: "orn-bauble", blurb: "Let the elves decide." },
 ];
 
@@ -83,14 +137,62 @@ export const TONES: { id: Tone; label: string }[] = [
 ];
 
 export const TEMPLATES = [
-  { id: "house", label: "Snowy Christmas house", art: "card-house", ornament: "orn-cabin", unlock: null },
-  { id: "tree", label: "Dancing Christmas tree", art: "card-tree", ornament: "orn-bauble", unlock: null },
-  { id: "santa", label: "Santa enjoying coffee", art: "card-santa", ornament: "orn-coffee", unlock: null },
-  { id: "animals", label: "Funny Christmas animals", art: "card-animals", ornament: "orn-cat", unlock: null },
-  { id: "aurora", label: "Northern lights", art: "card-aurora", ornament: "orn-star", unlock: "first-gift" },
-  { id: "reindeer", label: "A confused reindeer", art: "card-reindeer", ornament: "orn-gingerbread", unlock: null },
-  { id: "debugger", label: "Christmas developer humor", art: "card-debugger", ornament: "orn-laptop", unlock: null },
-  { id: "postal", label: "Vintage postal illustrations", art: "card-postal", ornament: "orn-bird", unlock: "helper" },
+  {
+    id: "house",
+    label: "Snowy Christmas house",
+    art: "card-house",
+    ornament: "orn-cabin",
+    unlock: null,
+  },
+  {
+    id: "tree",
+    label: "Dancing Christmas tree",
+    art: "card-tree",
+    ornament: "orn-bauble",
+    unlock: null,
+  },
+  {
+    id: "santa",
+    label: "Santa enjoying coffee",
+    art: "card-santa",
+    ornament: "orn-coffee",
+    unlock: null,
+  },
+  {
+    id: "animals",
+    label: "Funny Christmas animals",
+    art: "card-animals",
+    ornament: "orn-cat",
+    unlock: null,
+  },
+  {
+    id: "aurora",
+    label: "Northern lights",
+    art: "card-aurora",
+    ornament: "orn-star",
+    unlock: "first-gift",
+  },
+  {
+    id: "reindeer",
+    label: "A confused reindeer",
+    art: "card-reindeer",
+    ornament: "orn-gingerbread",
+    unlock: null,
+  },
+  {
+    id: "debugger",
+    label: "Christmas developer humor",
+    art: "card-debugger",
+    ornament: "orn-laptop",
+    unlock: null,
+  },
+  {
+    id: "postal",
+    label: "Vintage postal illustrations",
+    art: "card-postal",
+    ornament: "orn-bird",
+    unlock: "helper",
+  },
 ];
 
 export const PAPERS = [
@@ -98,7 +200,12 @@ export const PAPERS = [
   { id: "cream", label: "Aged parchment", bg: "var(--parchment)", fg: "var(--ink)" },
   { id: "forest", label: "Forest green", bg: "var(--forest)", fg: "var(--background)" },
   { id: "butter", label: "Butter yellow", bg: "var(--butter)", fg: "var(--ink)" },
-  { id: "rose", label: "Faded coral", bg: "color-mix(in oklab, var(--coral) 45%, var(--background))", fg: "var(--ink)" },
+  {
+    id: "rose",
+    label: "Faded coral",
+    bg: "color-mix(in oklab, var(--coral) 45%, var(--background))",
+    fg: "var(--ink)",
+  },
 ];
 
 export const BORDERS = [
@@ -158,16 +265,63 @@ export const ORNAMENT_LABELS: Record<string, string> = {
   "orn-bauble": "Zigzag bauble",
 };
 
-export const REACTIONS = ["Made me smile", "Laughed out loud", "Keeping this forever", "Delightfully strange"];
+export const REACTIONS = [
+  "Made me smile",
+  "Laughed out loud",
+  "Keeping this forever",
+  "Delightfully strange",
+];
 
 export const ACHIEVEMENTS = [
-  { id: "first-gift", name: "First Gift", art: "st-first-gift", how: "Unwrap your first present.", unlocks: "Northern lights postcard" },
-  { id: "helper", name: "Santa’s Little Helper", art: "st-helper", how: "Send your first gift.", unlocks: "Vintage postal postcard" },
-  { id: "mystery", name: "Mystery Maker", art: "st-mystery", how: "Send something mysterious.", unlocks: "Butter stars wrapping paper" },
-  { id: "midnight", name: "Midnight Gift Maker", art: "st-midnight", how: "Send a gift after ten at night.", unlocks: null },
-  { id: "smiles", name: "Five Smiles Delivered", art: "st-smiles", how: "Send five gifts.", unlocks: null },
-  { id: "collector", name: "Christmas Collector", art: "st-collector", how: "Hang five ornaments on your tree.", unlocks: null },
-  { id: "elf", name: "The Thoughtful Elf", art: "st-elf", how: "Write a thank-you note.", unlocks: null },
+  {
+    id: "first-gift",
+    name: "First Gift",
+    art: "st-first-gift",
+    how: "Unwrap your first present.",
+    unlocks: "Northern lights postcard",
+  },
+  {
+    id: "helper",
+    name: "Santa’s Little Helper",
+    art: "st-helper",
+    how: "Send your first gift.",
+    unlocks: "Vintage postal postcard",
+  },
+  {
+    id: "mystery",
+    name: "Mystery Maker",
+    art: "st-mystery",
+    how: "Send something mysterious.",
+    unlocks: "Butter stars wrapping paper",
+  },
+  {
+    id: "midnight",
+    name: "Midnight Gift Maker",
+    art: "st-midnight",
+    how: "Send a gift after ten at night.",
+    unlocks: null,
+  },
+  {
+    id: "smiles",
+    name: "Five Smiles Delivered",
+    art: "st-smiles",
+    how: "Send five gifts.",
+    unlocks: null,
+  },
+  {
+    id: "collector",
+    name: "Christmas Collector",
+    art: "st-collector",
+    how: "Hang five ornaments on your tree.",
+    unlocks: null,
+  },
+  {
+    id: "elf",
+    name: "The Thoughtful Elf",
+    art: "st-elf",
+    how: "Write a thank-you note.",
+    unlocks: null,
+  },
 ];
 
 export const CHALLENGES = [
@@ -179,7 +333,13 @@ export const CHALLENGES = [
 ];
 
 /** Santa's forgotten gift, picked from the player's first answer (kept on this device). */
-export const WELCOME_GIFTS: { match: string; title: string; message: string; template: string; paper: string }[] = [
+export const WELCOME_GIFTS: {
+  match: string;
+  title: string;
+  message: string;
+  template: string;
+  paper: string;
+}[] = [
   {
     match: "",
     title: "The Midnight Debugger",
@@ -191,35 +351,40 @@ export const WELCOME_GIFTS: { match: string; title: string; message: string; tem
   {
     match: "Reading",
     title: "The Last Chapter Club",
-    message: "For the person who says just one more chapter and means four.\n\nMay your blanket be heavy, your mug be full, and your bookmark never fall out.",
+    message:
+      "For the person who says just one more chapter and means four.\n\nMay your blanket be heavy, your mug be full, and your bookmark never fall out.",
     template: "house",
     paper: "frost",
   },
   {
     match: "Cooking",
     title: "The Midnight Taste Tester",
-    message: "For the cook who tastes the sauce nine times to be sure.\n\nMay every recipe forgive you and every kitchen smell like cinnamon.",
+    message:
+      "For the cook who tastes the sauce nine times to be sure.\n\nMay every recipe forgive you and every kitchen smell like cinnamon.",
     template: "santa",
     paper: "cream",
   },
   {
     match: "Exploring",
     title: "The Wrong Turn Award",
-    message: "For the explorer whose best stories begin with a wrong turn.\n\nMay the next one lead somewhere with lights in the sky.",
+    message:
+      "For the explorer whose best stories begin with a wrong turn.\n\nMay the next one lead somewhere with lights in the sky.",
     template: "aurora",
     paper: "forest",
   },
   {
     match: "Hanging",
     title: "The Loudest Carol",
-    message: "For the friend who turns any room into a party of at least three.\n\nMay your choir always be slightly out of tune and entirely happy.",
+    message:
+      "For the friend who turns any room into a party of at least three.\n\nMay your choir always be slightly out of tune and entirely happy.",
     template: "animals",
     paper: "butter",
   },
   {
     match: "Doing",
     title: "The Gentle Art of Nothing",
-    message: "For the brave soul who knows that doing nothing is a skill.\n\nMay nobody untangle you before you are ready.",
+    message:
+      "For the brave soul who knows that doing nothing is a skill.\n\nMay nobody untangle you before you are ready.",
     template: "reindeer",
     paper: "rose",
   },
@@ -234,7 +399,8 @@ export const MAILBOX = {
   fresh: "Just in",
   earlier: "Earlier post",
   emailNote: "Email alerts are off. The club does not send its own emails yet.",
-  sceneAlt: "A hedgehog standing on a goose posts a letter into a snowy red post box while a robin watches",
+  sceneAlt:
+    "A hedgehog standing on a goose posts a letter into a snowy red post box while a robin watches",
   kinds: {
     gift: { label: "Incoming gift", stamp: "st-first-gift" },
     thanks: { label: "Thank-you note", stamp: "st-elf" },
@@ -244,3 +410,11 @@ export const MAILBOX = {
     stamp: { label: "New stamp", stamp: "st-collector" },
   },
 } as const;
+
+/** Short progress messages keep players informed while scenes change. */
+export const TRANSITION_COPY = {
+  find: "Find My Missing Gift",
+  finding: "Finding your present…",
+  retry: "Your present is safe. Please try opening your tree again.",
+  unwrapping: "A little Christmas magic is on its way…",
+};

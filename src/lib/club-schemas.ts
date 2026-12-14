@@ -1,3 +1,4 @@
+/** Defines the allowed input shapes for club and invitation actions. */
 import { z } from "zod";
 import { cleanText } from "./club-rules";
 

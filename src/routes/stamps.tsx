@@ -1,3 +1,4 @@
+/** Displays achievement stamps earned by the player. */
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Art } from "@/components/Art";
 import { NeedsPlayer, Shell } from "@/components/Shell";

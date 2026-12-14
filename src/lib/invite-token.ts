@@ -1,3 +1,4 @@
+/** Creates and hashes private invitation secrets. */
 /** Invitation links carry a random secret; only its SHA-256 hash is ever stored. */
 export function newToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));

@@ -1,3 +1,4 @@
+/** Wraps server rendering with a readable error response. */
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";

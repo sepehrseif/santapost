@@ -1,3 +1,4 @@
+/** Connects the shared audio engine to sound controls and button clicks. */
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";

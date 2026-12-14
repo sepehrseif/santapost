@@ -1,3 +1,4 @@
+/** Lets players view and edit their account profile. */
 import { useEffect, useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";

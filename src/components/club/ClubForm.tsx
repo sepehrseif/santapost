@@ -1,3 +1,4 @@
+/** Collects and validates the details of a real Secret Santa club. */
 import { useState, type FormEvent } from "react";
 import { Art } from "@/components/Art";
 import { STICKERS } from "@/content/christmas";

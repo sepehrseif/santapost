@@ -1,3 +1,4 @@
+/** Stores clearly labelled demonstration recipients and replies. */
 /**
  * Demo-only sample data. Nothing here is a real player; every use is labelled
  * as a demo in the interface. Production services must never import this file.

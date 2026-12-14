@@ -1,3 +1,4 @@
+/** Displays the front and back of a personalized postcard. */
 import { useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { PAPERS, TEMPLATES } from "@/content/christmas";

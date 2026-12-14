@@ -1,3 +1,4 @@
+/** Lets players compose, decorate and approve a gift. */
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";

@@ -1,3 +1,4 @@
+/** Defines browser queries for account, club and notification data. */
 /**
  * Reads for the signed-in player. Everything here runs in the browser under row-level
  * security, so a query can only ever return what this player is allowed to see.

@@ -1,3 +1,4 @@
+/** Calculates whether sounds should play and how loud they should be. */
 import type { GameState } from "./types";
 
 /** Pure rules for the club's audio, so they can be tested without a browser. */

@@ -1,3 +1,4 @@
+/** Stores account and club messages, including friendly error explanations. */
 /**
  * Copy for accounts, real clubs and invitations. Seasonal wording lives here so the
  * club can be re-skinned for other celebrations.

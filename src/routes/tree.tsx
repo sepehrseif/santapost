@@ -1,3 +1,4 @@
+/** Connects saved gifts to the tree and unwrapping interface. */
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";

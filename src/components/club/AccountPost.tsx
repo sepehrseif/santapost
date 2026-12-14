@@ -1,3 +1,4 @@
+/** Displays notifications belonging to a signed-in account. */
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";

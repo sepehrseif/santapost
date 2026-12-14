@@ -1,3 +1,4 @@
+/** Lists audio sources and attribution shown in the app. */
 /** Audio attribution shown in the Music credits panel. Keep in step with the README's "Audio sources". */
 export const MUSIC_CREDIT = {
   title: "“Jingle Bells (Calm)”",
