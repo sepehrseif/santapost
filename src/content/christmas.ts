@@ -127,6 +127,21 @@ export const KINDS: { id: GiftKind; label: string; art: string; blurb: string }[
   { id: "surprise", label: "Random surprise", art: "orn-bauble", blurb: "Let the elves decide." },
 ];
 
+/** Starting illustrations for each gift; players can override these at the postcard desk. */
+export const GIFT_PREVIEW = {
+  postcard: { template: "house", title: "Greetings from the Snowbank" },
+  letter: { template: "santa", title: "A Few Warm Words" },
+  award: { template: "tree", title: "The Golden Mitten Award" },
+  fortune: { template: "reindeer", title: "A Small Winter Fortune" },
+  encouragement: { template: "animals", title: "A Tiny Push Forward" },
+  surprise: { template: "debugger", title: "An Unexpected Parcel" },
+} satisfies Record<GiftKind, { template: string; title: string }>;
+
+export const WORKSHOP_PREVIEW_COPY = {
+  emptyMessage: "Choose a gift type, then write your own message in step 3.",
+  customization: "Change the illustration in step 4. Your own message and design choices are kept.",
+};
+
 export const TONES: { id: Tone; label: string }[] = [
   { id: "sweet", label: "Sweet" },
   { id: "funny", label: "Funny" },

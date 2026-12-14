@@ -7,7 +7,7 @@ import { Envelope } from "@/components/Envelope";
 import { GiftBox } from "@/components/GiftBox";
 import { PostcardBack, PostcardFront, type CardLike } from "@/components/Postcard";
 import { NeedsPlayer, Says, Shell } from "@/components/Shell";
-import { BORDERS, KINDS, PAPERS, POSTAGE, RIBBONS, SEALS, STICKERS, TEMPLATES, TONES, WRAP_PAPERS, ACHIEVEMENTS } from "@/content/christmas";
+import { BORDERS, GIFT_PREVIEW, WORKSHOP_PREVIEW_COPY, KINDS, PAPERS, POSTAGE, RIBBONS, SEALS, STICKERS, TEMPLATES, TONES, WRAP_PAPERS, ACHIEVEMENTS } from "@/content/christmas";
 import { DEMO_RECIPIENTS } from "@/content/samples";
 import { actions, useGame } from "@/game/store";
 import type { CardDesign, Gift, GiftKind, Tone, Wrap } from "@/game/types";
@@ -35,6 +35,7 @@ function Workshop() {
   const [message, setMessage] = useState("");
   const [ideas, setIdeas] = useState<{ title: string; message: string }[]>([]);
   const [design, setDesign] = useState<CardDesign>({ template: "house", paper: "frost", font: "hand", stamp: "st-collector", stickers: [], border: "airmail" });
+  const [customIllustration, setCustomIllustration] = useState(false);
   const [wrap, setWrap] = useState<Wrap>({ paper: "stripes", ribbon: "red", tag: "For you", seal: "red", sticker: null });
   const [approved, setApproved] = useState(false);
   const [sent, setSent] = useState<Gift | null>(null);
@@ -94,14 +95,14 @@ function Workshop() {
     );
   }
 
-  const card: CardLike = { title, message, design, fromName: "A mystery friend", toName: to.name, createdAt: new Date().toISOString(), number: 1225 + g.counter, simulated: true, source: "demo" };
+  const card: CardLike = { title: title.trim() || GIFT_PREVIEW[kind].title, message, design, fromName: "A mystery friend", toName: to.name, createdAt: new Date().toISOString(), number: 1225 + g.counter, simulated: true, source: "demo" };
   const ask = async () => {
     play("pencil");
     setIdeas(await localWriter.suggest({ kind, tone, recipientName: to.name, hints: to.hints }));
   };
   const restyle = async (style: "funnier" | "sweeter") => setMessage(await localWriter.restyle(message, style));
   const send = () => {
-    const made = actions.sendGift({ kind, tone, title: title.trim() || "A Little Surprise", message: message.trim(), design, wrap });
+    const made = actions.sendGift({ kind, tone, title: title.trim() || GIFT_PREVIEW[kind].title, message: message.trim(), design, wrap });
     if (made) {
       // Sleigh bells as it leaves; the postmark thump is timed to land with the stamp in the animation.
       play("sleigh");
@@ -144,7 +145,12 @@ function Workshop() {
             <Pane title="What are you sending?">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-sfx="paper">
                 {KINDS.map((k) => (
-                  <button key={k.id} type="button" aria-pressed={kind === k.id} className="chip flex flex-col items-center gap-1 p-3 text-center" onClick={() => { setKind(k.id); if (k.id === "surprise") { setTone(pick(TONES).id); setDesign((d) => ({ ...d, template: pick(TEMPLATES.filter((t) => !locked(t.unlock))).id, paper: pick(PAPERS).id })); } }}>
+                  <button key={k.id} type="button" aria-pressed={kind === k.id} className="chip flex flex-col items-center gap-1 p-3 text-center" onClick={() => {
+                    setKind(k.id);
+                    // Gift types need visible feedback, without replacing a hand-picked illustration.
+                    if (!customIllustration) setDesign((d) => ({ ...d, template: k.id === "surprise" ? pick(TEMPLATES.filter((t) => !locked(t.unlock))).id : GIFT_PREVIEW[k.id].template }));
+                    if (k.id === "surprise") setTone(pick(TONES).id);
+                  }}>
                     <Art name={k.art} className="w-16" />
                     <span className="font-display leading-tight font-bold">{k.label}</span>
                     <span className="text-muted-foreground text-xs">{k.blurb}</span>
@@ -193,7 +199,7 @@ function Workshop() {
             <Pane title="Design the postcard">
               <Picker label="Illustration">
                 {TEMPLATES.map((t) => (
-                  <button key={t.id} type="button" disabled={locked(t.unlock)} aria-pressed={design.template === t.id} title={locked(t.unlock) ? `Earn the ${stampName(t.unlock)} stamp` : t.label} className="chip relative w-[calc(25%-0.400rem)] min-w-20 p-1 text-center disabled:cursor-not-allowed disabled:opacity-40" onClick={() => setDesign({ ...design, template: t.id })}>
+                  <button key={t.id} type="button" disabled={locked(t.unlock)} aria-pressed={design.template === t.id} title={locked(t.unlock) ? `Earn the ${stampName(t.unlock)} stamp` : t.label} className="chip relative w-[calc(25%-0.400rem)] min-w-20 p-1 text-center disabled:cursor-not-allowed disabled:opacity-40" onClick={() => { setCustomIllustration(true); setDesign({ ...design, template: t.id }); }}>
                     <Art name={t.art} className="mx-auto h-14 object-contain" />
                     <span className="block text-[0.650rem] leading-tight">{locked(t.unlock) ? `Locked: ${stampName(t.unlock)}` : t.label}</span>
                   </button>
@@ -271,8 +277,11 @@ function Workshop() {
         {step < 5 ? (
           <aside className="lg:sticky lg:top-4 lg:self-start" aria-label="Live postcard preview">
             <p className="type-label mb-2">Live preview</p>
+            <p role="status" className="mb-2 text-sm">{KINDS.find((k) => k.id === kind)?.label} · {TONES.find((t) => t.id === tone)?.label}</p>
+            <p className="text-muted-foreground mb-3 text-xs">{WORKSHOP_PREVIEW_COPY.customization}</p>
+            {step === 4 ? <GiftBox wrap={wrap} className="mx-auto mb-3 h-40 w-32" /> : null}
             <div className="paper-sheet -rotate-1"><PostcardFront card={card} /></div>
-            <div className="paper-sheet mt-3 rotate-1"><PostcardBack card={card} /></div>
+            <div className="paper-sheet mt-3 rotate-1"><PostcardBack card={{ ...card, message: message || WORKSHOP_PREVIEW_COPY.emptyMessage }} /></div>
             <div className="mt-2 flex items-center justify-between">
               <Art name="obj-desk" className="w-20" />
               <Art name="santa-coffee" className="w-20" />
