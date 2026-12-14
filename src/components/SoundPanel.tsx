@@ -7,6 +7,7 @@ import { actions, useGame } from "@/game/store";
 import { lastSfxAt, play, SFX, type Sfx } from "@/lib/sound";
 import { syncAudio, useMusicStatus } from "@/lib/audio";
 import { Art } from "./Art";
+import { SOUND_MUTED_COPY } from "@/content/christmas";
 
 const CLICKABLE = "button,a[href],summary,label,[role=button],[role=switch],[role=tab],input[type=checkbox],input[type=radio]";
 
@@ -119,7 +120,7 @@ export function SoundToggle() {
   const [open, setOpen] = useState(false);
   const [credits, setCredits] = useState(false);
   const note = !on
-    ? "Everything is quiet. The club starts silent until you turn sound on."
+    ? SOUND_MUTED_COPY
     : status === "failed"
       ? "The music could not be loaded just now. Everything else still works."
       : status === "waiting" && s.music

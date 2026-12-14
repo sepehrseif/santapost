@@ -17,7 +17,8 @@ export const initialState: GameState = {
   notices: [],
   clubs: [],
   stamps: {},
-  settings: { sound: false, music: true, sfx: true, musicVolume: 0.4, sfxVolume: 0.7, calm: false, emailAlerts: false },
+  // New visitors hear the club after their first gesture; saved mute choices override this.
+  settings: { sound: true, music: true, sfx: true, musicVolume: 0.4, sfxVolume: 0.7, calm: false, emailAlerts: false },
   exchange: "idle",
   assignment: null,
   pending: [],

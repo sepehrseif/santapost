@@ -63,10 +63,10 @@ describe("Collectible stamps", () => {
 describe("Sound rules", () => {
   const first = initialState.settings;
   const on = { ...first, sound: true };
-  it("starts silent for first-time visitors", () => {
-    expect(wantsMusic(first, false)).toBe(false);
-    expect(wantsSfx(first)).toBe(false);
-    expect(sfxGain(first)).toBe(0);
+  it("enables music and effects for first-time visitors", () => {
+    expect(wantsMusic(first, false)).toBe(true);
+    expect(wantsSfx(first)).toBe(true);
+    expect(sfxGain(first)).toBeGreaterThan(0);
   });
   it("plays music once sound is turned on, at a quiet background level", () => {
     expect(wantsMusic(on, false)).toBe(true);
