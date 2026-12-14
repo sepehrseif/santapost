@@ -3,7 +3,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Art } from "@/components/Art";
-import { Envelope } from "@/components/Envelope";
+import { DeliveryFlight } from "@/components/DeliveryFlight";
 import { GiftBox } from "@/components/GiftBox";
 import { PostcardBack, PostcardFront, type CardLike } from "@/components/Postcard";
 import { NeedsPlayer, Says, Shell } from "@/components/Shell";
@@ -47,22 +47,9 @@ function Workshop() {
     return (
       <div className="mx-auto max-w-xl py-6 text-center">
         {flying && !calm ? (
-          <div className="relative mx-auto h-72 w-full max-w-md overflow-hidden" aria-live="polite">
-            <motion.div className="absolute top-0 left-1/2 w-40 -translate-x-1/2" initial={{ y: 0, scale: 1 }} animate={{ y: 150, scale: 0.3, opacity: [1, 1, 0] }} transition={{ duration: 1.1, ease: "easeIn" }}>
-              <div className="paper-sheet"><PostcardFront card={sent} /></div>
-            </motion.div>
-            <motion.div className="absolute bottom-6 left-1/2 w-56" initial={{ x: "-50%", y: 0 }} animate={{ x: ["-50%", "-50%", "120%"], y: [0, 0, -260], rotate: [0, 0, -12] }} transition={{ duration: 3.4, times: [0, 0.68, 1], ease: "easeIn" }} onAnimationComplete={() => setFlying(false)}>
-              <Envelope to={sent.toName} className="w-full" />
-              <motion.div className="absolute top-[18%] left-[34%] w-[34%]" initial={{ scale: 3, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 0.9, rotate: -14 }} transition={{ delay: 1.2, duration: 0.25 }}>
-                <Art name="st-postmark" className="mix-blend-multiply" />
-              </motion.div>
-              <motion.div className="absolute -top-[70%] left-[20%] w-[62%]" initial={{ x: -260, y: -80, opacity: 0 }} animate={{ x: 0, y: 0, opacity: 1 }} transition={{ delay: 1.6, duration: 0.7 }}>
-                <Art name="postbird" className="w-full" />
-              </motion.div>
-            </motion.div>
-          </div>
+          <DeliveryFlight sent={sent} onComplete={() => setFlying(false)} />
         ) : (
-          <Art name="postbird" className="anim-drift mx-auto w-40" />
+          <Art name={calm ? "postbird" : "st-postmark"} className="mx-auto w-40" />
         )}
         <h1 className="mt-4 text-4xl font-black sm:text-5xl">Off it goes!</h1>
         <p className="mt-3">Your gift for <strong>{sent.toName}</strong> is in the Post Bird’s beak.</p>

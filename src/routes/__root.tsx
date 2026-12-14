@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Toaster } from "@/components/ui/sonner";
+import { GameToaster } from "@/components/GameToaster";
 import { MerryShipmasCounter } from "@/components/Shell";
 import { AudioHost } from "@/components/SoundPanel";
 import { AuthHost } from "@/components/Account";
@@ -140,7 +140,7 @@ function RootComponent() {
       <AudioHost />
       <AuthHost />
       <MerryShipmasCounter />
-      <Toaster position="top-center" />
+      <GameToaster />
     </QueryClientProvider>
   );
 }

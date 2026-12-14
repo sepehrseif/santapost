@@ -92,7 +92,7 @@ function Home() {
           <button type="button" onClick={start} className="group absolute bottom-[5%] left-0 z-10 w-[40%] max-w-52 -rotate-6 text-left transition-transform hover:-rotate-3" aria-label="A mysterious letter with a red wax seal. Open it to start playing.">
             <Art name="obj-mouse-letter" className="anim-peek absolute -top-[38%] -left-[12%] w-[58%]" />
             <Envelope className="relative z-10 w-full" to="You" />
-            <span className="font-hand bg-background/85 absolute -bottom-7 left-2 z-20 rotate-2 px-1 text-xl">psst, a letter for you</span>
+            <span className="font-hand bg-background/95 relative z-20 mt-2 block w-fit -rotate-2 rounded-sm px-2 py-1 text-base leading-tight whitespace-nowrap sm:absolute sm:-bottom-7 sm:left-2 sm:mt-0 sm:rotate-2 sm:text-xl">psst, a letter for you</span>
           </button>
         </section>
       </main>

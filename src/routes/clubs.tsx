@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { toast } from "sonner";
+import { gameToast as toast } from "@/components/GameToaster";
 import { SignInNeeded } from "@/components/Account";
 import { Art } from "@/components/Art";
 import { PracticeClubs } from "@/components/club/PracticeClubs";

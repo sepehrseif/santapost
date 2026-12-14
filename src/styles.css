@@ -338,3 +338,43 @@ html.calm *, html.calm *::before, html.calm *::after {
   0%, 94%, 100% { transform: scaleY(1); }
   96% { transform: scaleY(0.1); }
 }
+
+/* Postal notes use the same paper, ribbon and ink as the game. */
+.game-notice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 1.15rem 2rem 1rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--forest);
+  border-radius: var(--wobble-soft);
+  box-shadow: 4px 5px 0 var(--frost);
+}
+.game-notice::before {
+  content: "";
+  position: absolute;
+  inset: 5px 10px auto;
+  height: 3px;
+  background: repeating-linear-gradient(120deg, var(--primary) 0 5px, var(--paper) 5px 10px);
+  pointer-events: none;
+}
+.game-notice-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--forest);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--forest);
+  cursor: pointer;
+}
+.game-notice-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.game-notice [data-icon] { width: 3rem; height: 3rem; flex-shrink: 0; margin: 0; }
+.game-notice [data-close-button] { left: auto; right: 0.5rem; transform: none; }
