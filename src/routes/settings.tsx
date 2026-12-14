@@ -1,7 +1,7 @@
 /** Controls local preferences and account options. */
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { toast } from "sonner";
+import { gameToast as toast } from "@/components/GameToaster";
 import { AccountSection } from "@/components/Account";
 import { Art } from "@/components/Art";
 import { Shell } from "@/components/Shell";

@@ -1,7 +1,7 @@
 /** Handles sign-up, sign-in and the return to an intended page. */
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { toast } from "sonner";
+import { gameToast as toast } from "@/components/GameToaster";
 import { AccountLetter, GoogleG, authTrouble } from "@/components/AccountLetter";
 import { AUTH_COPY } from "@/content/club";
 import { useGame } from "@/game/store";

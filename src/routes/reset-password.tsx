@@ -1,7 +1,7 @@
 /** Handles the password recovery screen. */
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { toast } from "sonner";
+import { gameToast as toast } from "@/components/GameToaster";
 import { AccountLetter, authTrouble } from "@/components/AccountLetter";
 import { AUTH_COPY } from "@/content/club";
 import { supabase } from "@/integrations/supabase/client";

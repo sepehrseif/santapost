@@ -1,7 +1,7 @@
 /** Provides shared navigation, notifications and the page layout. */
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { toast } from "sonner";
+import { gameToast as toast } from "@/components/GameToaster";
 import { actions, useGame } from "@/game/store";
 import { play } from "@/lib/sound";
 import { useReady } from "@/lib/use-ready";
