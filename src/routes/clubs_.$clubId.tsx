@@ -1,3 +1,4 @@
+/** Shows one real club and its membership and organizer controls. */
 import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";

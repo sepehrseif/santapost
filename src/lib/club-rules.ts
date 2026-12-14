@@ -1,3 +1,4 @@
+/** Checks club and invitation rules without reading or writing the database. */
 /** Pure rules for real clubs and invitations. No I/O, so they are tested in src/test/club-rules.test.ts. */
 
 export const INVITE_TTL_DAYS = 21;

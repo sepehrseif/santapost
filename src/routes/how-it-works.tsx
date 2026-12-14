@@ -1,3 +1,4 @@
+/** Explains the game flow to visitors. */
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Art } from "@/components/Art";
 import { Shell } from "@/components/Shell";

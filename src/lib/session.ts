@@ -1,3 +1,4 @@
+/** Shares the current signed-in user with React screens. */
 import { useSyncExternalStore } from "react";
 import type { User } from "@supabase/supabase-js";
 import { safeRedirect } from "./club-rules";

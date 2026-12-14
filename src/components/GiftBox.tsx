@@ -1,3 +1,4 @@
+/** Draws gift wrapping and animates the ribbon and lid. */
 import { useId } from "react";
 import { motion } from "motion/react";
 import { RIBBONS, SEALS } from "@/content/christmas";

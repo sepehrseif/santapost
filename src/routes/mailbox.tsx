@@ -1,3 +1,4 @@
+/** Shows local game notices and signed-in account notifications. */
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Art } from "@/components/Art";

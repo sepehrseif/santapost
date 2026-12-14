@@ -1,3 +1,4 @@
+/** Plays game effects through the shared audio engine. */
 import { getState } from "@/game/store";
 import { allowSfx, wantsSfx } from "@/game/sound-rules";
 import bellClick from "@/assets/audio/bell-click.wav.asset.json";

@@ -1,3 +1,4 @@
+/** Tracks the screen size for layouts that need a mobile breakpoint. */
 import * as React from "react";
 
 const MOBILE_BREAKPOINT = 768;

@@ -1,3 +1,4 @@
+/** Owns background music and shared audio volume controls. */
 import { useSyncExternalStore } from "react";
 import track from "@/assets/audio/jingle-bells-calm-loop.mp3.asset.json";
 import { getState } from "@/game/store";

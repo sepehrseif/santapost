@@ -1,3 +1,4 @@
+/** Opens a private invitation and handles the decision to join. */
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";

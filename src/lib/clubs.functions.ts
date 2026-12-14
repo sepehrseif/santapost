@@ -1,3 +1,4 @@
+/** Validates authenticated club changes before writing them on the server. */
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";

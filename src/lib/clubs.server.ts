@@ -1,3 +1,4 @@
+/** Shares server helpers for club access and membership checks. */
 /**
  * Server-only helpers for clubs and invitations. These use the privileged client, so every
  * caller must have checked who is asking before calling in.

@@ -1,3 +1,4 @@
+/** Defines the service contracts used by game features. */
 /**
  * Typed service contracts. This first version implements them on this device
  * (src/game/store.ts, src/services/local-writer.ts). A server-backed version

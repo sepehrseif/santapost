@@ -1,3 +1,4 @@
+/** Introduces the game and sends visitors to the demo or welcome flow. */
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AccountLink } from "@/components/Account";
 import { Art } from "@/components/Art";

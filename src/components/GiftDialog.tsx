@@ -1,3 +1,4 @@
+/** Displays saved gifts and prepares postcard downloads. */
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";

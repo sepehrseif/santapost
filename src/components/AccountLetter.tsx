@@ -1,3 +1,4 @@
+/** Provides the stationery layout used by account screens. */
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Art } from "./Art";

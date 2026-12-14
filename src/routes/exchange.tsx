@@ -1,3 +1,4 @@
+/** Shows the current worldwide exchange state. */
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Art } from "@/components/Art";
 import { NeedsPlayer, Shell } from "@/components/Shell";

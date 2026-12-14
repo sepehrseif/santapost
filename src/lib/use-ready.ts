@@ -1,3 +1,4 @@
+/** Waits for browser mount and reads the player motion preference. */
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { useGame } from "@/game/store";

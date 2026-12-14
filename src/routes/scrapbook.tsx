@@ -1,3 +1,4 @@
+/** Displays saved gifts and reactions. */
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Art } from "@/components/Art";

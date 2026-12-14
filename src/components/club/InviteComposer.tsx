@@ -1,3 +1,4 @@
+/** Lets an organizer write and decorate a personal invitation. */
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";

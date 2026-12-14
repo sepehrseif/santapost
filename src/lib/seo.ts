@@ -1,3 +1,4 @@
+/** Creates page titles and descriptions. */
 export function seo(title: string, description: string) {
   const full = `${title} · Santa’s Surprise Club`;
   return {

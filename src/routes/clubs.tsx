@@ -1,3 +1,4 @@
+/** Shows real clubs and the separately labelled practice mode. */
 import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";

@@ -1,3 +1,4 @@
+/** Loads global styles and providers and renders the selected page. */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,

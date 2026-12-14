@@ -1,3 +1,4 @@
+/** Handles sign-up, sign-in and the return to an intended page. */
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";

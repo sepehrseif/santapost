@@ -1,3 +1,4 @@
+/** Reports application errors to the connected Lovable environment. */
 type LovableErrorOptions = {
   mechanism?: "manual" | "onerror" | "unhandledrejection" | "react_error_boundary";
   handled?: boolean;

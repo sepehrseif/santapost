@@ -1,3 +1,4 @@
+/** Checks and performs invitation changes on the server. */
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";

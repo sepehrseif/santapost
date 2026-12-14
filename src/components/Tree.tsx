@@ -1,3 +1,4 @@
+/** Displays the Christmas tree and lets players move their ornaments. */
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { ORNAMENT_LABELS } from "@/content/christmas";

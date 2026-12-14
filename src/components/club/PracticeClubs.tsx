@@ -1,3 +1,4 @@
+/** Keeps simulated club play separate from real account clubs. */
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Art } from "@/components/Art";

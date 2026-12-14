@@ -1,3 +1,4 @@
+/** Provides helpers for handling operations that can fail. */
 import { toast } from "sonner";
 import { trouble } from "@/content/club";
 

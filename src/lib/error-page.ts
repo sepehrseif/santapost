@@ -1,3 +1,4 @@
+/** Builds a readable fallback when server rendering fails. */
 export function renderErrorPage(): string {
   return `<!doctype html>
 <html lang="en">

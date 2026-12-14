@@ -1,3 +1,4 @@
+/** Handles the password recovery screen. */
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";

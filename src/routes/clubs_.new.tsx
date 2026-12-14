@@ -1,3 +1,4 @@
+/** Lets a signed-in player create a real club. */
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";

@@ -1,3 +1,4 @@
+/** Finds an illustration by name so screens can share the same artwork. */
 import type { ImgHTMLAttributes } from "react";
 
 const files = import.meta.glob<string>("../assets/art/*.webp", { eager: true, import: "default" });
