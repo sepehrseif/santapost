@@ -3,6 +3,7 @@
 /** One player's portrait, as a plain record of option ids. This is the proposed saved shape. */
 export type AvatarLook = {
   skin: string;
+  face?: string;
   hair: string;
   hairColor: string;
   mood: string;
@@ -47,7 +48,30 @@ export const HAIR_COLORS = [
   { id: "candy", label: "Candy pink", fill: "#EC9FAC", ink: "#C06577" },
 ];
 
+export const FACE_SHAPES = [
+  { id: "soft", label: "Soft oval" },
+  { id: "angular", label: "Defined jaw" },
+  { id: "round", label: "Round face" },
+];
+
+export const FACIAL_HAIR = [
+  { id: "none", label: "Clean shaven" },
+  { id: "stubble", label: "Light stubble" },
+  { id: "moustache", label: "Moustache" },
+  { id: "beard", label: "Beard" },
+];
+
+export const STARTING_LOOKS: { id: string; label: string; patch: Partial<AvatarLook> }[] = [
+  { id: "male", label: "Male look", patch: { face: "angular", hair: "quiff", hat: "none", extras: [] } },
+  { id: "female", label: "Female look", patch: { face: "soft", hair: "bob", hat: "none", extras: [] } },
+  { id: "neutral", label: "Neutral look", patch: { face: "round", hair: "crop", hat: "none", extras: [] } },
+];
+
 export const HAIRS = [
+  { id: "quiff", label: "Short quiff" },
+  { id: "buzz", label: "Buzz cut" },
+  { id: "shortcurls", label: "Short curls" },
+  { id: "sidepart", label: "Short side part" },
   { id: "bob", label: "Bob and fringe" },
   { id: "crop", label: "Side sweep" },
   { id: "curls", label: "Big curls" },
@@ -109,6 +133,7 @@ export const EXTRAS = [
   { id: "freckles", label: "Freckles" },
   { id: "moustache", label: "Moustache" },
   { id: "beard", label: "Beard" },
+  { id: "stubble", label: "Light stubble" },
   { id: "nose", label: "Rudolph nose" },
   { id: "bells", label: "Jingle bell collar" },
   { id: "tinsel", label: "Gold tinsel" },
@@ -126,15 +151,15 @@ export const BACKDROPS = [
   { id: "pines", label: "Snowy pines" },
 ];
 
-export const DEFAULT_LOOK: AvatarLook = { skin: "s2", hair: "bob", hairColor: "chestnut", mood: "smile", jumper: "fairisle", hat: "none", glasses: "none", extras: [], backdrop: "plain" };
+export const DEFAULT_LOOK: AvatarLook = { face: "soft", skin: "s2", hair: "bob", hairColor: "chestnut", mood: "smile", jumper: "fairisle", hat: "none", glasses: "none", extras: [], backdrop: "plain" };
 
 /** Example portraits for the design review. Invented characters, never shown as real players. */
 export const SAMPLE_LOOKS: { name: string; hello: string; look: AvatarLook }[] = [
   { name: "Juniper", hello: "Collects mugs. Owns one plant.", look: { skin: "s2", hair: "bob", hairColor: "copper", mood: "smile", jumper: "fairisle", hat: "none", glasses: "round", extras: ["freckles", "snowflakes"], backdrop: "snow" } },
-  { name: "Otis", hello: "Will trade socks for biscuits.", look: { skin: "s5", hair: "crop", hairColor: "ink", mood: "grin", jumper: "tree", hat: "bobble", glasses: "none", extras: ["scarf", "cocoa"], backdrop: "pines" } },
+  { name: "Otis", hello: "Will trade socks for biscuits.", look: { face: "angular", skin: "s5", hair: "quiff", hairColor: "ink", mood: "grin", jumper: "tree", hat: "none", glasses: "none", extras: ["scarf", "cocoa"], backdrop: "pines" } },
   { name: "Marlowe", hello: "", look: { skin: "s4", hair: "curls", hairColor: "ink", mood: "wink", jumper: "reindeer", hat: "none", glasses: "cat", extras: ["earrings", "tinsel"], backdrop: "lights" } },
   { name: "Greta", hello: "Knits faster than she talks.", look: { skin: "s1", hair: "bun", hairColor: "silver", mood: "cosy", jumper: "cardigan", hat: "none", glasses: "half", extras: ["bow", "mistletoe"], backdrop: "wreath" } },
-  { name: "Bram", hello: "", look: { skin: "s3", hair: "none", hairColor: "chestnut", mood: "wow", jumper: "ginger", hat: "antlers", glasses: "square", extras: ["beard", "nose", "bells"], backdrop: "snow" } },
+  { name: "Bram", hello: "", look: { face: "angular", skin: "s3", hair: "none", hairColor: "chestnut", mood: "wow", jumper: "ginger", hat: "antlers", glasses: "square", extras: ["beard", "nose", "bells"], backdrop: "snow" } },
   { name: "Pixie", hello: "Still believes. Obviously.", look: { skin: "s6", hair: "puffs", hairColor: "candy", mood: "grin", jumper: "presents", hat: "elf", glasses: "none", extras: ["holly", "earrings"], backdrop: "lights" } },
 ];
 
@@ -143,6 +168,10 @@ export const STUDIO_COPY = {
   kicker: "North Pole portrait studio",
   title: "Draw yourself in",
   lead: "Pick a face, a jumper and anything silly you like. This is how other Santas will see you.",
+  startingLooks: "Start with a look",
+  startingNote: "Every look is yours to change. Mix any hair, face, clothes and extras.",
+  faceShape: "Face shape",
+  facialHair: "Facial hair",
   samples: "Sample looks",
   samplesNote: "Invented examples. Tap one to try it on.",
   shuffle: "Surprise me",

@@ -5,7 +5,7 @@ import { Art } from "@/components/Art";
 import { Portrait } from "@/components/avatar/Portrait";
 import { GiftBox } from "@/components/GiftBox";
 import { FestiveInk } from "@/components/design/FestiveInk";
-import { BACKDROPS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as PREVIEW_COPY, ACCOUNT_STUDIO_COPY as ACCOUNT_COPY, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
+import { BACKDROPS, FACE_SHAPES, FACIAL_HAIR, STARTING_LOOKS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as PREVIEW_COPY, ACCOUNT_STUDIO_COPY as ACCOUNT_COPY, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
 import { play } from "@/lib/sound";
 import { useCalm } from "@/lib/use-ready";
 
@@ -39,7 +39,7 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
   const shown = name.trim() || "Your name";
   const change = (patch: Partial<AvatarLook>) => { setLook((l) => ({ ...l, ...patch })); setStamped(0); };
   const toggleExtra = (id: string) => change({ extras: look.extras.includes(id) ? look.extras.filter((e) => e !== id) : [...look.extras, id] });
-  const shuffle = () => change({ skin: pick(SKINS), hair: pick(HAIRS), hairColor: pick(HAIR_COLORS), mood: pick(MOODS), jumper: pick(JUMPERS), hat: pick(HATS), glasses: pick(GLASSES), extras: EXTRAS.filter(() => Math.random() < 0.2).map((e) => e.id), backdrop: pick(BACKDROPS) });
+  const shuffle = () => change({ face: pick(FACE_SHAPES), skin: pick(SKINS), hair: pick(HAIRS), hairColor: pick(HAIR_COLORS), mood: pick(MOODS), jumper: pick(JUMPERS), hat: pick(HATS), glasses: pick(GLASSES), extras: EXTRAS.filter(() => Math.random() < 0.2).map((e) => e.id), backdrop: pick(BACKDROPS) });
   const onTabKey = (e: KeyboardEvent) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
@@ -63,6 +63,16 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
       <p className="mt-3 max-w-xl text-lg">{C.lead}</p>
 
       <FestiveInk kind="ornaments" className="mt-5 w-full max-w-lg" />
+      <section className="mt-6" aria-label={C.startingLooks}>
+        <h2 className="font-display text-xl font-black">{C.startingLooks}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{C.startingNote}</p>
+        <div className="mt-3 grid max-w-lg grid-cols-3 gap-3" data-sfx="paper">
+          {STARTING_LOOKS.map((preset) => <button key={preset.id} type="button" className="paper-sheet min-w-0 p-2 text-center transition-transform hover:-rotate-1" onClick={() => change(preset.patch)}>
+            <Portrait look={{ ...look, ...preset.patch }} crop="head" className="mx-auto w-20 max-w-full" />
+            <span className="font-hand mt-1 block text-lg">{preset.label}</span>
+          </button>)}
+        </div>
+      </section>
       <div className="mt-7 grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10">
         {/* The portrait stays in view on phones while options scroll beneath it. */}
         <div className="bg-background sticky top-0 z-10 -mx-4 px-4 py-3 lg:top-6 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
@@ -102,9 +112,22 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
                 {HAIR_COLORS.map((h) => <Choice key={h.id} label={h.label} on={look.hairColor === h.id} onPick={() => change({ hairColor: h.id })}><span className="mx-auto block aspect-square w-10 rounded-full border-2" style={{ background: h.fill, borderColor: h.ink }} /></Choice>)}
               </Group>
             </> : null}
-            {tab === "mood" ? <Group label="Expression">
-              {MOODS.map((m) => <Choice key={m.id} label={m.label} on={look.mood === m.id} onPick={() => change({ mood: m.id })}><Portrait look={{ ...look, mood: m.id }} crop="head" className="w-full" /></Choice>)}
-            </Group> : null}
+            {tab === "mood" ? <>
+              <Group label={C.faceShape} cols="grid-cols-3">
+                {FACE_SHAPES.map((f) => <Choice key={f.id} label={f.label} on={(look.face ?? "soft") === f.id} onPick={() => change({ face: f.id })}><Portrait look={{ ...look, face: f.id }} crop="head" className="w-full" /></Choice>)}
+              </Group>
+              <Group label="Expression" className="mt-6">
+                {MOODS.map((m) => <Choice key={m.id} label={m.label} on={look.mood === m.id} onPick={() => change({ mood: m.id })}><Portrait look={{ ...look, mood: m.id }} crop="head" className="w-full" /></Choice>)}
+              </Group>
+              <Group label={C.facialHair} className="mt-6">
+                {FACIAL_HAIR.map((f) => {
+                  const extras = look.extras.filter((id) => !FACIAL_HAIR.some((x) => x.id === id));
+                  const preview = f.id === "none" ? extras : [...extras, f.id];
+                  const selected = f.id === "none" ? extras.length === look.extras.length : look.extras.includes(f.id);
+                  return <Choice key={f.id} label={f.label} on={selected} onPick={() => change({ extras: preview })}><Portrait look={{ ...look, extras: preview }} crop="head" className="w-full" /></Choice>;
+                })}
+              </Group>
+            </> : null}
             {tab === "jumper" ? <Group label="Christmas jumper">
               {JUMPERS.map((j) => <Choice key={j.id} label={j.label} on={look.jumper === j.id} onPick={() => change({ jumper: j.id })}><Portrait look={{ ...look, jumper: j.id, extras: [] }} crop="chest" className="w-full" /></Choice>)}
             </Group> : null}

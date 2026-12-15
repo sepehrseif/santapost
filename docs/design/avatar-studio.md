@@ -4,6 +4,16 @@ Status: portrait direction approved; expanded Christmas options ready for review
 The page is not linked from the navigation, is marked `noindex` and is disallowed in `robots.txt`.
 It reads and saves nothing: no account, database, matching or gift code was touched.
 
+## Shipped update — 2026-12-15
+
+The approved studio is connected to account storage at `/portrait`; `/studio` remains a local review route. The builder now includes visible male, female and neutral starting looks, four additional short hairstyles, three face shapes and facial-hair controls in the Face tab. These are editable style presets, not a saved gender field. Starting looks preserve the player's skin tone, name and biography.
+
+`AvatarLook.face` is optional (`soft`, `angular`, `round`). Existing JSON portraits without it retain the original soft oval appearance. Server validation and saved-look reading recognize the new IDs; no database field or migration is needed. The braid drawing now includes continuous roots from the hairline behind both ears into the plaits, removing the detached-hair gap.
+
+Codex validation: 71 automated tests, TypeScript and production build. Desktop and phone browser inspection confirmed the new male look, face/facial-hair controls and connected braids; the phone page had no document overflow or console errors. No Lovable agent request, generated image or paid AI call was used for this update.
+
+The original design handover below is retained for reference.
+
 ## Files
 
 | File | Purpose |
@@ -18,7 +28,8 @@ It reads and saves nothing: no account, database, matching or gift code was touc
 ```ts
 type AvatarLook = {
   skin: string;      // s1..s6
-  hair: string;      // bob | crop | curls | long | bun | braids | puffs | none
+  face?: string;     // soft (legacy default) | angular | round
+  hair: string;      // quiff | buzz | shortcurls | sidepart | bob | crop | curls | long | bun | braids | puffs | none
   hairColor: string; // ink | chestnut | copper | golden | silver | candy
   mood: string;      // smile | grin | wink | wow | cosy
   jumper: string;    // fairisle | tree | baubles | stripes | snow | hearts | ginger | cardigan

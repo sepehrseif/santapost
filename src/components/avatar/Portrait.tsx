@@ -239,6 +239,7 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
   const face = { fill: "none", stroke: skin.ink, strokeWidth: 1.8, strokeLinecap: "round" as const };
   const eye = look.skin === "s6" || look.skin === "s5" ? "#1E1512" : P.ink;
   const style = look.hair;
+  const angular = look.face === "angular";
   const topKnot = style === "bun" && !COVERING.includes(look.hat);
   const frontPart = style === "long" || style === "bun" || style === "braids";
   const braid = (side: 1 | -1) => (
@@ -270,6 +271,10 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
           <path d="M150 28 c-8 -8 -12 -2 -6 1 c-6 2 -2 8 6 -1 Z M150 28 c8 -8 12 -2 6 1 c6 2 2 8 -6 -1 Z" fill={P.red} />
         </g> : null}
         {/* Hair behind the head */}
+        {style === "braids" ? <g {...H}>
+          <path d="M58 93 C46 111 47 137 52 153 L63 154 C60 137 59 119 66 103 Z" />
+          <path d="M142 93 C154 111 153 137 148 153 L137 154 C140 137 141 119 134 103 Z" />
+        </g> : null}
         {style === "bob" ? <path d="M50 156 C40 96 58 54 100 54 C142 54 160 96 150 156 Q139 167 128 154 L72 154 Q61 167 50 156 Z" {...H} /> : null}
         {style === "long" ? <path d="M44 216 C28 150 40 56 100 54 C160 56 172 150 156 216 Z" {...H} /> : null}
         {style === "curls" ? range(150, 390, 24).map((a) => <circle key={a} cx={inkCoordinate(100 + Math.cos((a * Math.PI) / 180) * 45)} cy={inkCoordinate(104 + Math.sin((a * Math.PI) / 180) * 45)} r="16" {...H} />) : null}
@@ -292,9 +297,9 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         {/* Head */}
         <circle cx="57" cy="116" r="7.500" fill={skin.fill} stroke={skin.ink} strokeWidth="1.4" />
         <circle cx="143" cy="116" r="7.500" fill={skin.fill} stroke={skin.ink} strokeWidth="1.4" />
-        <ellipse cx="100" cy="112" rx="43" ry="46" fill={skin.fill} stroke={skin.ink} strokeWidth="1.6" />
-        <circle cx="72" cy="129" r="8.500" fill={skin.cheek} opacity="0.5" />
-        <circle cx="128" cy="129" r="8.500" fill={skin.cheek} opacity="0.5" />
+        {angular ? <path d="M58 108 C56 82 75 66 100 66 C125 66 144 82 142 108 L140 135 Q136 148 121 157 L109 162 Q100 166 91 162 L79 157 Q64 148 60 135 Z" fill={skin.fill} stroke={skin.ink} strokeWidth="1.6" /> : <ellipse cx="100" cy="112" rx={look.face === "round" ? 45 : 43} ry={look.face === "round" ? 43 : 46} fill={skin.fill} stroke={skin.ink} strokeWidth="1.6" />}
+        <circle cx="72" cy="129" r="8.500" fill={skin.cheek} opacity={angular ? 0.22 : 0.5} />
+        <circle cx="128" cy="129" r="8.500" fill={skin.cheek} opacity={angular ? 0.22 : 0.5} />
         {has("freckles") ? <g fill={skin.ink}>{([[68, 124], [74, 127], [70, 131], [126, 127], [132, 124], [130, 131], [96, 121], [104, 121]] as const).map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.1" />)}</g> : null}
         {has("beard") ? <path d="M58 124 C60 162 82 174 100 174 C118 174 140 162 142 124 C136 138 124 142 114 133 Q100 128 86 133 C76 142 64 138 58 124 Z" {...H} /> : null}
         {has("moustache") && !has("beard") ? <path d="M84 131 Q93 125 100 130 Q107 125 116 131 Q107 138 100 133 Q93 138 84 131 Z" {...H} /> : null}
@@ -307,7 +312,29 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         {look.mood === "wink" ? <><circle cx="84" cy="112" r="3.400" fill={eye} /><path d="M110 113 q6 -6 12 0" {...face} stroke={eye} strokeWidth="2.400" /><path d="M78 99 q6 -4 12 -1 M110 102 q6 -2 12 0" {...face} stroke={hair.ink} /><path d="M90 137 Q102 148 113 134" {...face} stroke={P.redInk} strokeWidth="2" /></> : null}
         {look.mood === "cosy" ? <><path d="M78 111 q6 6 12 0 M110 111 q6 6 12 0" {...face} stroke={eye} strokeWidth="2.200" /><path d="M78 102 q6 -2 12 0 M110 102 q6 -2 12 0" {...face} stroke={hair.ink} /><path d="M92 138 Q100 144 108 138" {...face} stroke={P.redInk} strokeWidth="2" /></> : null}
 
+
+        {angular ? <path d="M77 100 q7 -4 14 -2 M109 98 q7 -2 14 2" fill="none" stroke={hair.ink} strokeWidth="3" strokeLinecap="round" /> : null}
+        {has("stubble") && !has("beard") ? <g fill={hair.ink} opacity="0.7">
+          {([[69, 139], [74, 145], [80, 149], [87, 154], [95, 157], [104, 157], [113, 154], [120, 149], [126, 145], [131, 139], [76, 136], [83, 145], [91, 149], [100, 152], [109, 149], [117, 145], [124, 136]] as const).map(([x, y]) => <path key={`${x}-${y}`} d={`M${x} ${y} l1 2`} stroke={hair.ink} strokeWidth="1.2" strokeLinecap="round" />)}
+        </g> : null}
+
         {/* Hair in front of the head */}
+        {style === "quiff" ? <g {...H}>
+          <path d="M56 110 L55 87 C55 68 70 57 87 58 C96 39 117 47 128 55 Q145 62 146 86 L143 110 L135 91 L132 81 C113 91 88 83 80 74 L66 91 Z" />
+          <path d="M84 67 Q106 77 128 67 M92 57 Q111 64 125 59" fill="none" stroke={hair.ink} strokeWidth="1" opacity="0.65" />
+        </g> : null}
+        {style === "sidepart" ? <g {...H}>
+          <path d="M56 111 L54 91 C52 67 74 56 100 57 C128 55 146 72 146 94 L143 111 L136 91 L125 75 Q105 91 69 84 L64 96 Z" />
+          <path d="M124 66 L127 77 M72 72 Q93 77 115 68" fill="none" stroke={hair.ink} strokeWidth="1.2" />
+        </g> : null}
+        {style === "buzz" ? <g>
+          <path d="M57 110 C51 84 68 61 100 61 C132 61 149 84 143 110 L137 93 Q100 76 63 93 Z" fill={hair.fill} stroke={hair.ink} strokeWidth="1.5" />
+          <path d="M65 85 l2 -5 M77 77 l1 -5 M90 73 v-5 M103 73 v-5 M116 77 l-1 -5 M130 85 l-2 -5" stroke={hair.ink} strokeWidth="1.6" strokeLinecap="round" />
+        </g> : null}
+        {style === "shortcurls" ? <g {...H}>
+          <path d="M57 111 L55 87 Q59 61 100 62 Q141 61 145 87 L143 111 L135 94 Q100 76 65 94 Z" />
+          {([[65, 81], [75, 70], [89, 65], [103, 64], [117, 68], [130, 73], [137, 83]] as const).map(([x, y]) => <circle key={x} cx={x} cy={y} r="8" />)}
+        </g> : null}
         {style === "bob" ? <><path d="M56 106 C52 76 76 60 100 60 C124 60 148 76 144 106 C141 97 137 92 132 90 C122 95 110 95 100 92 C90 95 78 95 68 90 C63 92 59 97 56 106 Z" {...H} /><path d="M84 66 q-3 14 -1 26 M100 64 v28 M116 66 q3 14 1 26" fill="none" stroke={hair.ink} strokeWidth="1" opacity="0.7" /></> : null}
         {style === "crop" ? <><path d="M55 108 C50 72 74 56 102 56 C130 56 150 74 145 108 C143 98 139 90 134 86 C112 93 86 87 74 74 C64 82 58 94 55 108 Z" {...H} /><path d="M82 64 q14 14 40 16 M96 60 q12 10 30 12" fill="none" stroke={hair.ink} strokeWidth="1" opacity="0.7" /></> : null}
         {style === "curls" ? range(62, 138, 12.6).map((x, i) => <circle key={x} cx={x} cy={84 - (1 - ((x - 100) / 40) ** 2) * 12 + (i % 2) * 2} r="10.500" {...H} />) : null}

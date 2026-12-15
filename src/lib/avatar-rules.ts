@@ -1,11 +1,11 @@
 /** Validate saved option ids without changing the approved portrait artwork. */
 import { z } from "zod";
-import { BACKDROPS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SKINS, type AvatarLook } from "@/content/avatar";
+import { BACKDROPS, FACE_SHAPES, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SKINS, type AvatarLook } from "@/content/avatar";
 import { cleanText } from "./club-rules";
-const choices = { skin: SKINS, hair: HAIRS, hairColor: HAIR_COLORS, mood: MOODS, jumper: JUMPERS, hat: HATS, glasses: GLASSES, backdrop: BACKDROPS };
+const choices = { face: FACE_SHAPES, skin: SKINS, hair: HAIRS, hairColor: HAIR_COLORS, mood: MOODS, jumper: JUMPERS, hat: HATS, glasses: GLASSES, backdrop: BACKDROPS };
 const option = (list: { id: string }[]) => z.string().max(40).refine((id) => list.some((x) => x.id === id), "Unknown portrait option");
 export const avatarLookSchema = z.strictObject({
-  skin: option(SKINS), hair: option(HAIRS), hairColor: option(HAIR_COLORS), mood: option(MOODS),
+  face: option(FACE_SHAPES).optional(), skin: option(SKINS), hair: option(HAIRS), hairColor: option(HAIR_COLORS), mood: option(MOODS),
   jumper: option(JUMPERS), hat: option(HATS), glasses: option(GLASSES), backdrop: option(BACKDROPS),
   extras: z.array(option(EXTRAS)).max(EXTRAS.length).transform((ids) => [...new Set(ids)]),
 });
