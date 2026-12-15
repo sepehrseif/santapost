@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { isEditable, normaliseCode } from "./club-rules";
 import { clubInput } from "./club-schemas";
-import { NOTICES, addMember, clubById, fail, memberName, notify, supabaseAdmin } from "./clubs.server";
+import { NOTICES, ensurePublicProfileName, addMember, clubById, fail, memberName, notify, supabaseAdmin } from "./clubs.server";
 
 const columns = (d: z.output<typeof clubInput>) => ({
   name: d.name,
@@ -25,12 +25,14 @@ export const createClub = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => clubInput.parse(d))
   .handler(async ({ data, context }) => {
+    const publicName = await ensurePublicProfileName(context.userId, data.organizerName);
+    if (!publicName.ok) return publicName;
     const { data: club, error } = await context.supabase.from("clubs").insert({ ...columns(data), organizer_id: context.userId }).select("id").single();
     if (error || !club) {
       console.error("createClub", error?.message);
       return fail("error");
     }
-    const { error: memberError } = await supabaseAdmin.from("club_members").insert({ club_id: club.id, user_id: context.userId, role: "organizer", display_name: data.organizerName });
+    const { error: memberError } = await supabaseAdmin.from("club_members").insert({ club_id: club.id, user_id: context.userId, role: "organizer", display_name: publicName.name });
     if (memberError) {
       console.error("createClub member", memberError.message);
       await supabaseAdmin.from("clubs").delete().eq("id", club.id);

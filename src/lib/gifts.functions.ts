@@ -8,8 +8,9 @@ import { exchangeDb as db, exchangeFailure, projectGift, senderSnapshot } from "
 export const sendAccountGift = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((input) => sendInput.parse(input))
   .handler(async ({ data, context }) => {
-    if (!(await accountOf(context.userId))?.confirmed) return { ok: false as const, code: "verified" };
-    const sender = await senderSnapshot(context.userId);
+    const account = await accountOf(context.userId);
+    if (!account?.confirmed) return { ok: false as const, code: "verified" };
+    const sender = await senderSnapshot(context.userId, account.email);
     const { data: id, error } = await db.rpc("send_account_gift", { p_actor: context.userId, p_assignment: data.assignmentId, p_payload: data.parcel as Json, p_sender_name: sender.name, p_sender_look: sender.look as Json | null });
     if (error) return exchangeFailure(error);
     const receipt = await db.from("account_gifts").select("*").eq("id", id).eq("sender_id", context.userId).single();

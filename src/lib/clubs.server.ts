@@ -5,8 +5,8 @@
  */
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { NOTICES } from "@/content/club";
-import { MAX_MEMBERS, canJoin } from "./club-rules";
+import { AUTH_COPY, NOTICES } from "@/content/club";
+import { MAX_MEMBERS, canJoin, publicProfileName } from "./club-rules";
 import { hashToken, isUuid } from "./invite-token";
 
 export type Fail = { ok: false; code: string };
@@ -57,8 +57,28 @@ export async function findInvitation(token: string, viewer: Account | null) {
   return mine;
 }
 
+/** Remove an email-derived default before club membership makes a profile readable to friends. */
+export async function ensurePublicProfileName(userId: string, clubName?: string): Promise<{ ok: true; name: string } | Fail> {
+  const [account, profile] = await Promise.all([
+    accountOf(userId),
+    supabaseAdmin.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
+  ]);
+  if (!account || profile.error || !profile.data) return fail("error");
+  const oldName = profile.data.display_name;
+  const name = publicProfileName(oldName, account.email, AUTH_COPY.publicName);
+  if (name !== oldName) {
+    const members = await supabaseAdmin.from("club_members").update({ display_name: name }).eq("user_id", userId).eq("display_name", oldName);
+    if (members.error) return fail("error");
+    const updated = await supabaseAdmin.from("profiles").update({ display_name: name }).eq("id", userId).eq("display_name", oldName).select("id").maybeSingle();
+    if (updated.error || !updated.data) return fail("error");
+  }
+  return { ok: true, name: clubName === undefined ? name : publicProfileName(clubName, account.email, AUTH_COPY.publicName) };
+}
+
 /** Adds a player to a club, or tells why not. Never creates a second membership. */
 export async function addMember(club: { id: string; status: string; join_deadline: string | null }, userId: string): Promise<{ ok: true; already: boolean } | Fail> {
+  const publicName = await ensurePublicProfileName(userId);
+  if (!publicName.ok) return publicName;
   const { data: existing } = await supabaseAdmin.from("club_members").select("id, membership_status").eq("club_id", club.id).eq("user_id", userId).maybeSingle();
   if (existing?.membership_status === "active") return { ok: true, already: true };
   if (existing?.membership_status === "removed") return fail("removed");
@@ -70,8 +90,7 @@ export async function addMember(club: { id: string; status: string; join_deadlin
     const { error } = await supabaseAdmin.from("club_members").update({ membership_status: "active", joined_at: new Date().toISOString() }).eq("id", existing.id);
     return error ? fail("error") : { ok: true, already: false };
   }
-  const { data: profile } = await supabaseAdmin.from("profiles").select("display_name").eq("id", userId).maybeSingle();
-  const { error } = await supabaseAdmin.from("club_members").insert({ club_id: club.id, user_id: userId, role: "member", display_name: profile?.display_name ?? "A new friend" });
+  const { error } = await supabaseAdmin.from("club_members").insert({ club_id: club.id, user_id: userId, role: "member", display_name: publicName.name });
   // 23505: a second request won the race; the membership exists, which is what was asked for.
   if (error && error.code !== "23505") return fail("error");
   return { ok: true, already: !!error };

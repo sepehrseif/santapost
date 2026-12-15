@@ -60,7 +60,7 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { emailRedirectTo: back, data: { display_name: name.trim() || player?.name || "", avatar_id: player?.avatar ?? "av-fox" } },
+          options: { emailRedirectTo: back, data: { display_name: name.trim() || player?.name || AUTH_COPY.publicName, avatar_id: player?.avatar ?? "av-fox" } },
         });
         if (error) setProblem(authTrouble(error));
         else if (!data.session) setMode("sentSignUp");

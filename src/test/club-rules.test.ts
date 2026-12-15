@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canJoin, cleanText, emailMatches, fillLetter, inviteState, isEditable, isoToZoned, maskEmail, normaliseCode, safeRedirect, zonedToIso } from "@/lib/club-rules";
+import { publicProfileName, canJoin, cleanText, emailMatches, fillLetter, inviteState, isEditable, isoToZoned, maskEmail, normaliseCode, safeRedirect, zonedToIso } from "@/lib/club-rules";
 import { clubInput, inviteInput, tokenInput } from "@/lib/club-schemas";
 import { hashToken, newToken } from "@/lib/invite-token";
 
@@ -85,5 +85,17 @@ describe("returning after sign-in", () => {
     expect(safeRedirect("https://evil.example")).toBeUndefined();
     expect(safeRedirect("/\\evil.example")).toBeUndefined();
     expect(safeRedirect(undefined)).toBeUndefined();
+  });
+});
+
+describe("private email defaults", () => {
+  it("uses a neutral name for missing or email-derived public names, including truncated defaults", () => {
+    expect(publicProfileName("", "secret.person@example.invalid", "A mystery Santa")).toBe("A mystery Santa");
+    expect(publicProfileName(" SECRET.Person ", "secret.person@example.invalid", "A mystery Santa")).toBe("A mystery Santa");
+    expect(publicProfileName("a".repeat(40), "a".repeat(60) + "@example.invalid", "A mystery Santa")).toBe("A mystery Santa");
+  });
+  it("keeps a chosen public nickname without copying any part of an email", () => {
+    expect(publicProfileName(" Winter Fox ", "secret.person@example.invalid", "A mystery Santa")).toBe("Winter Fox");
+    expect(publicProfileName("Winter Fox", null, "A mystery Santa")).toBe("Winter Fox");
   });
 });
