@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { FestiveInk } from "@/components/design/FestiveInk";
 import { Shell } from "@/components/Shell";
 import { CollectStamp, InkStamp } from "@/components/design/Stamps";
 import { ALBUM_COPY as C, STAMP_SERIES, POSTMARKS, type CollectibleStamp } from "@/content/collection";
@@ -27,6 +28,7 @@ function Album() {
     <p role="note" className="airmail mb-6 p-1"><span className="type-label block bg-background px-3 py-2">{C.banner}</span></p>
     <p className="type-label text-primary">{C.kicker}</p><h1 className="mt-1 text-4xl sm:text-5xl">{C.title}</h1><p className="mt-3 max-w-2xl text-lg text-foreground/80">{C.lead}</p>
     <div className="mt-6 flex flex-wrap gap-3"><button className="btn btn-paper btn-sm" onClick={() => setOwned(SAMPLE_ALBUM)}>{C.sample}</button><button className="btn btn-paper btn-sm" onClick={() => setOwned({})}>{C.empty}</button></div>
+      <FestiveInk kind="theatre" className="mt-5 w-full max-w-lg" />
     {STAMP_SERIES.map((series) => <section key={series.id} className="paper-sheet mt-8 p-5 sm:p-8" aria-label={series.name}>
       <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"><div><h2 className="text-2xl">{series.name}</h2><p className="mt-1 text-foreground/70">{series.note}</p></div><p className="type-label self-end text-primary">{C.of(series.stamps.filter((s) => owned[s.id]).length, series.stamps.length)}</p></div>
       <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3">{series.stamps.map((s, i) => <button key={s.id} className="group min-w-0 text-center" onClick={() => setDetail(s)} aria-label={`${s.name} · ${owned[s.id] ? C.collected : s.how}`}>

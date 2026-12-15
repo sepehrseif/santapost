@@ -21,3 +21,7 @@ No sender name is added; tag and letter use anonymous sample addressing. The mes
 ## Checks
 
 Desktop 1280×1800 and phone-sized 390×844: message edit, paper/ribbon/bow/sprig/tag/seal choices, completed wrapping and reset, no sideways overflow or page errors. No real sending or saved gift tested.
+
+## Low-credit reference details
+
+Reference sheets 14–17 now inform separate original ink drawings in `FestiveInk.tsx`: 14 garlands on recipients, 15 Nutcracker theatre above the album, 16 pastel stationery and a new wrapping paper, 17 hanging ornaments above the studio. These are lightweight source drawings using existing palette tokens, not copied reference images. No additional image generation was used. Verified at 1280×1800 and 390×844, including selecting and wrapping with the new paper.

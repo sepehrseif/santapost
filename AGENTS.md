@@ -56,3 +56,5 @@ use the editor.
 - Unapproved design previews are their own routes, unlinked from navigation, `noindex`, disallowed in `robots.txt`, with local state only and handover notes in `docs/design/`. Why: the owner reviews designs before any functionality is connected.
 
 - Design parcels and collectible postage use `src/components/design/` with option ids and text in `src/content/`; they never award stamps or save gifts. Why: previews must stay separate from real game rules.
+
+- Reusable decorative ink drawings live in `src/components/design/FestiveInk.tsx` and use existing palette tokens. Why: reference-inspired details need no additional generated media.

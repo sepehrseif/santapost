@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { Art } from "@/components/Art";
 import { Portrait } from "@/components/avatar/Portrait";
 import { GiftBox } from "@/components/GiftBox";
+import { FestiveInk } from "@/components/design/FestiveInk";
 import { Shell } from "@/components/Shell";
 import { BACKDROPS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as C, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
 import { seo } from "@/lib/seo";
@@ -52,6 +53,7 @@ function Studio() {
       <h1 className="text-primary text-5xl leading-[0.9] font-black sm:text-6xl">{C.title}</h1>
       <p className="mt-3 max-w-xl text-lg">{C.lead}</p>
 
+      <FestiveInk kind="ornaments" className="mt-5 w-full max-w-lg" />
       <div className="mt-7 grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10">
         {/* The portrait stays in view on phones while options scroll beneath it. */}
         <div className="bg-background sticky top-0 z-10 -mx-4 px-4 py-3 lg:top-6 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">

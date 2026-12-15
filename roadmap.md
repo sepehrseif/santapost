@@ -19,4 +19,6 @@ Earlier work (artwork, demo loop, audio, mailbox redesign) is done.
 - [x] Stamps and collections preview at /album: collectible stamps, ink postmarks, opening and hinging new stamps.
 
 ## Reference review
-- [x] Reviewed photos 14–17 and explained they were underused: new stamps referenced the existing parade, not these sheets. A closer fine-ink / Nutcracker-inspired revision has not been requested yet.
+- [x] Reviewed photos 14–17 and explained they were underused: new stamps referenced the existing parade, not these sheets. The follow-up applies their motifs across four separate preview areas.
+
+- [x] Applied references 14–17 across recipients (garlands), album (Nutcracker theatre), wrapping (pastel stationery/paper), and studio (whimsical ornaments). Desktop and phone checks pass; no new media generation.

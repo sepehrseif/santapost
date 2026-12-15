@@ -27,6 +27,7 @@ export const PAPER_STYLES = [
   { id: "snowflake", label: "Blue snowflakes" },
   { id: "starry", label: "Gold stars on pine" },
   { id: "candy", label: "Candy stripe" },
+  { id: "pastel", label: "Pastel ink bows" },
 ];
 
 export const RIBBON_STYLES = [

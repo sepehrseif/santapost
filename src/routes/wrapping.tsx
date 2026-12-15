@@ -1,6 +1,7 @@
 /** Local-only wrapping-table design preview; no gifts are saved or delivered. */
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { FestiveInk } from "@/components/design/FestiveInk";
 import { Shell } from "@/components/Shell";
 import { Art } from "@/components/Art";
 import { Parcel, type WrapStage } from "@/components/design/Parcel";
@@ -49,6 +50,7 @@ function Wrapping() {
       <aside className="scallop p-5 lg:sticky lg:top-24">
         <Parcel look={look} stage={stage} calm={calm} title={stage === 0 ? C.bare : C.kicker} to={C.toName} className="mx-auto w-full max-w-sm" />
         <div className={`paper-sheet p-4 ${look.card === "airmail" ? "border-4 border-dashed border-primary/50" : ""}`}>
+          <FestiveInk kind="pastel" className="mb-3 w-full" />
           <p className="type-label text-primary">{C.cardPreview}</p><p className="mt-2 font-hand text-xl">{C.to} {C.toName},</p>
           <p className="my-3 whitespace-pre-wrap break-words font-hand text-xl">{look.message}</p><p className="font-hand text-lg">{C.from} {C.fromName}</p>
         </div>

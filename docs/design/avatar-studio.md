@@ -76,3 +76,7 @@ Not verified: screen readers, real phones, and sound by ear.
 ## Christmas expansion
 
 Added elf, wreath and pudding hats; reindeer and present knits; Rudolph nose, bell collar, tinsel, snowflakes, mistletoe and cocoa. Five optional backdrops: plain, snow, wreath, lights and pines. New hats that cover the top knot join the covering-hat list. Sample looks include these Christmas pieces. Missing backdrops render plain, preserving older portrait records visually.
+
+## Low-credit reference details
+
+Reference sheets 14–17 now inform separate original ink drawings in `FestiveInk.tsx`: 14 garlands on recipients, 15 Nutcracker theatre above the album, 16 pastel stationery and a new wrapping paper, 17 hanging ornaments above the studio. These are lightweight source drawings using existing palette tokens, not copied reference images. No additional image generation was used. Verified at 1280×1800 and 390×844, including selecting and wrapping with the new paper.

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Art } from "@/components/Art";
 import { Portrait } from "@/components/avatar/Portrait";
 import { InkStamp } from "@/components/design/Stamps";
+import { FestiveInk } from "@/components/design/FestiveInk";
 import { Shell } from "@/components/Shell";
 import { RECIPIENTS_COPY as C } from "@/content/recipients";
 import { SAMPLE_MYSTERY_RECIPIENTS as PEOPLE } from "@/content/samples";
@@ -59,6 +60,7 @@ function Recipients() {
         <Art name="santa" width={400} height={400} fetchPriority="high" className="anim-sway hidden aspect-square w-36 object-contain sm:block" />
       </header>
 
+      <FestiveInk kind="garland" className="mt-5 w-full max-w-lg" />
       <ul className="mt-10 grid gap-8 md:grid-cols-3" aria-label="Sample recipients">
         {PEOPLE.map((p, i) => {
           const on = chosen?.id === p.id;
