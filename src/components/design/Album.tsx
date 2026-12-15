@@ -11,7 +11,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 export function Album({ earned, seen, onHinge }: { earned?: Record<string, string>; seen?: string[]; onHinge?: (id: string) => void }) {
   const C = earned ? { ...PREVIEW_COPY, ...ACCOUNT_ALBUM_COPY } : PREVIEW_COPY;
   const calm = useCalm();
-  const [owned, setOwned] = useState<Record<string, string>>(earned ? Object.fromEntries(Object.entries(earned).filter(([id]) => seen?.includes(id))) : SAMPLE_ALBUM);
+  const [previewOwned, setOwned] = useState<Record<string, string>>(SAMPLE_ALBUM);
+  const owned = earned ? Object.fromEntries(Object.entries(earned).filter(([id]) => seen?.includes(id))) : previewOwned;
   const [detail, setDetail] = useState<CollectibleStamp | null>(null);
   const [arrival, setArrival] = useState<CollectibleStamp | null>(null);
   const [opened, setOpened] = useState(false);

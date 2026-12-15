@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { PUBLIC_TASTE_TAGS } from "@/content/taste";
 import type { GiftWriter } from "./interfaces";
-const model = () => process.env["LOVABLE_AI_MODEL"] ?? "google/gemini-3-flash-preview";
+const model = () => process.env["LOVABLE_AI_MODEL"] ?? "google/gemini-3.1-flash-lite";
 async function askJSON(system: string, input: unknown): Promise<unknown> {
   const key = process.env["LOVABLE_API_KEY"];
   if (!key) throw new Error("AI_UNAVAILABLE");

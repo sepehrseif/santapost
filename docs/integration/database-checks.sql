@@ -1,20 +1,20 @@
 -- Run only after the managed migration, in one transaction. All fixtures roll back.
 begin;
 insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values
-('10000000-0000-4000-8000-000000000001','santa-integration-a@example.invalid',now(),'{"display_name":"Integration A"}'),
-('10000000-0000-4000-8000-000000000002','santa-integration-b@example.invalid',now(),'{"display_name":"Integration B"}'),
-('10000000-0000-4000-8000-000000000003','santa-integration-c@example.invalid',now(),'{"display_name":"Integration C"}');
+('10000000-0001-4000-8000-000000000001','santa-integration-a@example.invalid',now(),'{"display_name":"Integration A"}'),
+('10000000-0002-4000-8000-000000000002','santa-integration-b@example.invalid',now(),'{"display_name":"Integration B"}'),
+('10000000-0003-4000-8000-000000000003','santa-integration-c@example.invalid',now(),'{"display_name":"Integration C"}');
 insert into public.worldwide_entries(user_id,alias,available) values
-('10000000-0000-4000-8000-000000000001','Winter A',true),
-('10000000-0000-4000-8000-000000000002','Winter B',true),
-('10000000-0000-4000-8000-000000000003','Winter C',true);
-insert into public.clubs(id,organizer_id,name) values('20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Integration test club');
+('10000000-0001-4000-8000-000000000001','Winter A',true),
+('10000000-0002-4000-8000-000000000002','Winter B',true),
+('10000000-0003-4000-8000-000000000003','Winter C',true);
+insert into public.clubs(id,organizer_id,name) values('20000000-0000-4000-8000-000000000001','10000000-0001-4000-8000-000000000001','Integration test club');
 insert into public.club_members(club_id,user_id,role,display_name) values
-('20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','organizer','A'),
-('20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','member','B'),
-('20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000003','member','C');
+('20000000-0000-4000-8000-000000000001','10000000-0001-4000-8000-000000000001','organizer','A'),
+('20000000-0000-4000-8000-000000000001','10000000-0002-4000-8000-000000000002','member','B'),
+('20000000-0000-4000-8000-000000000001','10000000-0003-4000-8000-000000000003','member','C');
 do $$
-declare a uuid:='10000000-0000-4000-8000-000000000001'; b uuid:='10000000-0000-4000-8000-000000000002'; c uuid:='10000000-0000-4000-8000-000000000003'; club uuid:='20000000-0000-4000-8000-000000000001'; r uuid; r2 uuid; x uuid; y uuid; g uuid; caught boolean; i int;
+declare a uuid:='10000000-0001-4000-8000-000000000001'; b uuid:='10000000-0002-4000-8000-000000000002'; c uuid:='10000000-0003-4000-8000-000000000003'; club uuid:='20000000-0000-4000-8000-000000000001'; r uuid; r2 uuid; x uuid; y uuid; g uuid; caught boolean; i int;
 parcel jsonb:='{"card":"folded","message":"A little winter magic.","paper":"pastel","ribbon":"string","bow":"knot","tag":"star","seal":"blue","sprig":"holly"}';
 begin
   caught:=false; begin perform public.start_club_round(b,club,jsonb_build_object(a,b,b,c,c,a)); exception when others then caught:=true; end;
@@ -51,20 +51,20 @@ begin
   if has_function_privilege('authenticated','public.start_club_round(uuid,uuid,jsonb)','EXECUTE') or has_function_privilege('anon','public.send_account_gift(uuid,uuid,jsonb,text,jsonb)','EXECUTE') then raise exception 'FAIL privileged RPC grants'; end if;
 end $$;
 insert into public.account_collections(user_id,state,version) values
-('10000000-0000-4000-8000-000000000001','{"test":"A"}',1),('10000000-0000-4000-8000-000000000002','{"test":"B"}',1);
+('10000000-0001-4000-8000-000000000001','{"test":"A"}',1),('10000000-0002-4000-8000-000000000002','{"test":"B"}',1);
 insert into public.player_tastes(user_id,answers) values
-('10000000-0000-4000-8000-000000000001','{"evening":"Private A"}'),('10000000-0000-4000-8000-000000000002','{"evening":"Private B"}');
+('10000000-0001-4000-8000-000000000001','{"evening":"Private A"}'),('10000000-0002-4000-8000-000000000002','{"evening":"Private B"}');
 set local role authenticated;
-select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
+select set_config('request.jwt.claims','{"sub":"10000000-0001-4000-8000-000000000001","role":"authenticated"}',true);
 do $$
 begin
  if (select count(*) from public.account_collections)<>1 then raise exception 'FAIL cross-account collection read'; end if;
  if (select count(*) from public.player_tastes)<>1 then raise exception 'FAIL cross-account private answers'; end if;
- update public.account_collections set state='{"changed":true}',version=2 where user_id='10000000-0000-4000-8000-000000000002';
+ update public.account_collections set state='{"changed":true}',version=2 where user_id='10000000-0002-4000-8000-000000000002';
  if found then raise exception 'FAIL cross-account collection write'; end if;
- update public.account_collections set state='{"version":2}',version=2 where user_id='10000000-0000-4000-8000-000000000001' and version=1;
+ update public.account_collections set state='{"version":2}',version=2 where user_id='10000000-0001-4000-8000-000000000001' and version=1;
  if not found then raise exception 'FAIL owner collection write'; end if;
- update public.account_collections set state='{"stale":true}',version=2 where user_id='10000000-0000-4000-8000-000000000001' and version=1;
+ update public.account_collections set state='{"stale":true}',version=2 where user_id='10000000-0001-4000-8000-000000000001' and version=1;
  if found then raise exception 'FAIL stale version overwrote newer data'; end if;
 end $$;
 reset role;

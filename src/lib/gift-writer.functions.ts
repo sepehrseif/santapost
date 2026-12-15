@@ -27,7 +27,7 @@ export const suggestAccountGift = createServerFn({ method: "POST" }).middleware(
       const hints = Object.keys(answers).length ? await classifyPrivateTaste(answers) : [];
       const ideas = await gatewayWriter.suggest({ kind: "postcard", tone: "sweet", recipientName: "", hints });
       const parsed = ideasSchema.parse(ideas);
-      const saved = await db.from("ai_suggestions").upsert({ assignment_id: data.assignmentId, giver_id: context.userId, taste_updated_at: taste?.updated_at ?? null, ideas: parsed as Json, created_at: new Date().toISOString() });
+      const saved = await db.from("ai_suggestions").upsert({ assignment_id: data.assignmentId, giver_id: context.userId, taste_updated_at: taste?.updated_at ?? null, ideas: parsed as NonNullable<Json>, created_at: new Date().toISOString() });
       if (saved.error) return exchangeFailure(saved.error);
       return { ok: true as const, ideas: parsed };
     } catch { return { ok: false as const, code: "ai_unavailable" }; }

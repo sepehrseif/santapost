@@ -16,11 +16,11 @@ Avatar saving, the approved studio and shared portrait rendering are included. T
 
 ## Database handoff
 
-`database-contract.sql` is a specification for Lovable to record in a managed migration, not an applied migration. It adds `profiles.avatar_look`, seven account/exchange/AI tables, grants/policies, and transactional RPCs. Do not edit historical migrations or run unrecorded DDL. Existing data and tables must remain intact.
+Lovable applied the contract as `drizzle/migrations/0002_account_gifts_exchange_contract.sql` in commit `48489f3e51b8ffe2c7eedcbcf5769795404f9dd5`. `database-contract.sql` remains a reference specification. It adds `profiles.avatar_look`, seven account/exchange/AI tables, grants/policies, and transactional RPCs. Do not edit historical migrations or run unrecorded DDL. Existing data and tables must remain intact.
 
 `database-checks.sql` uses three test accounts in one rolled-back transaction. It checks organizer permissions, idempotency, membership locking, self-match prevention, private RPC permissions, unauthorized opens/sends, expiry, AI budget, owner-only data and optimistic writes. No emails or permanent test accounts should be created by this script.
 
-Lovable's current docs describe AI runtime calls as metered gateway usage, distinct from editor requests: https://docs.lovable.dev/features/ai . The server defaults to `google/gemini-3-flash-preview`; confirm the supported low-cost Gemini identifier and managed secret in the deployed environment without exposing keys. Text-only classification and three short suggestions are bounded; no image generation is added.
+Lovable's current docs describe AI runtime calls as metered gateway usage, distinct from editor requests: https://docs.lovable.dev/features/ai . The server defaults to `google/gemini-3.1-flash-lite`; Lovable confirmed that this is the lowest-cost supported Gemini chat model in this workspace and that the managed secret is configured; no key value was returned. Text-only classification and three short suggestions are bounded; no image generation is added.
 
 ## Release gate
 
@@ -29,3 +29,11 @@ Do not publish while database setup, SQL checks, two-account flow, browser check
 ## Rollback
 
 For unmerged work, keep the release branch separate. For a merged release, create ordinary revert commits for its merge(s); never reset or force-push shared history. Publish the reverted app snapshot only when needed. The additive database migration may remain in place when reverting app code; do not drop tables containing gifts or collections. Back up live data before any later schema rollback.
+
+## Integration verification, 2026-12-15
+
+Lovable reported that all transactional database checks passed after correcting the fixture UUIDs to avoid the existing username trigger's 12-character prefix collision. The corrected UUIDs are now in `database-checks.sql`. Rollback left no fixture accounts, clubs, gifts, assignments, collections or AI budget rows. This verifies database rules, not browser flows.
+
+The managed migration and regenerated types have been merged into the feature branch. Application database aliases now use the generated schema directly. Stamp ownership follows refreshed account state, including updates from another device; decorative postmarks are explicitly samples.
+
+Browser verification remains blocked: the computer-use tool failed before opening the local preview with an expired continuation error. Full authenticated end-to-end testing and a live AI suggestion are not yet verified. No publication is authorized until these release gates pass.

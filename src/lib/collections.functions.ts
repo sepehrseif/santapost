@@ -22,7 +22,7 @@ export const saveCollection = createServerFn({ method: "POST" }).middleware([req
   .inputValidator((input) => collectionSaveInput.parse(input))
   .handler(async ({ data, context }) => {
     const db = context.supabase as unknown as SupabaseClient<AppDatabase>;
-    const state = stripAuthoritativeGifts(data.state) as unknown as Json;
+    const state = stripAuthoritativeGifts(data.state) as unknown as NonNullable<Json>;
     const columns = { state, version: data.version + 1, updated_at: new Date().toISOString() };
     const result = data.version === 0
       ? await db.from("account_collections").insert({ user_id: context.userId, ...columns }).select("version").maybeSingle()

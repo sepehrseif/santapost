@@ -10,6 +10,7 @@ vi.mock("@/lib/sound", () => ({ play: vi.fn() }));
 vi.mock("@/lib/use-ready", () => ({ useCalm: () => true }));
 vi.mock("@tanstack/react-router", () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span> }));
 import { WrappingTable } from "@/components/design/WrappingTable";
+import { Album } from "@/components/design/Album";
 import { Recipients } from "@/components/design/Recipients";
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 it("never sends a wrapped card without explicit approval and blocks repeat sends", async () => {
@@ -44,4 +45,15 @@ it("Santa chooses from the actual supplied letters and reserves only on continue
   fireEvent.click(screen.getByRole("button", { name: "Start wrapping" }));
   await act(async () => {});
   expect(next).toHaveBeenCalledWith(SAMPLE_MYSTERY_RECIPIENTS[2]!.id, "santa");
+});
+
+it("updates the real album when another device hinges an earned stamp", () => {
+  const earned = { robin: "2026-12-15" };
+  const { rerender } = render(<Album earned={earned} seen={[]} />);
+  expect(screen.queryByRole("button", { name: "The Early Robin · Collected" })).not.toBeInTheDocument();
+  rerender(<Album earned={earned} seen={["robin"]} />);
+  expect(screen.getByRole("button", { name: "The Early Robin · Collected" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Open a new stamp" })).toBeDisabled();
+  rerender(<Album earned={{}} seen={["robin"]} />);
+  expect(screen.queryByRole("button", { name: "The Early Robin · Collected" })).not.toBeInTheDocument();
 });
