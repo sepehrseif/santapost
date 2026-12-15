@@ -16,6 +16,7 @@ import { Route as ExchangeRouteImport } from './routes/exchange'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as MailboxRouteImport } from './routes/mailbox'
 import { Route as PassportRouteImport } from './routes/passport'
+import { Route as RecipientsRouteImport } from './routes/recipients'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScrapbookRouteImport } from './routes/scrapbook'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -61,6 +62,11 @@ const MailboxRoute = MailboxRouteImport.update({
 const PassportRoute = PassportRouteImport.update({
   id: '/passport',
   path: '/passport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecipientsRoute = RecipientsRouteImport.update({
+  id: '/recipients',
+  path: '/recipients',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
+  '/recipients': typeof RecipientsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
+  '/recipients': typeof RecipientsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
+  '/recipients': typeof RecipientsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
+    | '/recipients'
     | '/reset-password'
     | '/scrapbook'
     | '/settings'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
+    | '/recipients'
     | '/reset-password'
     | '/scrapbook'
     | '/settings'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
+    | '/recipients'
     | '/reset-password'
     | '/scrapbook'
     | '/settings'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   MailboxRoute: typeof MailboxRoute
   PassportRoute: typeof PassportRoute
+  RecipientsRoute: typeof RecipientsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScrapbookRoute: typeof ScrapbookRoute
   SettingsRoute: typeof SettingsRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/passport'
       fullPath: '/passport'
       preLoaderRoute: typeof PassportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recipients': {
+      id: '/recipients'
+      path: '/recipients'
+      fullPath: '/recipients'
+      preLoaderRoute: typeof RecipientsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   MailboxRoute: MailboxRoute,
   PassportRoute: PassportRoute,
+  RecipientsRoute: RecipientsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScrapbookRoute: ScrapbookRoute,
   SettingsRoute: SettingsRoute,

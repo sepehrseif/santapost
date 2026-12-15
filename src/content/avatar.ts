@@ -10,6 +10,7 @@ export type AvatarLook = {
   hat: string;
   glasses: string;
   extras: string[];
+  backdrop: string;
 };
 
 /** Gouache pigments used by the portrait artwork. Kept here so a re-skin swaps one table. */
@@ -25,6 +26,7 @@ export const PIGMENT = {
   brown: "#8A5A3A", brownInk: "#5E3B24",
   ginger: "#C98A4B",
   ink: "#302B27",
+  sky: "#CFDFE6", night: "#243B4C", parchment: "#EADBC4",
 };
 
 export const SKINS = [
@@ -73,6 +75,8 @@ export const JUMPERS = [
   { id: "hearts", label: "Butter hearts" },
   { id: "ginger", label: "Gingerbread" },
   { id: "cardigan", label: "Granny cardigan" },
+  { id: "reindeer", label: "Rudolph knit" },
+  { id: "presents", label: "Pile of presents" },
 ];
 
 export const HATS = [
@@ -83,6 +87,9 @@ export const HATS = [
   { id: "earmuffs", label: "Earmuffs" },
   { id: "beret", label: "Beret" },
   { id: "crown", label: "Cracker crown" },
+  { id: "elf", label: "Elf hat" },
+  { id: "wreath", label: "Holly wreath" },
+  { id: "pudding", label: "Pudding hat" },
 ];
 
 export const GLASSES = [
@@ -102,18 +109,33 @@ export const EXTRAS = [
   { id: "freckles", label: "Freckles" },
   { id: "moustache", label: "Moustache" },
   { id: "beard", label: "Beard" },
+  { id: "nose", label: "Rudolph nose" },
+  { id: "bells", label: "Jingle bell collar" },
+  { id: "tinsel", label: "Gold tinsel" },
+  { id: "snowflakes", label: "Snow in your hair" },
+  { id: "mistletoe", label: "Mistletoe" },
+  { id: "cocoa", label: "Mug of cocoa" },
 ];
 
-export const DEFAULT_LOOK: AvatarLook = { skin: "s2", hair: "bob", hairColor: "chestnut", mood: "smile", jumper: "fairisle", hat: "none", glasses: "none", extras: [] };
+/** The painted scene behind the portrait inside its stamp. */
+export const BACKDROPS = [
+  { id: "plain", label: "Plain paper" },
+  { id: "snow", label: "Falling snow" },
+  { id: "wreath", label: "Front-door wreath" },
+  { id: "lights", label: "Fairy lights" },
+  { id: "pines", label: "Snowy pines" },
+];
+
+export const DEFAULT_LOOK: AvatarLook = { skin: "s2", hair: "bob", hairColor: "chestnut", mood: "smile", jumper: "fairisle", hat: "none", glasses: "none", extras: [], backdrop: "plain" };
 
 /** Example portraits for the design review. Invented characters, never shown as real players. */
 export const SAMPLE_LOOKS: { name: string; hello: string; look: AvatarLook }[] = [
-  { name: "Juniper", hello: "Collects mugs. Owns one plant.", look: { skin: "s2", hair: "bob", hairColor: "copper", mood: "smile", jumper: "fairisle", hat: "none", glasses: "round", extras: ["freckles"] } },
-  { name: "Otis", hello: "Will trade socks for biscuits.", look: { skin: "s5", hair: "crop", hairColor: "ink", mood: "grin", jumper: "tree", hat: "bobble", glasses: "none", extras: ["scarf"] } },
-  { name: "Marlowe", hello: "", look: { skin: "s4", hair: "curls", hairColor: "ink", mood: "wink", jumper: "baubles", hat: "none", glasses: "cat", extras: ["earrings"] } },
-  { name: "Greta", hello: "Knits faster than she talks.", look: { skin: "s1", hair: "bun", hairColor: "silver", mood: "cosy", jumper: "cardigan", hat: "none", glasses: "half", extras: ["bow"] } },
-  { name: "Bram", hello: "", look: { skin: "s3", hair: "none", hairColor: "chestnut", mood: "wow", jumper: "ginger", hat: "antlers", glasses: "square", extras: ["beard"] } },
-  { name: "Pixie", hello: "Still believes. Obviously.", look: { skin: "s6", hair: "puffs", hairColor: "candy", mood: "grin", jumper: "stripes", hat: "crown", glasses: "none", extras: ["holly", "earrings"] } },
+  { name: "Juniper", hello: "Collects mugs. Owns one plant.", look: { skin: "s2", hair: "bob", hairColor: "copper", mood: "smile", jumper: "fairisle", hat: "none", glasses: "round", extras: ["freckles", "snowflakes"], backdrop: "snow" } },
+  { name: "Otis", hello: "Will trade socks for biscuits.", look: { skin: "s5", hair: "crop", hairColor: "ink", mood: "grin", jumper: "tree", hat: "bobble", glasses: "none", extras: ["scarf", "cocoa"], backdrop: "pines" } },
+  { name: "Marlowe", hello: "", look: { skin: "s4", hair: "curls", hairColor: "ink", mood: "wink", jumper: "reindeer", hat: "none", glasses: "cat", extras: ["earrings", "tinsel"], backdrop: "lights" } },
+  { name: "Greta", hello: "Knits faster than she talks.", look: { skin: "s1", hair: "bun", hairColor: "silver", mood: "cosy", jumper: "cardigan", hat: "none", glasses: "half", extras: ["bow", "mistletoe"], backdrop: "wreath" } },
+  { name: "Bram", hello: "", look: { skin: "s3", hair: "none", hairColor: "chestnut", mood: "wow", jumper: "ginger", hat: "antlers", glasses: "square", extras: ["beard", "nose", "bells"], backdrop: "snow" } },
+  { name: "Pixie", hello: "Still believes. Obviously.", look: { skin: "s6", hair: "puffs", hairColor: "candy", mood: "grin", jumper: "presents", hat: "elf", glasses: "none", extras: ["holly", "earrings"], backdrop: "lights" } },
 ];
 
 export const STUDIO_COPY = {
@@ -144,4 +166,5 @@ export const STUDIO_TABS = [
   { id: "hat", label: "Hat" },
   { id: "glasses", label: "Glasses" },
   { id: "extras", label: "Extras" },
+  { id: "backdrop", label: "Backdrop" },
 ] as const;

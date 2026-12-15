@@ -6,7 +6,7 @@ import { Art } from "@/components/Art";
 import { Portrait } from "@/components/avatar/Portrait";
 import { GiftBox } from "@/components/GiftBox";
 import { Shell } from "@/components/Shell";
-import { DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as C, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
+import { BACKDROPS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as C, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
 import { seo } from "@/lib/seo";
 import { useCalm } from "@/lib/use-ready";
 
@@ -29,7 +29,7 @@ function Studio() {
   const shown = name.trim() || "Your name";
   const change = (patch: Partial<AvatarLook>) => { setLook((l) => ({ ...l, ...patch })); setStamped(0); };
   const toggleExtra = (id: string) => change({ extras: look.extras.includes(id) ? look.extras.filter((e) => e !== id) : [...look.extras, id] });
-  const shuffle = () => change({ skin: pick(SKINS), hair: pick(HAIRS), hairColor: pick(HAIR_COLORS), mood: pick(MOODS), jumper: pick(JUMPERS), hat: pick(HATS), glasses: pick(GLASSES), extras: EXTRAS.filter(() => Math.random() < 0.25).map((e) => e.id) });
+  const shuffle = () => change({ skin: pick(SKINS), hair: pick(HAIRS), hairColor: pick(HAIR_COLORS), mood: pick(MOODS), jumper: pick(JUMPERS), hat: pick(HATS), glasses: pick(GLASSES), extras: EXTRAS.filter(() => Math.random() < 0.2).map((e) => e.id), backdrop: pick(BACKDROPS) });
   const onTabKey = (e: KeyboardEvent) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
@@ -104,6 +104,9 @@ function Studio() {
             </Group> : null}
             {tab === "extras" ? <Group label="Extras · wear as many as you like">
               {EXTRAS.map((x) => <Choice key={x.id} label={x.label} on={look.extras.includes(x.id)} onPick={() => toggleExtra(x.id)}><Portrait look={{ ...look, extras: [x.id] }} className="w-full" /></Choice>)}
+            </Group> : null}
+            {tab === "backdrop" ? <Group label="Behind you in the stamp">
+              {BACKDROPS.map((b) => <Choice key={b.id} label={b.label} on={look.backdrop === b.id} onPick={() => change({ backdrop: b.id })}><Portrait look={{ ...look, backdrop: b.id }} className="w-full" /></Choice>)}
             </Group> : null}
           </div>
 

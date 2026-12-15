@@ -6,7 +6,7 @@ const CROPS = { full: "0 0 200 240", head: "22 2 156 172", chest: "16 150 168 92
 const BODY = "M24 246 C24 208 48 188 80 183 Q100 197 120 183 C152 188 176 208 176 246 Z";
 const PART = "M56 110 C52 78 74 58 100 58 C126 58 148 78 144 110 C140 92 124 76 100 70 C76 76 60 92 56 110 Z";
 /** Hats that sit on top of the head hide a top knot underneath. */
-const COVERING = ["bobble", "santa", "beret", "crown"];
+const COVERING = ["bobble", "santa", "beret", "crown", "elf", "pudding"];
 
 function star(cx: number, cy: number, r: number) {
   return Array.from({ length: 10 }, (_, i) => {
@@ -72,6 +72,23 @@ function Jumper({ id, clip }: { id: string; clip: string }) {
       <path d="M93 192 V246 M107 192 V246" stroke={P.creamInk} strokeWidth="1.2" />
       <circle cx="100" cy="212" r="3" fill={P.red} /><circle cx="100" cy="230" r="3" fill={P.red} />
     </> },
+    reindeer: { base: P.red, ink: P.redInk, trim: P.cream, art: <>
+      {snow.slice(0, 6).map(([x, y]) => <path key={x} d={`M${x - 4} ${y} h8 M${x} ${y - 4} v8`} stroke={P.cream} strokeWidth="1.4" strokeLinecap="round" />)}
+      <path d="M93 210 C90 202 84 198 80 192 M86 200 C82 200 79 198 76 196 M107 210 C110 202 116 198 120 192 M114 200 C118 200 121 198 124 196" fill="none" stroke={P.cream} strokeWidth="2.400" strokeLinecap="round" />
+      <ellipse cx="100" cy="220" rx="11" ry="12" fill={P.ginger} stroke={P.brownInk} strokeWidth="1" />
+      <ellipse cx="88" cy="210" rx="4" ry="2.400" fill={P.ginger} transform="rotate(-30 88 210)" /><ellipse cx="112" cy="210" rx="4" ry="2.400" fill={P.ginger} transform="rotate(30 112 210)" />
+      <circle cx="96" cy="216" r="1.200" fill={P.ink} /><circle cx="104" cy="216" r="1.200" fill={P.ink} />
+      <circle cx="100" cy="227" r="3.600" fill={P.coral} stroke={P.redInk} strokeWidth="0.8" />
+      <path d={zigzag(244, 5)} fill="none" stroke={P.cream} strokeWidth="1.6" />
+    </> },
+    presents: { base: P.forest, ink: P.forestInk, trim: P.red, art: <>
+      {([[30, P.red, P.butter], [52, P.butter, P.red], [74, P.blue, P.cream], [104, P.cream, P.red], [126, P.red, P.cream], [148, P.butter, P.forestInk], [166, P.blue, P.red]] as const).map(([x, c, r], i) => {
+        const h = i % 2 ? 14 : 18;
+        return <g key={x}><rect x={x - 8} y={232 - h} width="16" height={h} fill={c} stroke={P.forestInk} strokeWidth="0.8" /><path d={`M${x} ${232 - h} V232 M${x - 8} ${232 - h / 2} H${x + 8}`} stroke={r} strokeWidth="2" /><path d={`M${x} ${232 - h} q-5 -5 -6 0 q3 2 6 0 q5 -5 6 0 q-3 2 -6 0`} fill="none" stroke={r} strokeWidth="1.400" /></g>;
+      })}
+      <path d="M20 233 H180" stroke={P.cream} strokeWidth="2" />
+      {[44, 96, 140].map((x) => <polygon key={x} points={star(x, 202, 3)} fill={P.gold} />)}
+    </> },
   };
   const j = looks[id] ?? looks["fairisle"]!;
   return (
@@ -125,6 +142,70 @@ function Hat({ id }: { id: string }) {
       <path d="M59 84 L55 46 L74 64 L88 38 L100 62 L112 38 L126 64 L145 46 L141 84 Q100 72 59 84 Z" fill={P.gold} stroke={P.goldInk} strokeWidth="1.6" strokeLinejoin="round" />
       {[72, 100, 128].map((x) => <circle key={x} cx={x} cy={x === 100 ? 70 : 73} r="2.600" fill={P.red} />)}
       {[86, 114].map((x) => <circle key={x} cx={x} cy="71" r="2" fill={P.pink} />)}
+    </g>;
+    case "elf": return <g>
+      <path d="M52 84 C58 56 94 28 130 20 C150 16 166 24 172 40 C160 34 148 36 140 46 C138 60 144 72 148 84 Z" fill={P.forest} stroke={P.forestInk} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M84 50 q20 -10 40 -14" fill="none" stroke={P.pine} strokeWidth="1.400" />
+      <path d="M48 78 Q100 66 152 78 L152 90 L145 98 L138 88 L130 96 L122 86 L114 94 L106 85 L98 93 L90 85 L82 94 L74 86 L66 96 L58 88 L48 96 Z" fill={P.red} stroke={P.redInk} strokeWidth="1.400" strokeLinejoin="round" />
+      <circle cx="172" cy="46" r="6.500" fill={P.gold} stroke={P.goldInk} strokeWidth="1.200" /><path d="M168 48 h8" stroke={P.goldInk} strokeWidth="1" />
+    </g>;
+    case "wreath": return <g>
+      {range(196, 344, 12).map((a, i) => {
+        const r = (a * Math.PI) / 180;
+        const x = 100 + Math.cos(r) * 47, y = 98 + Math.sin(r) * 38;
+        return <ellipse key={a} cx={x} cy={y} rx="9.500" ry="4.500" fill={i % 2 ? P.pine : P.forest} stroke={P.forestInk} strokeWidth="0.8" transform={`rotate(${a + 90 + (i % 2 ? 25 : -25)} ${x} ${y})`} />;
+      })}
+      {range(208, 340, 22).map((a) => <circle key={a} cx={100 + Math.cos((a * Math.PI) / 180) * 47} cy={98 + Math.sin((a * Math.PI) / 180) * 38 - 3} r="3" fill={P.red} stroke={P.redInk} strokeWidth="0.7" />)}
+    </g>;
+    case "pudding": return <g>
+      <path d="M60 82 C56 36 144 36 140 82 Q100 90 60 82 Z" fill={P.brown} stroke={P.brownInk} strokeWidth="1.600" />
+      {[[74, 74], [90, 80], [112, 78], [128, 72], [100, 70]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.800" fill={P.brownInk} />)}
+      <path d="M64 58 C78 38 122 38 136 58 Q131 67 125 61 Q120 71 112 63 Q104 73 96 63 Q88 71 81 62 Q72 68 64 58 Z" fill={P.cream} stroke={P.creamInk} strokeWidth="1.200" />
+      <path d="M100 42 q-12 -10 -20 -4 q4 3 3 7 q8 2 17 -3 Z M100 42 q12 -10 20 -4 q-4 3 -3 7 q-8 2 -17 -3 Z" fill={P.pine} stroke={P.forestInk} strokeWidth="1" />
+      <circle cx="96" cy="40" r="3.200" fill={P.red} /><circle cx="104" cy="40" r="3.200" fill={P.red} /><circle cx="100" cy="35" r="3.200" fill={P.coral} />
+    </g>;
+    default: return null;
+  }
+}
+
+/** The scene painted behind the portrait. Drawn first so everything else sits on top. */
+function Backdrop({ id }: { id: string }) {
+  const flakes = [[24, 30], [58, 18], [150, 22], [178, 50], [30, 92], [172, 120], [18, 150], [184, 170], [42, 196], [164, 80], [120, 12], [80, 34]] as const;
+  switch (id) {
+    case "snow": return <g>
+      <rect x="-10" y="-10" width="220" height="260" fill={P.sky} />
+      {flakes.map(([x, y], i) => i % 3 ? <circle key={i} cx={x} cy={y} r={i % 2 ? 2.400 : 1.600} fill="#FFFDF8" /> : <path key={i} d={`M${x - 6} ${y} h12 M${x - 3} ${y - 5} l6 10 M${x + 3} ${y - 5} l-6 10`} stroke="#FFFDF8" strokeWidth="1.800" strokeLinecap="round" />)}
+    </g>;
+    case "wreath": return <g>
+      <rect x="-10" y="-10" width="220" height="260" fill={P.parchment} />
+      {range(0, 348, 12).map((a, i) => {
+        const r = (a * Math.PI) / 180;
+        const x = 100 + Math.cos(r) * 80, y = 112 + Math.sin(r) * 80;
+        return <ellipse key={a} cx={x} cy={y} rx="14" ry="6" fill={i % 2 ? P.pine : P.forest} transform={`rotate(${a + 90 + (i % 2 ? 30 : -30)} ${x} ${y})`} />;
+      })}
+      {range(6, 354, 30).map((a) => <circle key={a} cx={100 + Math.cos((a * Math.PI) / 180) * 80} cy={112 + Math.sin((a * Math.PI) / 180) * 80} r="4" fill={P.red} />)}
+      <path d="M34 58 C18 42 12 58 24 64 C14 72 26 82 34 66 Z M34 58 C50 42 56 58 44 64 C54 72 42 82 34 66 Z" fill={P.red} stroke={P.redInk} strokeWidth="1.200" />
+    </g>;
+    case "lights": return <g>
+      <rect x="-10" y="-10" width="220" height="260" fill={P.night} />
+      {[[30, 120], [168, 150], [150, 96], [46, 70], [176, 26]].map(([x, y]) => <polygon key={x} points={star(x, y, 3.500)} fill={P.butter} opacity="0.8" />)}
+      <path d="M-6 18 Q50 46 100 26 Q150 46 206 18" fill="none" stroke={P.forestInk} strokeWidth="1.600" />
+      {[[14, 26], [40, 35], [68, 36], [100, 27], [132, 36], [160, 35], [186, 26]].map(([x, y], i) => (
+        <g key={x} transform={`rotate(${i % 2 ? 12 : -12} ${x} ${y})`}>
+          <rect x={x - 2.500} y={y - 1} width="5" height="4" fill={P.goldInk} />
+          <ellipse cx={x} cy={y + 9} rx="4.500" ry="7" fill={[P.red, P.butter, P.blue, P.pink][i % 4]} />
+        </g>
+      ))}
+    </g>;
+    case "pines": return <g>
+      <rect x="-10" y="-10" width="220" height="260" fill={P.sky} />
+      {[[22, 140, 1], [178, 132, 1.1], [44, 170, 0.8], [158, 172, 0.8]].map(([x, y, k]) => (
+        <g key={x}>
+          <path d={`M${x} ${y - 70 * k} L${x - 26 * k} ${y} H${x + 26 * k} Z`} fill={P.forest} />
+          <path d={`M${x} ${y - 70 * k} L${x - 10 * k} ${y - 44 * k} Q${x} ${y - 48 * k} ${x + 10 * k} ${y - 44 * k} Z M${x - 18 * k} ${y - 22 * k} Q${x} ${y - 28 * k} ${x + 18 * k} ${y - 22 * k}`} fill="#FFFDF8" stroke="#FFFDF8" strokeWidth="2" />
+        </g>
+      ))}
+      {flakes.slice(0, 8).map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.800" fill="#FFFDF8" />)}
     </g>;
     default: return null;
   }
@@ -180,6 +261,13 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         <clipPath id={`${uid}b`}><path d={BODY} /></clipPath>
       </defs>
       <g filter={`url(#${uid}i)`}>
+        <Backdrop id={look.backdrop} />
+        {has("mistletoe") ? <g transform="translate(-75 -2) scale(1.5)">
+          <path d="M150 -2 V30" stroke={P.redInk} strokeWidth="1.200" />
+          <path d="M150 30 q-14 -4 -18 6 q10 4 18 -6 Z M150 30 q14 -4 18 6 q-10 4 -18 6 Z M150 30 q-6 10 -2 18 q6 -8 2 -18 Z" fill="#9DB07A" stroke={P.pine} strokeWidth="1" />
+          {[[146, 34], [153, 35], [149, 39]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.400" fill="#FFFDF8" stroke={P.creamInk} strokeWidth="0.6" />)}
+          <path d="M150 28 c-8 -8 -12 -2 -6 1 c-6 2 -2 8 6 -1 Z M150 28 c8 -8 12 -2 6 1 c6 2 2 8 -6 -1 Z" fill={P.red} />
+        </g> : null}
         {/* Hair behind the head */}
         {style === "bob" ? <path d="M50 156 C40 96 58 54 100 54 C142 54 160 96 150 156 Q139 167 128 154 L72 154 Q61 167 50 156 Z" {...H} /> : null}
         {style === "long" ? <path d="M44 216 C28 150 40 56 100 54 C160 56 172 150 156 216 Z" {...H} /> : null}
@@ -225,6 +313,8 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         {style === "puffs" ? <path d="M56 106 C54 78 76 60 100 60 C124 60 146 78 144 106 C138 90 122 81 100 81 C78 81 62 90 56 106 Z" {...H} /> : null}
         {frontPart ? <><path d={PART} {...H} /><path d="M100 58 v12" stroke={hair.ink} strokeWidth="1.2" /></> : null}
 
+        {has("nose") ? <><circle cx="100" cy="121" r="6.500" fill={P.red} stroke={P.redInk} strokeWidth="1" /><circle cx="98" cy="119" r="1.800" fill="#FFFDF8" opacity="0.8" /></> : null}
+        {has("snowflakes") && style !== "none" ? [[66, 78], [128, 72], [146, 100], [56, 100], [100, 62]].map(([x, y]) => <path key={x} d={`M${x - 4} ${y} h8 M${x - 2} ${y - 3.500} l4 7 M${x + 2} ${y - 3.500} l-4 7`} stroke="#FFFDF8" strokeWidth="1.500" strokeLinecap="round" />) : null}
         <Glasses id={look.glasses} />
         <Hat id={look.hat} />
         {has("earrings") ? <><polygon points={star(57, 131, 5.5)} fill={P.gold} stroke={P.goldInk} strokeWidth="0.8" /><polygon points={star(143, 131, 5.5)} fill={P.gold} stroke={P.goldInk} strokeWidth="0.8" /></> : null}
@@ -232,6 +322,25 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
           <path d="M100 200 C88 188 78 190 80 200 C78 210 88 212 100 202 Z M100 200 C112 188 122 190 120 200 C122 210 112 212 100 202 Z" />
           <path d="M97 203 L90 220 L96 217 L99 205 Z M103 203 L110 220 L104 217 L101 205 Z" />
           <circle cx="100" cy="201" r="3.600" fill={P.red} />
+        </g> : null}
+        {has("tinsel") ? <g>
+          <path d="M28 214 Q62 238 100 222 Q138 238 172 214" fill="none" stroke={P.goldInk} strokeWidth="6" strokeLinecap="round" />
+          <path d="M28 214 Q62 238 100 222 Q138 238 172 214" fill="none" stroke={P.butter} strokeWidth="4" strokeDasharray="2 3" strokeLinecap="round" />
+          {[[60, 228], [100, 222], [140, 228]].map(([x, y]) => <polygon key={x} points={star(x, y + 7, 4)} fill={P.gold} stroke={P.goldInk} strokeWidth="0.6" />)}
+        </g> : null}
+        {has("bells") ? <g>
+          <path d="M76 186 Q100 206 124 186" fill="none" stroke={P.red} strokeWidth="4.500" strokeLinecap="round" />
+          {[[84, 195], [100, 200], [116, 195]].map(([x, y]) => <g key={x}><circle cx={x} cy={y + 4} r="5" fill={P.gold} stroke={P.goldInk} strokeWidth="1" /><path d={`M${x - 3} ${y + 5} h6`} stroke={P.goldInk} strokeWidth="1" /><circle cx={x} cy={y + 7} r="1" fill={P.goldInk} /></g>)}
+        </g> : null}
+        {has("cocoa") ? <g strokeLinejoin="round" transform="translate(-6 -16)">
+          <path d="M136 218 q12 0 12 9 q0 9 -12 8" fill="none" stroke={P.creamInk} strokeWidth="3" />
+          <path d="M106 212 H138 L135 244 H109 Z" fill={P.cream} stroke={P.creamInk} strokeWidth="1.400" />
+          <ellipse cx="122" cy="213" rx="16" ry="3.500" fill={P.brown} stroke={P.creamInk} strokeWidth="1" />
+          <rect x="114" y="208" width="6" height="5" rx="1.500" fill="#FFFDF8" /><rect x="123" y="209" width="5" height="4" rx="1.500" fill="#FFFDF8" />
+          <path d={heart(122, 228, 4)} fill={P.red} />
+          <path d="M116 204 q-4 -6 0 -11 M126 203 q4 -6 0 -11" fill="none" stroke={P.creamInk} strokeWidth="1.200" opacity="0.7" strokeLinecap="round" />
+          <ellipse cx="104" cy="230" rx="7" ry="9" fill={P.red} stroke={P.redInk} strokeWidth="1.200" />
+          <ellipse cx="140" cy="232" rx="7" ry="9" fill={P.red} stroke={P.redInk} strokeWidth="1.200" />
         </g> : null}
         {has("holly") ? <g>
           <path d="M60 216 q-10 -2 -12 -10 q4 2 6 0 q0 -4 4 -5 q2 4 6 3 q-1 5 2 8 Z M62 216 q10 -3 14 4 q-4 0 -5 3 q-4 -1 -6 2 q-3 -3 -6 -2 q2 -4 3 -7 Z" fill={P.pine} stroke={P.forestInk} strokeWidth="1" />

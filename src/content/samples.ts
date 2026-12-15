@@ -4,6 +4,7 @@
  * as a demo in the interface. Production services must never import this file.
  */
 import type { Recipient } from "@/game/types";
+import type { AvatarLook } from "./avatar";
 
 export const DEMO_RECIPIENTS: Recipient[] = [
   { id: "demo-juniper", name: "Juniper", avatar: "av-owl", hints: ["cosy evenings with a book", "meaningful surprises"], demo: true, clubId: null },
@@ -41,3 +42,21 @@ export const DEMO_REPLIES = [
     ornament: "orn-bird",
   },
 ];
+
+/** Design preview only: three invented mystery recipients for the sorting-office screen. */
+export const SAMPLE_MYSTERY_RECIPIENTS: { id: string; nickname: string; region: string; look: AvatarLook; likes: string[]; wish: string; avoid: string }[] = [
+  { id: "sample-1", nickname: "The Cocoa Enthusiast", region: "Somewhere snowy", look: { skin: "s3", hair: "curls", hairColor: "chestnut", mood: "smile", jumper: "fairisle", hat: "none", glasses: "none", extras: [], backdrop: "plain" }, likes: ["long walks in the cold", "board games", "anything with cinnamon"], wish: "cosy", avoid: "glitter" },
+  { id: "sample-2", nickname: "The Midnight Reader", region: "A city by the sea", look: { skin: "s5", hair: "long", hairColor: "ink", mood: "smile", jumper: "baubles", hat: "none", glasses: "none", extras: [], backdrop: "plain" }, likes: ["mystery novels", "houseplants", "terrible puns"], wish: "funny", avoid: "loud music" },
+  { id: "sample-3", nickname: "The Tree Decorator", region: "Up in the mountains", look: { skin: "s1", hair: "crop", hairColor: "golden", mood: "smile", jumper: "reindeer", hat: "none", glasses: "none", extras: [], backdrop: "plain" }, likes: ["baking", "old films", "foxes"], wish: "handmade", avoid: "anything spicy" },
+];
+
+/** Design preview only: an invented, part-filled stamp album with the day each stamp arrived. */
+export const SAMPLE_ALBUM: Record<string, string> = {
+  robin: "2026-12-02",
+  postbox: "2026-12-03",
+  parcel: "2026-12-06",
+  star: "2026-12-11",
+  cocoa: "2026-12-04",
+  fox: "2026-12-05",
+  candles: "2026-12-09",
+};
