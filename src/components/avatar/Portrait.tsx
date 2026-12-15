@@ -2,6 +2,7 @@
 import { useId, type ReactNode } from "react";
 import { HAIR_COLORS, PIGMENT as P, SKINS, type AvatarLook } from "@/content/avatar";
 
+const inkCoordinate = (value: number) => Number(value.toFixed(3));
 const CROPS = { full: "0 0 200 240", head: "22 2 156 172", chest: "16 150 168 92" };
 const BODY = "M24 246 C24 208 48 188 80 183 Q100 197 120 183 C152 188 176 208 176 246 Z";
 const PART = "M56 110 C52 78 74 58 100 58 C126 58 148 78 144 110 C140 92 124 76 100 70 C76 76 60 92 56 110 Z";
@@ -152,10 +153,10 @@ function Hat({ id }: { id: string }) {
     case "wreath": return <g>
       {range(196, 344, 12).map((a, i) => {
         const r = (a * Math.PI) / 180;
-        const x = 100 + Math.cos(r) * 47, y = 98 + Math.sin(r) * 38;
+        const x = inkCoordinate(100 + Math.cos(r) * 47), y = inkCoordinate(98 + Math.sin(r) * 38);
         return <ellipse key={a} cx={x} cy={y} rx="9.500" ry="4.500" fill={i % 2 ? P.pine : P.forest} stroke={P.forestInk} strokeWidth="0.8" transform={`rotate(${a + 90 + (i % 2 ? 25 : -25)} ${x} ${y})`} />;
       })}
-      {range(208, 340, 22).map((a) => <circle key={a} cx={100 + Math.cos((a * Math.PI) / 180) * 47} cy={98 + Math.sin((a * Math.PI) / 180) * 38 - 3} r="3" fill={P.red} stroke={P.redInk} strokeWidth="0.7" />)}
+      {range(208, 340, 22).map((a) => <circle key={a} cx={inkCoordinate(100 + Math.cos((a * Math.PI) / 180) * 47)} cy={inkCoordinate(98 + Math.sin((a * Math.PI) / 180) * 38 - 3)} r="3" fill={P.red} stroke={P.redInk} strokeWidth="0.7" />)}
     </g>;
     case "pudding": return <g>
       <path d="M60 82 C56 36 144 36 140 82 Q100 90 60 82 Z" fill={P.brown} stroke={P.brownInk} strokeWidth="1.600" />
@@ -180,10 +181,10 @@ function Backdrop({ id }: { id: string }) {
       <rect x="-10" y="-10" width="220" height="260" fill={P.parchment} />
       {range(0, 348, 12).map((a, i) => {
         const r = (a * Math.PI) / 180;
-        const x = 100 + Math.cos(r) * 80, y = 112 + Math.sin(r) * 80;
+        const x = inkCoordinate(100 + Math.cos(r) * 80), y = inkCoordinate(112 + Math.sin(r) * 80);
         return <ellipse key={a} cx={x} cy={y} rx="14" ry="6" fill={i % 2 ? P.pine : P.forest} transform={`rotate(${a + 90 + (i % 2 ? 30 : -30)} ${x} ${y})`} />;
       })}
-      {range(6, 354, 30).map((a) => <circle key={a} cx={100 + Math.cos((a * Math.PI) / 180) * 80} cy={112 + Math.sin((a * Math.PI) / 180) * 80} r="4" fill={P.red} />)}
+      {range(6, 354, 30).map((a) => <circle key={a} cx={inkCoordinate(100 + Math.cos((a * Math.PI) / 180) * 80)} cy={inkCoordinate(112 + Math.sin((a * Math.PI) / 180) * 80)} r="4" fill={P.red} />)}
       <path d="M34 58 C18 42 12 58 24 64 C14 72 26 82 34 66 Z M34 58 C50 42 56 58 44 64 C54 72 42 82 34 66 Z" fill={P.red} stroke={P.redInk} strokeWidth="1.200" />
     </g>;
     case "lights": return <g>
@@ -271,7 +272,7 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         {/* Hair behind the head */}
         {style === "bob" ? <path d="M50 156 C40 96 58 54 100 54 C142 54 160 96 150 156 Q139 167 128 154 L72 154 Q61 167 50 156 Z" {...H} /> : null}
         {style === "long" ? <path d="M44 216 C28 150 40 56 100 54 C160 56 172 150 156 216 Z" {...H} /> : null}
-        {style === "curls" ? range(150, 390, 24).map((a) => <circle key={a} cx={100 + Math.cos((a * Math.PI) / 180) * 45} cy={104 + Math.sin((a * Math.PI) / 180) * 45} r="16" {...H} />) : null}
+        {style === "curls" ? range(150, 390, 24).map((a) => <circle key={a} cx={inkCoordinate(100 + Math.cos((a * Math.PI) / 180) * 45)} cy={inkCoordinate(104 + Math.sin((a * Math.PI) / 180) * 45)} r="16" {...H} />) : null}
         {style === "puffs" ? <><circle cx="55" cy="72" r="23" {...H} /><circle cx="145" cy="72" r="23" {...H} /></> : null}
         {topKnot ? <><circle cx="100" cy="48" r="17" {...H} /><path d="M90 44 q10 -8 20 0 M92 54 q8 -5 16 0" fill="none" stroke={hair.ink} strokeWidth="1" /></> : null}
 
