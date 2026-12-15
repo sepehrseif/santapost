@@ -1,0 +1,26 @@
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { DEFAULT_LOOK } from "@/content/avatar";
+vi.mock("@/components/Art", () => ({ Art: () => null }));
+vi.mock("@/components/GiftBox", () => ({ GiftBox: () => null }));
+vi.mock("@/components/avatar/Portrait", () => ({ Portrait: () => <span>Drawn portrait</span> }));
+vi.mock("@/lib/sound", () => ({ play: vi.fn() }));
+vi.mock("@/lib/use-ready", () => ({ useCalm: () => true }));
+import { Studio } from "@/components/avatar/Studio";
+afterEach(cleanup);
+it("confirms only after saving, blocks repeat taps, and preserves edits on failure", async () => {
+  let reject!: (e: Error) => void;
+  const save = vi.fn().mockImplementationOnce(() => new Promise((_, no) => { reject = no; })).mockResolvedValue(undefined);
+  render(<Studio initial={{ look: DEFAULT_LOOK, name: "Ada", bio: "" }} onSave={save} passportNumber="ABC123" />);
+  const button = screen.getByRole("button", { name: "Stamp my passport" });
+  fireEvent.change(screen.getByLabelText("Name on your passport"), { target: { value: "Ada Elf" } });
+  fireEvent.click(button); fireEvent.click(button);
+  expect(save).toHaveBeenCalledTimes(1); expect(button).toBeDisabled();
+  await act(async () => reject(new Error("Try that stamp again")));
+  expect(screen.getByRole("alert")).toHaveTextContent("Try that stamp again");
+  expect(screen.getByLabelText("Name on your passport")).toHaveValue("Ada Elf");
+  fireEvent.click(screen.getByRole("button", { name: "Stamp my passport" }));
+  await screen.findByText("Saved and stamped. Your passport is up to date.");
+  fireEvent.change(screen.getByLabelText("Name on your passport"), { target: { value: "Ada Again" } });
+  expect(screen.queryByText("Saved and stamped. Your passport is up to date.")).not.toBeInTheDocument();
+});

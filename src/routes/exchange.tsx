@@ -1,5 +1,6 @@
 /** Shows the current worldwide exchange state. */
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ONLINE_COPY } from "@/content/online";
 import { Art } from "@/components/Art";
 import { NeedsPlayer, Shell } from "@/components/Shell";
 import { DEMO_RECIPIENTS } from "@/content/samples";
@@ -20,6 +21,7 @@ function Exchange() {
   return (
     <div className="grid gap-10 md:grid-cols-[1fr_20rem]">
       <div>
+        <Link to="/surprises" className="btn btn-green mb-6">{ONLINE_COPY.yourRecipient}</Link>
         <p className="type-label text-orange">No friends required</p>
         <h1 className="text-4xl leading-none font-black sm:text-6xl">Worldwide Secret Santa</h1>
         <p className="mt-3 max-w-xl">Join alone and the elves pair you with someone, somewhere. Nobody draws themselves, everybody gives one gift and receives one, and pairs never simply swap when three or more people play.</p>

@@ -63,3 +63,11 @@ export const ALBUM_COPY = {
   detailClose: "Back to the album",
   arrivedOn: "Arrived",
 };
+
+export const ACCOUNT_ALBUM_COPY = {
+  banner: "Your stamp album. Only stamps earned through real account activity appear here.",
+  arrive: "Open a new stamp",
+  arriveDone: "No new stamps yet. Make a little magic to earn your next one.",
+  sample: "Sample print",
+  postmarksLead: "Decorative ink samples from the North Pole post office. These are not earned awards.",
+};

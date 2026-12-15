@@ -23,3 +23,8 @@ export const RECIPIENTS_COPY = {
   stampTop: "SANTA'S SORTING OFFICE",
   stampBottom: "NORTH POLE",
 };
+
+export const ACCOUNT_RECIPIENTS_COPY = {
+  demo: "Mystery recipient",
+  hidden: "Only the recipient’s chosen nickname, broad interests and jumper are shown here.",
+};

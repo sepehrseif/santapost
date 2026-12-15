@@ -168,3 +168,16 @@ export const STUDIO_TABS = [
   { id: "extras", label: "Extras" },
   { id: "backdrop", label: "Backdrop" },
 ] as const;
+
+export const ACCOUNT_STUDIO_COPY = {
+  banner: "Your account portrait. Stamp your passport to save it across devices.",
+  stamped: "Saved and stamped. Your passport is up to date.",
+  saving: "The elves are saving your portrait…",
+  error: "Your portrait could not be saved. Your choices are still here; please try again.",
+  setup: "The portrait desk is waiting for its database setup. Your choices are still here.",
+  loading: "Finding your portrait…",
+  signIn: "Sign in to keep your Christmas portrait",
+  signInNote: "Your portrait is saved to your own account. The sample studio is still available to try.",
+  open: "Customize my portrait",
+  nameRequired: "Please add a name to your passport before stamping it.",
+};

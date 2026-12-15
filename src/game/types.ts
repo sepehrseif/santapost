@@ -17,6 +17,8 @@ export interface Wrap {
   sticker: string | null;
 }
 export interface Gift {
+  parcel?: import("@/content/wrapping").WrapLook;
+  senderLook?: import("@/content/avatar").AvatarLook | null;
   id: string;
   title: string;
   message: string;
@@ -87,6 +89,8 @@ export interface Pending {
   reaction: string | null;
 }
 export interface GameState {
+  albumSeen?: string[] | undefined;
+  parcelDrafts?: Record<string, import("@/content/wrapping").WrapLook> | undefined;
   mode: "none" | "demo" | "player";
   player: Player | null;
   welcomeSeen: boolean;

@@ -1,12 +1,13 @@
 /** Displays the front and back of a personalized postcard. */
 import { useState, type ReactNode } from "react";
 import { motion } from "motion/react";
+import { CARD_STYLES } from "@/content/wrapping";
 import { PAPERS, TEMPLATES } from "@/content/christmas";
 import type { Gift } from "@/game/types";
 import { play } from "@/lib/sound";
 import { Art } from "./Art";
 
-export type CardLike = Pick<Gift, "title" | "message" | "design" | "fromName" | "toName" | "createdAt" | "number" | "simulated" | "source">;
+export type CardLike = Pick<Gift, "title" | "message" | "design" | "fromName" | "toName" | "createdAt" | "number" | "simulated" | "source" | "parcel">;
 
 const STICKER_SPOTS = ["left-[5%] top-[38%] -rotate-12", "right-[5%] top-[30%] rotate-12", "left-[8%] bottom-[8%] rotate-6", "right-[8%] bottom-[8%] -rotate-6"];
 const cq = (n: number) => ({ fontSize: `${n}cqw` });
@@ -24,7 +25,7 @@ export function PostcardFront({ card }: { card: CardLike }) {
         <p className="font-type absolute inset-x-[8%] top-[8%] text-center leading-tight" style={cq(card.title.length > 26 ? 4.2 : 5.4)}>
           {card.title || "Merry Christmas"}
         </p>
-        <Art name={template?.art ?? "card-house"} className="absolute bottom-[6%] left-1/2 h-[64%] w-[70%] -translate-x-1/2 object-contain object-bottom" />
+        <Art name={card.parcel ? CARD_STYLES.find((x) => x.id === card.parcel?.card)?.art ?? "card-house" : template?.art ?? "card-house"} className="absolute bottom-[6%] left-1/2 h-[64%] w-[70%] -translate-x-1/2 object-contain object-bottom" />
         {card.design.stickers.slice(0, 4).map((s, i) => (
           <Art key={s} name={s} className={`absolute w-[13%] ${STICKER_SPOTS[i] ?? ""}`} />
         ))}

@@ -5,7 +5,7 @@
  * Writes that need checks go through the server functions in src/lib/*.functions.ts.
  */
 import { queryOptions } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { accountDb as supabase } from "./app-database";
 
 function must<T>(res: { data: T; error: { message: string } | null }): T {
   if (res.error) throw new Error(res.error.message);
@@ -15,7 +15,7 @@ function must<T>(res: { data: T; error: { message: string } | null }): T {
 export const profileQuery = (userId: string) =>
   queryOptions({
     queryKey: ["profile", userId],
-    queryFn: async () => must(await supabase.from("profiles").select("id, username, display_name, avatar_id, bio, preferred_language, created_at").eq("id", userId).maybeSingle()),
+    queryFn: async () => must(await supabase.from("profiles").select("*").eq("id", userId).maybeSingle()),
   });
 
 export const preferencesQuery = (userId: string) =>
@@ -34,7 +34,7 @@ export const clubQuery = (clubId: string) =>
   queryOptions({
     queryKey: ["club", clubId],
     queryFn: async () =>
-      must(await supabase.from("clubs").select("*, club_members(id, user_id, role, membership_status, display_name, joined_at, profiles(avatar_id, username))").eq("id", clubId).maybeSingle()),
+      must(await supabase.from("clubs").select("*, club_members(id, user_id, role, membership_status, display_name, joined_at, profiles(*))").eq("id", clubId).maybeSingle()),
   });
 
 export const invitationsQuery = (clubId: string) =>

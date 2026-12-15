@@ -53,7 +53,8 @@ export function AccountPost() {
                   <p className="font-hand mt-1 text-2xl leading-tight">{n.title}</p>
                   {n.message ? <p className="mt-1 text-sm">{n.message}</p> : null}
                   {n.related_entity_id && n.type === "invitation_received" ? <Link to="/invite/$token" params={{ token: n.related_entity_id }} className="link-ink mt-2 inline-block text-sm">Open my letter</Link> : null}
-                  {n.related_entity_id && n.type !== "invitation_received" ? <Link to="/clubs/$clubId" params={{ clubId: n.related_entity_id }} className="link-ink mt-2 inline-block text-sm">Visit the club</Link> : null}
+                  {n.related_entity_id && ["gift_received", "gift_opened", "gift_reaction", "gift_thanks"].includes(n.type) ? <Link to="/tree" className="link-ink mt-2 inline-block text-sm">Open my tree</Link> : null}
+                  {n.related_entity_id && n.type !== "invitation_received" && !["gift_received", "gift_opened", "gift_reaction", "gift_thanks"].includes(n.type) ? <Link to="/clubs/$clubId" params={{ clubId: n.related_entity_id }} className="link-ink mt-2 inline-block text-sm">Visit the club</Link> : null}
                 </div>
                 <Art name={kind.stamp} className="w-14 shrink-0 rotate-3" />
               </div>

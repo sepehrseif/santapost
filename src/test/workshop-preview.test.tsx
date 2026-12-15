@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 vi.mock("@/components/Art", () => ({ Art: ({ name }: { name: string }) => <img alt={name} /> }));
@@ -20,7 +21,7 @@ import { Route } from "@/routes/workshop";
 const Workshop = Route.options.component!;
 afterEach(cleanup);
 it("updates the actual postcard immediately for gift choices and keeps custom text and artwork", () => {
-  render(<Workshop />);
+  render(<QueryClientProvider client={new QueryClient()}><Workshop /></QueryClientProvider>);
   const preview = within(screen.getByRole("complementary", { name: "Live postcard preview" }));
   fireEvent.click(screen.getByRole("button", { name: /Magical encouragement/ }));
   expect(preview.getByText("A Tiny Push Forward")).toBeVisible();

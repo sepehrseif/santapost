@@ -7,6 +7,7 @@ import { play } from "@/lib/sound";
 import { useReady } from "@/lib/use-ready";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "@/lib/session";
+import { COLLECTION_COPY } from "@/content/club";
 import { notificationsQuery } from "@/services/account";
 import { AccountLink } from "./Account";
 import { Art } from "./Art";
@@ -77,7 +78,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <ul className="flex min-w-max items-end justify-between gap-5 py-2 sm:min-w-0">
           {NAV.map((n) => (
             <li key={n.to}>
-              <Link to={n.to} className="group flex w-16 flex-col items-center gap-1 text-center" activeProps={{ className: "text-primary font-bold" }}>
+              <Link to={user && n.to === "/stamps" ? "/collection" : user && n.to === "/exchange" ? "/surprises" : n.to} className="group flex w-16 flex-col items-center gap-1 text-center" activeProps={{ className: "text-primary font-bold" }}>
                 <span className="relative flex h-12 items-end transition-transform group-hover:-translate-y-1 group-hover:rotate-3">
                   <Art name={n.to === "/mailbox" && unread ? "obj-mailbox-full" : n.art} className="max-h-12 w-auto max-w-12 object-contain" />
                   {n.to === "/mailbox" && unread ? <span className="bg-primary text-primary-foreground font-type absolute -top-1 -right-3 rounded-full px-1.5 text-xs">{unread}</span> : null}
@@ -90,7 +91,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </nav>
       <main className="flex-1 py-6 sm:py-8">{children}</main>
       <footer className="type-label text-muted-foreground flex flex-wrap justify-between gap-2 py-5">
-        <span>Santa’s Surprise Club · your tree and gifts are kept on this device</span>
+        <span>{user ? COLLECTION_COPY.accountOnly : "Santa’s Surprise Club · your tree and gifts are kept on this device"}</span>
         <span className="flex flex-wrap gap-x-4 gap-y-1">
           <MusicCredits />
           <Link to="/settings" className="hover:text-primary">Settings</Link>

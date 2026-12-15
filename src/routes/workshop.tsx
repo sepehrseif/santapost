@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
+import { RealGiftDesk } from "@/components/RealGiftDesk";
 import { Art } from "@/components/Art";
 import { DeliveryFlight } from "@/components/DeliveryFlight";
 import { GiftBox } from "@/components/GiftBox";
@@ -18,7 +19,7 @@ import { useCalm } from "@/lib/use-ready";
 
 export const Route = createFileRoute("/workshop")({
   head: () => seo("Santa’s Stationery Workshop", "Sit at the stationery desk: write a message, design a postcard, wrap it and send a little magic."),
-  component: () => <Shell><NeedsPlayer><Workshop /></NeedsPlayer></Shell>,
+  component: () => <Shell><RealGiftDesk /><NeedsPlayer><Workshop /></NeedsPlayer></Shell>,
 });
 
 const STEPS = ["Gift type", "Personality", "Message", "Postcard", "Wrapping", "Send"];
