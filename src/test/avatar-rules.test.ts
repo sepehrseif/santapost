@@ -17,3 +17,15 @@ describe("account portrait validation", () => {
     expect(saved?.hat).toBe(DEFAULT_LOOK.hat); expect(saved?.backdrop).toBe(DEFAULT_LOOK.backdrop); expect(saved?.extras).toEqual(["bow"]);
   });
 });
+
+it("accepts and reloads new portrait options without requiring a new field on old saved looks", () => {
+  const old = { ...DEFAULT_LOOK }; delete old.face;
+  expect(avatarLookSchema.safeParse(old).success).toBe(true);
+  expect(readAvatarLook(old)?.face).toBe("soft");
+  for (const hair of ["quiff", "buzz", "shortcurls", "sidepart"]) {
+    const look = { ...DEFAULT_LOOK, face: "angular", hair, extras: ["stubble"] };
+    expect(avatarLookSchema.safeParse(look).success).toBe(true);
+    expect(readAvatarLook(JSON.parse(JSON.stringify(look)))).toEqual(look);
+  }
+  expect(avatarLookSchema.safeParse({ ...DEFAULT_LOOK, face: "unknown" }).success).toBe(false);
+});

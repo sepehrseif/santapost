@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { DEFAULT_LOOK } from "@/content/avatar";
 vi.mock("@/components/Art", () => ({ Art: () => null }));
 vi.mock("@/components/GiftBox", () => ({ GiftBox: () => null }));
-vi.mock("@/components/avatar/Portrait", () => ({ Portrait: () => <span>Drawn portrait</span> }));
+vi.mock("@/components/avatar/Portrait", () => ({ Portrait: () => <span aria-hidden="true">Drawn portrait</span> }));
 vi.mock("@/lib/sound", () => ({ play: vi.fn() }));
 vi.mock("@/lib/use-ready", () => ({ useCalm: () => true }));
 import { Studio } from "@/components/avatar/Studio";
@@ -23,4 +23,15 @@ it("confirms only after saving, blocks repeat taps, and preserves edits on failu
   await screen.findByText("Saved and stamped. Your passport is up to date.");
   fireEvent.change(screen.getByLabelText("Name on your passport"), { target: { value: "Ada Again" } });
   expect(screen.queryByText("Saved and stamped. Your passport is up to date.")).not.toBeInTheDocument();
+});
+
+it("saves a male starting look while keeping the player's name, skin and biography", async () => {
+  const save = vi.fn().mockResolvedValue(undefined);
+  render(<Studio initial={{ look: { ...DEFAULT_LOOK, skin: "s6" }, name: "Sepehr", bio: "Winter walks" }} onSave={save} />);
+  fireEvent.click(screen.getByRole("button", { name: "Male look" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Face" }));
+  fireEvent.click(screen.getByRole("button", { name: "Light stubble" }));
+  fireEvent.click(screen.getByRole("button", { name: "Stamp my passport" }));
+  await screen.findByText("Saved and stamped. Your passport is up to date.");
+  expect(save).toHaveBeenCalledWith({ name: "Sepehr", bio: "Winter walks", look: expect.objectContaining({ skin: "s6", face: "angular", hair: "quiff", extras: ["stubble"] }) });
 });
