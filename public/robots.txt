@@ -15,3 +15,4 @@ Allow: /
 Disallow: /invite/
 Disallow: /auth
 Disallow: /reset-password
+Disallow: /studio

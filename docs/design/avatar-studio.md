@@ -1,0 +1,73 @@
+# Portrait studio (avatar customization) — design handover
+
+Status: design preview awaiting the owner's approval. Review it at `/studio`.
+The page is not linked from the navigation, is marked `noindex` and is disallowed in `robots.txt`.
+It reads and saves nothing: no account, database, matching or gift code was touched.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `src/content/avatar.ts` | Every option list, pigment, sample look and line of copy. `AvatarLook` is the proposed saved shape. |
+| `src/components/avatar/Portrait.tsx` | Draws a portrait from an `AvatarLook`. Original inline SVG, no image files. |
+| `src/routes/studio.tsx` | The review screen. All state is local `useState`. |
+| `src/styles.css` | Adds `stamp-paper` (perforated stamp cut with a mask) and `stamp-lift` (its shadow). |
+
+## Data shape to connect
+
+```ts
+type AvatarLook = {
+  skin: string;      // s1..s6
+  hair: string;      // bob | crop | curls | long | bun | braids | puffs | none
+  hairColor: string; // ink | chestnut | copper | golden | silver | candy
+  mood: string;      // smile | grin | wink | wow | cosy
+  jumper: string;    // fairisle | tree | baubles | stripes | snow | hearts | ginger | cardigan
+  hat: string;       // none | bobble | santa | antlers | earmuffs | beret | crown
+  glasses: string;   // none | round | square | cat | half
+  extras: string[];  // any of: scarf | bow | earrings | holly | freckles | moustache | beard
+};
+```
+
+Unknown ids fall back to a default drawing, so removing an option later never breaks an old portrait.
+Suggested storage, not built: one `avatar_look jsonb` column on `profiles`, validated on the server against the id lists in `src/content/avatar.ts`. The existing `avatar_id` animal portraits can stay as the fallback when `avatar_look` is null.
+
+## Controls
+
+| Control | Type | Behaviour |
+| --- | --- | --- |
+| Tabs: Skin, Hair, Face, Jumper, Hat, Glasses, Extras | `role="tablist"` | Left and right arrows move between tabs. On phones the row scrolls sideways. |
+| Option tiles | Buttons with `aria-pressed` | One choice per group, except Extras, which toggle and combine. Each tile shows the option drawn on the player's current portrait. |
+| Surprise me | Button | Picks a random look. |
+| Stamp my passport | Button | Plays the postmark thump (`data-sfx="stamp"`) and lands the existing postmark on the portrait and the passport card. This is where the save call belongs. |
+| Sample looks | Six buttons | Load an invented example. Labelled "Sample" in the UI. |
+| Name on your passport | Text input, 40 characters | Preview only. Real name comes from `profiles.display_name`. |
+| Add a little hello (optional) | Text input, 80 characters | Secondary and optional. Empty shows "No hello yet, and that is fine." |
+
+## States
+
+- Default: `DEFAULT_LOOK`, no postmark.
+- Edited after stamping: the postmark lifts off again, so the mark always means "this exact look was confirmed".
+- Stamped: postmark animates in (scale 3 to 1, rotate -40 to -14 degrees, 0.25 s, the same motion as the delivery postmark). With reduced motion or calm mode it appears without movement.
+- States still to design when functionality is connected: saving in progress, save failed with retry, and signed-out visitor.
+
+## Layering rules in the artwork
+
+- A top knot is hidden under the bobble hat, Santa hat, beret and crown.
+- A moustache is not drawn when a beard is worn.
+- Glasses sit above hair; hats sit above glasses; earrings, bow and holly sit on top.
+- `crop="head"` and `crop="chest"` reuse the same drawing for option tiles and small round portraits.
+
+## Where the portrait appears
+
+- Passport: inside a perforated stamp on the scalloped membership card.
+- Beside a gift: a round head portrait on a paper luggage tag, "Wrapped by <name>". The intent is that it stays hidden until the present is unwrapped.
+- Small sizes: the head crop stays readable down to 32 px.
+
+## Artwork and references
+
+All portrait artwork is original and drawn in code. The owner's reference pack was used as inspiration for mood, palette and subject (knitted jumpers, postage stamps, postmarks). No reference image, or any part of one, is copied into the project, and the reference files themselves are unchanged, attribution marks included.
+
+## Verified in this preview
+
+Desktop 1280 px and phone 390 px: every tab opens, choices update the portrait, passport and gift tag, samples load, stamping shows its message, no sideways scrolling, no page errors.
+Not verified: screen readers, real phones, and sound by ear.

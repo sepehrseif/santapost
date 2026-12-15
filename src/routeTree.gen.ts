@@ -20,6 +20,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScrapbookRouteImport } from './routes/scrapbook'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StampsRouteImport } from './routes/stamps'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TreeRouteImport } from './routes/tree'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WorkshopRouteImport } from './routes/workshop'
@@ -82,6 +83,11 @@ const StampsRoute = StampsRouteImport.update({
   path: '/stamps',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TreeRoute = TreeRouteImport.update({
   id: '/tree',
   path: '/tree',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
+  '/studio': typeof StudioRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
+  '/studio': typeof StudioRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/scrapbook': typeof ScrapbookRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
+  '/studio': typeof StudioRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/scrapbook'
     | '/settings'
     | '/stamps'
+    | '/studio'
     | '/tree'
     | '/welcome'
     | '/workshop'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/scrapbook'
     | '/settings'
     | '/stamps'
+    | '/studio'
     | '/tree'
     | '/welcome'
     | '/workshop'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/scrapbook'
     | '/settings'
     | '/stamps'
+    | '/studio'
     | '/tree'
     | '/welcome'
     | '/workshop'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   ScrapbookRoute: typeof ScrapbookRoute
   SettingsRoute: typeof SettingsRoute
   StampsRoute: typeof StampsRoute
+  StudioRoute: typeof StudioRoute
   TreeRoute: typeof TreeRoute
   WelcomeRoute: typeof WelcomeRoute
   WorkshopRoute: typeof WorkshopRoute
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StampsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tree': {
       id: '/tree'
       path: '/tree'
@@ -387,6 +407,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScrapbookRoute: ScrapbookRoute,
   SettingsRoute: SettingsRoute,
   StampsRoute: StampsRoute,
+  StudioRoute: StudioRoute,
   TreeRoute: TreeRoute,
   WelcomeRoute: WelcomeRoute,
   WorkshopRoute: WorkshopRoute,

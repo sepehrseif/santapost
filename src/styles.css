@@ -273,6 +273,17 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* A real perforated stamp: the paper itself is cut, so it reads on any background. Wrap it in stamp-lift for the shadow. */
+@utility stamp-paper {
+  padding: 8px;
+  background: color-mix(in oklab, white 60%, var(--background));
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat,
+    radial-gradient(circle at center, #0000 3.2px, #000 3.7px) -5.5px -5.5px / 11px 11px;
+}
+@utility stamp-lift {
+  filter: drop-shadow(1px 2px 0 color-mix(in oklab, var(--ink) 22%, transparent));
+}
 @utility stamp-edge {
   padding: 6px;
   background: radial-gradient(circle at center, transparent 3.2px, var(--background) 3.7px) -6px -6px / 12px 12px;

@@ -52,3 +52,5 @@ use the editor.
 - New tables get explicit column-level grants and `TO authenticated` policies, and `anon` gets nothing; helper functions used by policies live in the `private` schema. Why: this project's default grants are wide open, so access must be narrowed in every migration.
 - Copy for accounts, clubs, invitations and notifications lives in `src/content/club.ts`. Why: same re-skinning rule as the seasonal content.
 
+- Player portraits are drawn only by `<Portrait look>` (`src/components/avatar/Portrait.tsx`) from an `AvatarLook` record; options, pigments and copy live in `src/content/avatar.ts`. Why: one drawing serves every size and screen, and a saved look stays a small list of ids.
+- Unapproved design previews are their own routes, unlinked from navigation, `noindex`, disallowed in `robots.txt`, with local state only and handover notes in `docs/design/`. Why: the owner reviews designs before any functionality is connected.

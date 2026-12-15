@@ -1,0 +1,204 @@
+/** Design preview of the portrait studio. Isolated for review: reads and saves nothing. */
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { motion } from "motion/react";
+import { Art } from "@/components/Art";
+import { Portrait } from "@/components/avatar/Portrait";
+import { GiftBox } from "@/components/GiftBox";
+import { Shell } from "@/components/Shell";
+import { DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as C, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
+import { seo } from "@/lib/seo";
+import { useCalm } from "@/lib/use-ready";
+
+export const Route = createFileRoute("/studio")({
+  head: () => ({ meta: [...seo("Portrait studio preview", "Design preview of the Santa's Surprise Club portrait studio.").meta, { name: "robots", content: "noindex, nofollow" }] }),
+  component: () => <Shell><Studio /></Shell>,
+});
+
+type TabId = (typeof STUDIO_TABS)[number]["id"];
+const pick = <T extends { id: string }>(list: T[]) => list[Math.floor(Math.random() * list.length)]!.id;
+
+function Studio() {
+  const calm = useCalm();
+  const [look, setLook] = useState<AvatarLook>(DEFAULT_LOOK);
+  const [tab, setTab] = useState<TabId>("skin");
+  const [name, setName] = useState("");
+  const [bio, setBio] = useState("");
+  const [stamped, setStamped] = useState(0);
+  const tabs = useRef<HTMLDivElement>(null);
+  const shown = name.trim() || "Your name";
+  const change = (patch: Partial<AvatarLook>) => { setLook((l) => ({ ...l, ...patch })); setStamped(0); };
+  const toggleExtra = (id: string) => change({ extras: look.extras.includes(id) ? look.extras.filter((e) => e !== id) : [...look.extras, id] });
+  const shuffle = () => change({ skin: pick(SKINS), hair: pick(HAIRS), hairColor: pick(HAIR_COLORS), mood: pick(MOODS), jumper: pick(JUMPERS), hat: pick(HATS), glasses: pick(GLASSES), extras: EXTRAS.filter(() => Math.random() < 0.25).map((e) => e.id) });
+  const onTabKey = (e: KeyboardEvent) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const i = STUDIO_TABS.findIndex((t) => t.id === tab);
+    const next = STUDIO_TABS[(i + step + STUDIO_TABS.length) % STUDIO_TABS.length]!;
+    setTab(next.id);
+    tabs.current?.querySelector<HTMLElement>(`#tab-${next.id}`)?.focus();
+  };
+  const postmark = stamped ? (
+    <motion.div key={stamped} className="pointer-events-none absolute -top-4 -right-5 w-[40%]" initial={calm ? false : { scale: 3, opacity: 0, rotate: -40 }} animate={{ scale: 1, opacity: 0.9, rotate: -14 }} transition={{ duration: 0.25 }}>
+      <Art name="st-postmark" className="w-full mix-blend-multiply" />
+    </motion.div>
+  ) : null;
+
+  return (
+    <div>
+      <p role="note" className="airmail mb-6 p-1"><span className="bg-background type-label block px-3 py-2">{C.banner}</span></p>
+      <p className="type-label text-orange">{C.kicker}</p>
+      <h1 className="text-primary text-5xl leading-[0.9] font-black sm:text-6xl">{C.title}</h1>
+      <p className="mt-3 max-w-xl text-lg">{C.lead}</p>
+
+      <div className="mt-7 grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10">
+        {/* The portrait stays in view on phones while options scroll beneath it. */}
+        <div className="bg-background sticky top-0 z-10 -mx-4 px-4 py-3 lg:top-6 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 lg:block">
+            <div className="relative w-28 rotate-[-1.5deg] sm:w-40 lg:mx-auto lg:w-64">
+              <StampFrame><Portrait look={look} title={`Portrait preview of ${shown}`} className="w-full" /></StampFrame>
+              {postmark}
+            </div>
+            <div className="min-w-0 lg:mt-6 lg:text-center">
+              <p className="font-display truncate text-2xl leading-tight font-black lg:text-3xl">{shown}</p>
+              <p className="type-label text-muted-foreground">North Pole post · 25</p>
+              <div className="mt-3 flex flex-wrap gap-2 lg:justify-center">
+                <button type="button" className="btn btn-paper btn-sm" onClick={shuffle}>{C.shuffle}</button>
+                <button type="button" className="btn btn-red btn-sm" data-sfx="stamp" onClick={() => setStamped((n) => n + 1)}>{C.stamp}</button>
+              </div>
+              <p role="status" className="font-hand mt-2 min-h-7 text-xl leading-tight">{stamped ? C.stamped : ""}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="min-w-0">
+          <div ref={tabs} role="tablist" aria-label="Portrait options" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" onKeyDown={onTabKey}>
+            {STUDIO_TABS.map((t) => (
+              <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={tab === t.id} aria-controls="studio-panel" tabIndex={tab === t.id ? 0 : -1} aria-pressed={tab === t.id} className="chip type-label min-h-11 shrink-0" onClick={() => setTab(t.id)}>{t.label}</button>
+            ))}
+          </div>
+          <div id="studio-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="paper-sheet mt-3 p-4 sm:p-6" data-sfx="paper">
+            {tab === "skin" ? <Group label="Skin tone" cols="grid-cols-3 sm:grid-cols-6">
+              {SKINS.map((s) => <Choice key={s.id} label={s.label} hideLabel on={look.skin === s.id} onPick={() => change({ skin: s.id })}><span className="mx-auto block aspect-square w-12 rounded-full border-2" style={{ background: s.fill, borderColor: s.ink }} /></Choice>)}
+            </Group> : null}
+            {tab === "hair" ? <>
+              <Group label="Hair style">
+                {HAIRS.map((h) => <Choice key={h.id} label={h.label} on={look.hair === h.id} onPick={() => change({ hair: h.id })}><Portrait look={{ ...look, hair: h.id, hat: "none" }} crop="head" className="w-full" /></Choice>)}
+              </Group>
+              <Group label="Hair colour" cols="grid-cols-3 sm:grid-cols-6" className="mt-6">
+                {HAIR_COLORS.map((h) => <Choice key={h.id} label={h.label} on={look.hairColor === h.id} onPick={() => change({ hairColor: h.id })}><span className="mx-auto block aspect-square w-10 rounded-full border-2" style={{ background: h.fill, borderColor: h.ink }} /></Choice>)}
+              </Group>
+            </> : null}
+            {tab === "mood" ? <Group label="Expression">
+              {MOODS.map((m) => <Choice key={m.id} label={m.label} on={look.mood === m.id} onPick={() => change({ mood: m.id })}><Portrait look={{ ...look, mood: m.id }} crop="head" className="w-full" /></Choice>)}
+            </Group> : null}
+            {tab === "jumper" ? <Group label="Christmas jumper">
+              {JUMPERS.map((j) => <Choice key={j.id} label={j.label} on={look.jumper === j.id} onPick={() => change({ jumper: j.id })}><Portrait look={{ ...look, jumper: j.id, extras: [] }} crop="chest" className="w-full" /></Choice>)}
+            </Group> : null}
+            {tab === "hat" ? <Group label="Hat">
+              {HATS.map((h) => <Choice key={h.id} label={h.label} on={look.hat === h.id} onPick={() => change({ hat: h.id })}><Portrait look={{ ...look, hat: h.id }} crop="head" className="w-full" /></Choice>)}
+            </Group> : null}
+            {tab === "glasses" ? <Group label="Glasses">
+              {GLASSES.map((g) => <Choice key={g.id} label={g.label} on={look.glasses === g.id} onPick={() => change({ glasses: g.id })}><Portrait look={{ ...look, glasses: g.id }} crop="head" className="w-full" /></Choice>)}
+            </Group> : null}
+            {tab === "extras" ? <Group label="Extras · wear as many as you like">
+              {EXTRAS.map((x) => <Choice key={x.id} label={x.label} on={look.extras.includes(x.id)} onPick={() => toggleExtra(x.id)}><Portrait look={{ ...look, extras: [x.id] }} className="w-full" /></Choice>)}
+            </Group> : null}
+          </div>
+
+          <section className="mt-8" aria-labelledby="samples-h">
+            <h2 id="samples-h" className="font-display text-2xl font-black">{C.samples}</h2>
+            <p className="text-muted-foreground text-sm">{C.samplesNote}</p>
+            <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
+              {SAMPLE_LOOKS.map((s, i) => (
+                <button key={s.name} type="button" className="group text-center" data-sfx="paper" onClick={() => change(s.look)}>
+                  <span className={`block transition-transform group-hover:-rotate-2 ${i % 2 ? "rotate-1" : "-rotate-1"}`}><StampFrame tone={i % 3}><Portrait look={s.look} className="w-full" /></StampFrame></span>
+                  <span className="font-hand mt-1 block text-xl leading-none">{s.name}</span>
+                  <span className="type-label text-muted-foreground block text-[0.6rem]">Sample</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section className="mt-12" aria-labelledby="appears-h">
+        <h2 id="appears-h" className="font-display text-3xl font-black">{C.appears}</h2>
+        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div>
+            <h3 className="type-label text-orange">{C.passport}</h3>
+            <div className="scallop relative mt-2 -rotate-[0.5deg] p-4 sm:p-6">
+              <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 sm:gap-6">
+                <div className="relative w-24 sm:w-32">
+                  <div className="rotate-2"><StampFrame><Portrait look={look} className="w-full" /></StampFrame></div>
+                  <p className="type-label mt-2 text-center text-[0.6rem]">No. SAMPLE</p>
+                </div>
+                <div className="min-w-0">
+                  <p className="type-label text-muted-foreground">Bearer</p>
+                  <p className="font-display truncate text-3xl leading-tight font-black sm:text-4xl">{shown}</p>
+                  <p className="font-type text-sm">Jumper: {JUMPERS.find((j) => j.id === look.jumper)?.label}</p>
+                  {bio.trim() ? <p className="font-hand mt-2 text-xl leading-tight break-words sm:text-2xl">“{bio.trim()}”</p> : <p className="text-muted-foreground mt-2 text-sm">{C.noBio}</p>}
+                </div>
+              </div>
+              {stamped ? <Art name="st-postmark" className="pointer-events-none absolute right-3 bottom-2 w-20 -rotate-12 opacity-60 mix-blend-multiply sm:w-24" /> : null}
+            </div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="st-name" className="type-label block">Name on your passport</label>
+                <input id="st-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Your name" className="field font-hand mt-1 text-2xl" />
+              </div>
+              <div>
+                <label htmlFor="st-bio" className="type-label text-muted-foreground block">{C.bio}</label>
+                <input id="st-bio" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={80} aria-describedby="st-bio-hint" className="field mt-1" />
+                <p id="st-bio-hint" className="text-muted-foreground mt-1 text-xs">{C.bioHint}</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="type-label text-orange">{C.gift}</h3>
+            <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-end gap-3">
+              <GiftBox wrap={{ paper: "dots", ribbon: "red", seal: "red", tag: "" } as never} className="w-28 sm:w-32" />
+              {/* A luggage tag on string: the giver's portrait travels with the present. */}
+              <div className="paper-sheet relative mb-3 rotate-2 py-3 pr-3 pl-7 [clip-path:polygon(1.25rem_0,100%_0,100%_100%,1.25rem_100%,0_50%)]">
+                <span className="border-ink/40 absolute top-1/2 left-2 size-2 -translate-y-1/2 rounded-full border" />
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+                  <Portrait look={look} crop="head" className="bg-background border-frost w-14 rounded-full border-2" />
+                  <div className="min-w-0">
+                    <p className="type-label text-muted-foreground text-[0.6rem]">Wrapped by</p>
+                    <p className="font-hand truncate text-2xl leading-none">{shown}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p className="text-muted-foreground mt-2 text-sm">{C.giftNote}</p>
+            <h3 className="type-label text-orange mt-6">{C.small}</h3>
+            <div className="mt-2 flex items-end gap-4">
+              {["w-16", "w-11", "w-8"].map((w) => <Portrait key={w} look={look} crop="head" className={`bg-paper border-frost rounded-full border-2 ${w}`} />)}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+const TONES = ["bg-frost/45", "bg-butter/45", "bg-coral/20"];
+/** A perforated postage-stamp frame, the same edge the passport and collection use. */
+function StampFrame({ children, tone = 0 }: { children: ReactNode; tone?: number }) {
+  return <div className="stamp-lift"><div className="stamp-paper"><div className={`${TONES[tone]} speckle`}>{children}</div></div></div>;
+}
+
+function Group({ label, cols = "grid-cols-3 sm:grid-cols-4", className = "", children }: { label: string; cols?: string; className?: string; children: ReactNode }) {
+  return <fieldset className={className}><legend className="type-label">{label}</legend><div className={`mt-2 grid gap-2 sm:gap-3 ${cols}`}>{children}</div></fieldset>;
+}
+
+function Choice({ label, on, onPick, hideLabel = false, children }: { label: string; on: boolean; onPick: () => void; hideLabel?: boolean; children: ReactNode }) {
+  return (
+    <button type="button" aria-pressed={on} aria-label={label} className="chip min-h-11 p-2 text-center" onClick={onPick}>
+      {children}
+      {hideLabel ? null : <span className="mt-1 block text-xs leading-tight">{label}</span>}
+    </button>
+  );
+}
