@@ -2,6 +2,8 @@
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { ONLINE_COPY } from "@/content/online";
+import { PlayerPortrait } from "./avatar/PlayerPortrait";
 import { ORNAMENT_LABELS, REACTIONS } from "@/content/christmas";
 import { actions } from "@/game/store";
 import type { Gift } from "@/game/types";
@@ -42,6 +44,15 @@ export function DownloadCard({ gift }: { gift: Gift }) {
 
 export function GiftDialog({ gift, onClose }: { gift: Gift | null; onClose: () => void }) {
   const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+  const mutation = useRef(false);
+  const update = async (action: () => void | Promise<void>, done?: () => void) => {
+    if (mutation.current) return;
+    mutation.current = true; setBusy(true); setProblem("");
+    try { await action(); done?.(); } catch { setProblem(ONLINE_COPY.reactionsFailed); }
+    finally { mutation.current = false; setBusy(false); }
+  };
   const incoming = gift?.direction === "in";
   return (
     <Dialog open={!!gift} onOpenChange={(o) => { if (!o) { onClose(); setNote(""); } }}>
@@ -59,6 +70,8 @@ export function GiftDialog({ gift, onClose }: { gift: Gift | null; onClose: () =
                 <p className="font-hand text-lg">{ORNAMENT_LABELS[gift.ornament] ?? "Ornament"}</p>
               </div>
             </div>
+            {problem ? <p role="alert" className="text-primary">{problem}</p> : null}
+            {gift.senderLook ? <PlayerPortrait look={gift.senderLook} label={gift.fromName} className="mx-auto w-20" /> : null}
             <FlipCard key={gift.id} card={gift} extra={<DownloadCard gift={gift} />} />
             {incoming ? (
               <div className="space-y-4">
@@ -66,7 +79,7 @@ export function GiftDialog({ gift, onClose }: { gift: Gift | null; onClose: () =
                   <p className="type-label mb-2">How did it land?</p>
                   <div className="flex flex-wrap gap-2">
                     {REACTIONS.map((r) => (
-                      <button key={r} type="button" className="chip text-sm" aria-pressed={gift.reactions.includes(r)} onClick={() => actions.react(gift.id, r)}>{r}</button>
+                      <button key={r} type="button" className="chip text-sm" aria-pressed={gift.reactions.includes(r)} disabled={busy} onClick={() => void update(() => actions.react(gift.id, r))}>{r}</button>
                     ))}
                   </div>
                 </div>
@@ -76,10 +89,10 @@ export function GiftDialog({ gift, onClose }: { gift: Gift | null; onClose: () =
                     <p className="font-hand text-2xl">{gift.thankYou}</p>
                   </div>
                 ) : (
-                  <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); if (note.trim()) { actions.thank(gift.id, note); play("pencil"); setNote(""); } }}>
+                  <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); if (note.trim()) void update(() => actions.thank(gift.id, note), () => { play("pencil"); setNote(""); }); }}>
                     <label htmlFor="thanks" className="type-label block">Write a thank-you note</label>
                     <textarea id="thanks" value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} rows={2} className="sketch font-hand bg-paper w-full p-3 text-xl" placeholder="Thank you, mysterious friend..." />
-                    <button className="btn btn-red btn-sm" disabled={!note.trim()}>Tuck it in the scrapbook</button>
+                    <button className="btn btn-red btn-sm" disabled={!note.trim() || busy}>Tuck it in the scrapbook</button>
                   </form>
                 )}
               </div>

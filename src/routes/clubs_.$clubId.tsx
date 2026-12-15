@@ -5,7 +5,10 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { gameToast as toast } from "@/components/GameToaster";
 import { SignInNeeded } from "@/components/Account";
+import { MatchingDesk } from "@/components/club/MatchingDesk";
 import { Art } from "@/components/Art";
+import { PlayerPortrait } from "@/components/avatar/PlayerPortrait";
+import { avatarFromProfile } from "@/lib/avatar-rules";
 import { ClubForm, fromClub } from "@/components/club/ClubForm";
 import { InviteComposer, SharePanel } from "@/components/club/InviteComposer";
 import { Says, Shell } from "@/components/Shell";
@@ -127,7 +130,7 @@ function ClubPage() {
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-6">
           {members.map((m, i) => (
             <li key={m.id} className="w-24 text-center">
-              <div className={`stamp-edge ${m.role === "organizer" ? "bg-primary" : "bg-pine"} ${i % 2 ? "rotate-2" : "-rotate-2"}`}><Art name={m.profiles?.avatar_id ?? "av-fox"} className="bg-paper w-full" /></div>
+              <div className={`stamp-edge ${m.role === "organizer" ? "bg-primary" : "bg-pine"} ${i % 2 ? "rotate-2" : "-rotate-2"}`}><PlayerPortrait look={avatarFromProfile(m.profiles)} fallback={m.profiles?.avatar_id ?? "av-fox"} className="bg-paper w-full" /></div>
               <p className="font-display mt-2 leading-tight font-bold break-words">{m.display_name}{m.user_id === user.id ? " (you)" : ""}</p>
               <p className="type-label text-muted-foreground">{m.role === "organizer" ? "organizer" : "member"}</p>
               {iOrganize && editable && m.role !== "organizer" ? <button type="button" className="link-ink text-xs" onClick={() => void removeNow(m.id, m.display_name)}>Remove</button> : null}
@@ -135,7 +138,7 @@ function ClubPage() {
           ))}
         </ul>
         {members.length < 3 ? <p className="mt-4 max-w-xl text-sm">Heads up: with fewer than three people there is no mystery about who sent what.</p> : null}
-        <p className="bg-butter type-label mt-5 inline-block px-2 py-1">Names are not drawn yet · matching arrives in the next chapter</p>
+        <MatchingDesk clubId={clubId} organizer={iOrganize} status={c.status} />
       </section>
 
       {me && !iOrganize ? <MyPlace clubId={clubId} name={me.display_name} canLeave={editable} onSaved={refresh} onLeave={() => void leaveNow()} /> : null}

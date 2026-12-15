@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { ACHIEVEMENTS, TEMPLATES, WELCOME_GIFTS } from "@/content/christmas";
 import { DEMO_MEMBERS, DEMO_RECIPIENTS, DEMO_REPLIES } from "@/content/samples";
+import { freeSlot } from "./tree-slots";
 import { matchRound } from "./matching";
 import type { CardDesign, Club, GameState, Gift, Notice, Player, Recipient, Wrap } from "./types";
 import type { GiftDraft } from "@/services/interfaces";
@@ -29,6 +30,30 @@ export const initialState: GameState = {
 
 let state = initialState;
 let loaded = false;
+let account: { userId: string; state: GameState } | null = null;
+const accountListeners = new Set<(state: GameState) => void>();
+/** The guest remains untouched when an account is opened or closed. */
+export function connectAccount(userId: string, value: GameState) {
+  account = { userId, state: value };
+  listeners.forEach((l) => l());
+}
+export function disconnectAccount() {
+  account = null; remoteIds.clear(); remoteHandler = null; accountRefresh = null;
+  listeners.forEach((l) => l());
+}
+export function onAccountChange(listener: (state: GameState) => void) {
+  accountListeners.add(listener);
+  return () => { accountListeners.delete(listener); };
+}
+export type RemoteGiftAction = { giftId: string; action: "open" } | { giftId: string; action: "react" | "thank"; value: string };
+let remoteIds = new Set<string>();
+let remoteHandler: ((action: RemoteGiftAction) => Promise<void>) | null = null;
+export function connectRemoteGifts(ids: string[], handler: (action: RemoteGiftAction) => Promise<void>) { remoteIds = new Set(ids); remoteHandler = handler; }
+let accountRefresh: (() => Promise<void>) | null = null;
+export function registerAccountRefresh(refresh: () => Promise<void>) { accountRefresh = refresh; }
+export async function refreshAccountCollection() { await accountRefresh?.(); }
+export function isAccountActive() { return account !== null; }
+
 const listeners = new Set<() => void>();
 
 function load() {
@@ -47,6 +72,16 @@ function load() {
 }
 function set(fn: (s: GameState) => GameState) {
   load();
+  if (account) {
+    const next = award(fn(account.state));
+    if (next === account.state) return;
+    account = { ...account, state: next };
+    // Account edits have their own recovery copy, never the guest's storage key.
+    try { window.localStorage.setItem(`${KEY}.account.${account.userId}`, JSON.stringify(next)); } catch { /* keep in memory */ }
+    listeners.forEach((l) => l());
+    accountListeners.forEach((l) => l(next));
+    return;
+  }
   state = award(fn(state));
   try {
     window.localStorage.setItem(KEY, JSON.stringify(state));
@@ -57,7 +92,7 @@ function set(fn: (s: GameState) => GameState) {
 }
 export function getState() {
   load();
-  return state;
+  return account?.state ?? state;
 }
 export function useGame(): GameState {
   return useSyncExternalStore(
@@ -74,15 +109,7 @@ const uid = () => crypto.randomUUID();
 const now = () => new Date().toISOString();
 const notice = (kind: Notice["kind"], text: string): Notice => ({ id: uid(), kind, text, at: now(), read: false });
 
-export const SLOTS: [number, number][] = [
-  [50, 21], [39, 33], [61, 35], [33, 46], [53, 47], [68, 49], [28, 58], [46, 60],
-  [64, 62], [76, 64], [23, 70], [40, 72], [58, 73], [75, 75], [50, 80],
-];
-export function freeSlot(gifts: Gift[]): { x: number; y: number } {
-  const used = gifts.filter((g) => g.pos).length;
-  const [x, y] = SLOTS[used % SLOTS.length] as [number, number];
-  return { x, y };
-}
+export { SLOTS, freeSlot } from "./tree-slots";
 
 /** Pure: which stamps the current state has earned. */
 export function earnedStamps(s: GameState): string[] {
@@ -122,6 +149,10 @@ function makeGift(s: GameState, g: Partial<Gift> & Pick<Gift, "title" | "message
 }
 
 export const actions = {
+  hingeAlbumStamp(id: string) { set((s) => ({ ...s, albumSeen: [...new Set([...(s.albumSeen ?? []), id])] })); },
+  saveParcelDraft(assignmentId: string, look: import("@/content/wrapping").WrapLook | null) {
+    set((s) => { const drafts = { ...s.parcelDrafts }; if (look) drafts[assignmentId] = look; else delete drafts[assignmentId]; return { ...s, parcelDrafts: drafts }; });
+  },
   startDemo() {
     set((s) => (s.mode === "player" ? s : { ...s, mode: "demo", player: s.player ?? { name: "Guest", avatar: "av-fox", answers: {} }, assignment: s.assignment ?? (DEMO_RECIPIENTS[0] as Recipient) }));
   },
@@ -150,7 +181,9 @@ export const actions = {
     });
   },
   openGift(id: string) {
+    if (remoteIds.has(id) && remoteHandler) return remoteHandler({ giftId: id, action: "open" });
     set((s) => ({ ...s, justHung: id, gifts: s.gifts.map((g) => (g.id === id && !g.openedAt ? { ...g, openedAt: now(), pos: freeSlot(s.gifts) } : g)) }));
+    return undefined;
   },
   clearHung() {
     set((s) => (s.justHung ? { ...s, justHung: null } : s));
@@ -159,10 +192,14 @@ export const actions = {
     set((s) => ({ ...s, gifts: s.gifts.map((g) => (g.id === id ? { ...g, pos } : g)) }));
   },
   react(id: string, reaction: string) {
+    if (remoteIds.has(id) && remoteHandler) return remoteHandler({ giftId: id, action: "react", value: reaction });
     set((s) => ({ ...s, gifts: s.gifts.map((g) => (g.id === id ? { ...g, reactions: g.reactions.includes(reaction) ? g.reactions.filter((r) => r !== reaction) : [...g.reactions, reaction] } : g)) }));
+    return undefined;
   },
   thank(id: string, note: string) {
+    if (remoteIds.has(id) && remoteHandler) return remoteHandler({ giftId: id, action: "thank", value: note });
     set((s) => ({ ...s, gifts: s.gifts.map((g) => (g.id === id ? { ...g, thankYou: note.trim() || null } : g)) }));
+    return undefined;
   },
   setAssignment(r: Recipient | null) {
     set((s) => ({ ...s, assignment: r }));
@@ -265,6 +302,12 @@ export const actions = {
     set((s) => ({ ...s, clubs: s.clubs.filter((c) => c.id !== id), assignment: s.assignment?.clubId === id ? null : s.assignment }));
   },
   reset() {
+    if (account) {
+      // "Reset this device" clears only its guest visit, never the signed-in cloud collection.
+      state = { ...initialState, settings: state.settings };
+      try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* guest cache is optional */ }
+      return;
+    }
     set((s) => ({ ...initialState, settings: s.settings }));
   },
 };

@@ -7,6 +7,8 @@ import { actions, useGame } from "@/game/store";
 import { setSession, useSession } from "@/lib/session";
 import { profileQuery } from "@/services/account";
 import { Art } from "./Art";
+import { PlayerPortrait } from "./avatar/PlayerPortrait";
+import { avatarFromProfile } from "@/lib/avatar-rules";
 
 /** The one place that listens for sign-in and sign-out. Mounted once in the root route. */
 export function AuthHost() {
@@ -72,7 +74,7 @@ export function AccountLink() {
   if (!ready || !user) return <Link to="/auth" className="link-ink text-sm whitespace-nowrap">Sign In</Link>;
   return (
     <Link to="/passport" className="group flex items-center gap-1.5 text-sm" aria-label="My Christmas Passport">
-      <Art name={profile.data?.avatar_id ?? "av-fox"} className="sketch bg-paper h-9 w-9 object-contain p-0.5 transition-transform group-hover:-rotate-6" />
+      <PlayerPortrait look={avatarFromProfile(profile.data)} fallback={profile.data?.avatar_id ?? "av-fox"} className="sketch bg-paper h-9 w-9 object-contain p-0.5 transition-transform group-hover:-rotate-6" />
       <span className="link-ink hidden sm:inline">Passport</span>
     </Link>
   );

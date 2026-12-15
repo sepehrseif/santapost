@@ -6,6 +6,7 @@ import type { Gift } from "@/game/types";
 import { duckMusic } from "@/lib/audio";
 import { play } from "@/lib/sound";
 import { useCalm } from "@/lib/use-ready";
+import { Parcel } from "./design/Parcel";
 import { Art } from "./Art";
 import { GiftBox } from "./GiftBox";
 import { FlipCard } from "./Postcard";
@@ -111,6 +112,7 @@ export function Unwrap({
                 }}
                 className={stage === "focus" ? "cursor-grab active:cursor-grabbing" : ""}
               >
+                {gift.parcel ? <Parcel look={gift.parcel} stage={stage === "focus" ? 5 : stage === "ribbon" ? 1 : 0} calm={calm} className="h-[min(46svh,22rem)] w-[min(40svh,19rem)]" /> : (
                 <GiftBox
                   wrap={gift.wrap}
                   ribbonOff={stage !== "focus"}
@@ -118,6 +120,7 @@ export function Unwrap({
                   shake={stage === "burst"}
                   className={`h-[min(46svh,22rem)] w-[min(40svh,19rem)] ${stage === "focus" ? "anim-jiggle" : ""}`}
                 />
+                )}
               </motion.div>
               {stage === "burst"
                 ? CONFETTI.map((c, i) => (

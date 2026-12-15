@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AccountCollections } from "@/components/AccountCollections";
 import { GameToaster } from "@/components/GameToaster";
 import { MerryShipmasCounter } from "@/components/Shell";
 import { AudioHost } from "@/components/SoundPanel";
@@ -136,7 +137,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AccountCollections><Outlet /></AccountCollections>
       <AudioHost />
       <AuthHost />
       <MerryShipmasCounter />

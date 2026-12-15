@@ -1,7 +1,9 @@
 /** Connects saved gifts to the tree and unwrapping interface. */
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
+import { ONLINE_COPY } from "@/content/online";
+import { Parcel } from "@/components/design/Parcel";
 import { Art } from "@/components/Art";
 import { GiftBox } from "@/components/GiftBox";
 import { GiftDialog } from "@/components/GiftDialog";
@@ -19,6 +21,8 @@ export const Route = createFileRoute("/tree")({
 
 function TreePage() {
   const g = useGame();
+  const [giftError, setGiftError] = useState("");
+  const openLock = useRef(false);
   const [opening, setOpening] = useState<Gift | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const waiting = g.gifts.filter((x) => x.direction === "in" && !x.openedAt);
@@ -37,7 +41,7 @@ function TreePage() {
         <div className="relative -mt-[9%] flex min-h-28 flex-wrap items-end justify-center gap-2">
           {waiting.map((x, i) => (
             <button key={x.id} type="button" onClick={() => setOpening(x)} className="group text-center" aria-label={`Unopened present${x.source === "welcome" ? " from Santa" : ""}. Unwrap it.`}>
-              <GiftBox wrap={x.wrap} className={`h-32 w-28 transition-transform group-hover:-translate-y-2 sm:h-40 sm:w-32 ${i % 2 ? "anim-hop" : "anim-jiggle"}`} />
+              {x.parcel ? <Parcel look={x.parcel} stage={5} calm className="h-32 w-28 sm:h-40 sm:w-32" /> : <GiftBox wrap={x.wrap} className={`h-32 w-28 transition-transform group-hover:-translate-y-2 sm:h-40 sm:w-32 ${i % 2 ? "anim-hop" : "anim-jiggle"}`} />}
               <span className="font-hand bg-background/90 -mt-1 block text-xl">{x.wrap.tag || "Open me"}</span>
             </button>
           ))}
@@ -74,8 +78,14 @@ function TreePage() {
         ) : null}
       </aside>
 
+      {giftError ? <p role="alert" className="mt-3 text-primary">{giftError}</p> : null}
       <AnimatePresence>
-        {opening ? <Unwrap key={opening.id} gift={opening} onCancel={() => setOpening(null)} onDone={() => { actions.openGift(opening.id); setOpening(null); window.scrollTo({ top: 0 }); }} /> : null}
+        {opening ? <Unwrap key={opening.id} gift={opening} onCancel={() => setOpening(null)} onDone={async () => {
+          if (openLock.current) return; openLock.current = true; setGiftError("");
+          try { await actions.openGift(opening.id); setOpening(null); window.scrollTo({ top: 0 }); }
+          catch { setGiftError(ONLINE_COPY.reactionsFailed); }
+          finally { openLock.current = false; }
+        }} /> : null}
       </AnimatePresence>
       <GiftDialog gift={g.gifts.find((x) => x.id === picked) ?? null} onClose={() => setPicked(null)} />
     </div>

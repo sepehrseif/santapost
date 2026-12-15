@@ -10,6 +10,9 @@ import { actions, useGame } from "@/game/store";
 import { duckMusic } from "@/lib/audio";
 import { play } from "@/lib/sound";
 import { seo } from "@/lib/seo";
+import { saveTaste } from "@/lib/tastes.functions";
+import { useSession } from "@/lib/session";
+import { TASTE_COPY } from "@/content/taste";
 import { useCalm, useReady } from "@/lib/use-ready";
 
 export const Route = createFileRoute("/welcome")({
@@ -181,6 +184,10 @@ function Persona({
   busy: boolean;
   problem: boolean;
 }) {
+  const { user } = useSession();
+  const [tasteBusy, setTasteBusy] = useState(false);
+  const [tasteProblem, setTasteProblem] = useState("");
+  const tasteLock = useRef(false);
   const [questions] = useState(() => [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 3));
   const [i, setI] = useState(-1);
   const [name, setName] = useState("");
@@ -189,9 +196,18 @@ function Persona({
   const [own, setOwn] = useState("");
   const q = questions[i];
 
-  const save = (a: Record<string, string>) => {
-    actions.savePlayer({ name: name.trim() || "Mystery Guest", avatar, answers: a });
-    onDone();
+  const save = async (a: Record<string, string>) => {
+    if (tasteLock.current) return;
+    tasteLock.current = true; setTasteBusy(true); setTasteProblem("");
+    try {
+      if (user) {
+        const result = await saveTaste({ data: a });
+        if (!result.ok) throw new Error(TASTE_COPY.error);
+      }
+      actions.savePlayer({ name: name.trim() || "Mystery Guest", avatar, answers: user ? {} : a });
+      onDone();
+    } catch { setTasteProblem(TASTE_COPY.error); }
+    finally { tasteLock.current = false; setTasteBusy(false); }
   };
   const answer = (value: string | null) => {
     const a = value && q ? { ...answers, [q.id]: value } : answers;
@@ -207,8 +223,10 @@ function Persona({
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
     >
+      {tasteProblem ? <p role="alert" className="paper-sheet mb-3 p-3">{tasteProblem}<button className="link-ink ml-2" onClick={() => void save(answers)}>{TRANSITION_COPY.retry}</button></p> : null}
+      {tasteBusy ? <p role="status" className="font-hand mb-3 text-xl">{TASTE_COPY.saving}</p> : null}
       {/* New players finish here, so progress and retry must show on this step too. */}
-      <div inert={busy} aria-busy={busy} className={busy ? "opacity-60" : ""}>
+      <div inert={busy || tasteBusy} aria-busy={busy || tasteBusy} className={busy || tasteBusy ? "opacity-60" : ""}>
         {i === -1 ? (
           <form
             onSubmit={(e) => {

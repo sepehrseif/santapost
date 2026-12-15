@@ -76,6 +76,10 @@ export const ACTION_TROUBLE: Record<string, string> = {
 export const trouble = (code: string) => ACTION_TROUBLE[code] ?? ACTION_TROUBLE["error"] ?? "";
 
 export const NOTICE_KINDS: Record<string, { label: string; stamp: string }> = {
+  gift_received: { label: "A real present", stamp: "st-first-gift" },
+  gift_opened: { label: "Gift unwrapped", stamp: "st-helper" },
+  gift_reaction: { label: "A little reaction", stamp: "st-helper" },
+  gift_thanks: { label: "Thank-you post", stamp: "st-helper" },
   invitation_received: { label: "Invitation", stamp: "st-mystery" },
   invitation_accepted: { label: "Invitation accepted", stamp: "st-smiles" },
   member_joined: { label: "New member", stamp: "st-helper" },
@@ -90,4 +94,18 @@ export const NOTICES = {
   joined: (who: string, club: string) => ({ title: `${who} knocked on the door`, message: `${who} joined ${club}.` }),
   updated: (club: string) => ({ title: `News from ${club}`, message: "The organizer changed the club details. Have a look." }),
   welcome: (club: string) => ({ title: "You’re officially on the nice list", message: `Welcome to ${club}. Names are drawn once everyone has arrived.` }),
+};
+
+export const COLLECTION_COPY = {
+  loading: "The elves are opening your account collection…",
+  saving: "Saving your collection…",
+  saved: "Collection saved to your account",
+  error: "Your latest changes are kept on this device. The Post Bird could not save them to your account yet.",
+  setup: "Your account collection is waiting for its database setup. Your guest collection is safe on this device.",
+  conflict: "Your collection changed on another device. We kept both copies; choose which one to continue with.",
+  recovery: "This device has collection changes that did not finish saving.",
+  restore: "Use this device’s changes",
+  reload: "Load the account version",
+  retry: "Try again",
+  accountOnly: "Your collection is saved to your account. The guest demo stays on this device.",
 };

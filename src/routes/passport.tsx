@@ -5,10 +5,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { gameToast as toast } from "@/components/GameToaster";
 import { SignInNeeded, useSignOut } from "@/components/Account";
 import { Art } from "@/components/Art";
+import { PlayerPortrait } from "@/components/avatar/PlayerPortrait";
+import { avatarFromProfile } from "@/lib/avatar-rules";
+import { TASTE_COPY } from "@/content/taste";
+import { ACCOUNT_STUDIO_COPY } from "@/content/avatar";
 import { Shell } from "@/components/Shell";
 import { AVATARS } from "@/content/christmas";
 import { LANGUAGES, trouble } from "@/content/club";
-import { supabase } from "@/integrations/supabase/client";
+import { accountDb as supabase } from "@/services/app-database";
 import { cleanText } from "@/lib/club-rules";
 import { seo } from "@/lib/seo";
 import { useSession } from "@/lib/session";
@@ -25,6 +29,7 @@ function Passport() {
   const signOut = useSignOut();
   const profile = useQuery({ ...profileQuery(user?.id ?? ""), enabled: !!user });
   const prefs = useQuery({ ...preferencesQuery(user?.id ?? ""), enabled: !!user });
+  const [animalChosen, setAnimalChosen] = useState(false);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ display_name: "", username: "", avatar_id: "av-fox", bio: "", preferred_language: "en" });
   const [problem, setProblem] = useState<string | null>(null);
@@ -53,11 +58,12 @@ function Passport() {
     const display_name = cleanText(form.display_name);
     if (!display_name) return setProblem("The elves need a name to write on your card.");
     setBusy(true);
-    const { error } = await supabase.from("profiles").update({ username, display_name, avatar_id: form.avatar_id, bio: cleanText(form.bio), preferred_language: form.preferred_language }).eq("id", user.id);
+    const columns = { username, display_name, avatar_id: form.avatar_id, bio: cleanText(form.bio), preferred_language: form.preferred_language, ...(animalChosen ? { avatar_look: null } : {}) };
+    const { error } = await supabase.from("profiles").update(columns).eq("id", user.id);
     setBusy(false);
     if (error) return setProblem(trouble(error.code === "23505" ? "username" : "error"));
     await queryClient.invalidateQueries({ queryKey: ["profile", user.id] });
-    setEditing(false);
+    setEditing(false); setAnimalChosen(false);
     toast("Passport updated.");
   };
   const setEmailNews = async (on: boolean) => {
@@ -76,7 +82,7 @@ function Passport() {
       <section className="scallop relative mt-7 -rotate-[0.5deg] p-5 sm:p-7" aria-label="Membership card">
         <div className="grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-7">
           <div className="mx-auto w-36 sm:mx-0">
-            <div className="stamp-edge bg-primary rotate-2"><Art name={p.avatar_id} alt={AVATARS.find((a) => a.id === p.avatar_id)?.label ?? "Portrait"} className="bg-paper w-full" /></div>
+            <div className="stamp-edge bg-primary rotate-2"><PlayerPortrait look={avatarFromProfile(p)} fallback={p.avatar_id} label="Your Christmas portrait" className="bg-paper w-full" /></div>
             <p className="type-label mt-3 text-center">No. {p.id.slice(0, 6).toUpperCase()}</p>
           </div>
           <div className="min-w-0">
@@ -95,7 +101,9 @@ function Passport() {
       </section>
 
       <div className="mt-6 flex flex-wrap gap-3">
+        <Link to="/portrait" className="btn btn-green btn-sm">{ACCOUNT_STUDIO_COPY.open}</Link>
         <button type="button" className="btn btn-red btn-sm" aria-expanded={editing} onClick={() => setEditing((v) => !v)}>{editing ? "Close the editor" : "Edit my passport"}</button>
+        <Link to="/taste" className="btn btn-paper btn-sm">{TASTE_COPY.open}</Link>
         <Link to="/clubs" className="btn btn-paper btn-sm">My clubs</Link>
         <button type="button" className="btn btn-paper btn-sm" onClick={() => void signOut()}>Sign out</button>
       </div>
@@ -115,7 +123,7 @@ function Passport() {
           <fieldset>
             <legend className="type-label">Portrait</legend>
             <div className="mt-1 grid grid-cols-4 gap-2 sm:grid-cols-8">
-              {AVATARS.map((a) => <button key={a.id} type="button" aria-pressed={form.avatar_id === a.id} aria-label={a.label} className="chip p-1" data-sfx="paper" onClick={() => setForm({ ...form, avatar_id: a.id })}><Art name={a.id} className="w-full" /></button>)}
+              {AVATARS.map((a) => <button key={a.id} type="button" aria-pressed={form.avatar_id === a.id} aria-label={a.label} className="chip p-1" data-sfx="paper" onClick={() => { setAnimalChosen(true); setForm({ ...form, avatar_id: a.id }); }}><Art name={a.id} className="w-full" /></button>)}
             </div>
           </fieldset>
           <div>

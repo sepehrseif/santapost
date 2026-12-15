@@ -13,16 +13,21 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlbumRouteImport } from './routes/album'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClubsRouteImport } from './routes/clubs'
+import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as ExchangeRouteImport } from './routes/exchange'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as MailboxRouteImport } from './routes/mailbox'
 import { Route as PassportRouteImport } from './routes/passport'
+import { Route as PortraitRouteImport } from './routes/portrait'
 import { Route as RecipientsRouteImport } from './routes/recipients'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScrapbookRouteImport } from './routes/scrapbook'
+import { Route as SendRouteImport } from './routes/send'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as StampsRouteImport } from './routes/stamps'
 import { Route as StudioRouteImport } from './routes/studio'
+import { Route as SurprisesRouteImport } from './routes/surprises'
+import { Route as TasteRouteImport } from './routes/taste'
 import { Route as TreeRouteImport } from './routes/tree'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WorkshopRouteImport } from './routes/workshop'
@@ -51,6 +56,11 @@ const ClubsRoute = ClubsRouteImport.update({
   path: '/clubs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionRoute = CollectionRouteImport.update({
+  id: '/collection',
+  path: '/collection',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExchangeRoute = ExchangeRouteImport.update({
   id: '/exchange',
   path: '/exchange',
@@ -71,6 +81,11 @@ const PassportRoute = PassportRouteImport.update({
   path: '/passport',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortraitRoute = PortraitRouteImport.update({
+  id: '/portrait',
+  path: '/portrait',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecipientsRoute = RecipientsRouteImport.update({
   id: '/recipients',
   path: '/recipients',
@@ -86,6 +101,11 @@ const ScrapbookRoute = ScrapbookRouteImport.update({
   path: '/scrapbook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SendRoute = SendRouteImport.update({
+  id: '/send',
+  path: '/send',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -99,6 +119,16 @@ const StampsRoute = StampsRouteImport.update({
 const StudioRoute = StudioRouteImport.update({
   id: '/studio',
   path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurprisesRoute = SurprisesRouteImport.update({
+  id: '/surprises',
+  path: '/surprises',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasteRoute = TasteRouteImport.update({
+  id: '/taste',
+  path: '/taste',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TreeRoute = TreeRouteImport.update({
@@ -142,16 +172,21 @@ export interface FileRoutesByFullPath {
   '/album': typeof AlbumRoute
   '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
+  '/collection': typeof CollectionRoute
   '/exchange': typeof ExchangeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
+  '/portrait': typeof PortraitRoute
   '/recipients': typeof RecipientsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
+  '/send': typeof SendRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
   '/studio': typeof StudioRoute
+  '/surprises': typeof SurprisesRoute
+  '/taste': typeof TasteRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
@@ -165,16 +200,21 @@ export interface FileRoutesByTo {
   '/album': typeof AlbumRoute
   '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
+  '/collection': typeof CollectionRoute
   '/exchange': typeof ExchangeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
+  '/portrait': typeof PortraitRoute
   '/recipients': typeof RecipientsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
+  '/send': typeof SendRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
   '/studio': typeof StudioRoute
+  '/surprises': typeof SurprisesRoute
+  '/taste': typeof TasteRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
@@ -189,16 +229,21 @@ export interface FileRoutesById {
   '/album': typeof AlbumRoute
   '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
+  '/collection': typeof CollectionRoute
   '/exchange': typeof ExchangeRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
+  '/portrait': typeof PortraitRoute
   '/recipients': typeof RecipientsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scrapbook': typeof ScrapbookRoute
+  '/send': typeof SendRoute
   '/settings': typeof SettingsRoute
   '/stamps': typeof StampsRoute
   '/studio': typeof StudioRoute
+  '/surprises': typeof SurprisesRoute
+  '/taste': typeof TasteRoute
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
@@ -214,16 +259,21 @@ export interface FileRouteTypes {
     | '/album'
     | '/auth'
     | '/clubs'
+    | '/collection'
     | '/exchange'
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
+    | '/portrait'
     | '/recipients'
     | '/reset-password'
     | '/scrapbook'
+    | '/send'
     | '/settings'
     | '/stamps'
     | '/studio'
+    | '/surprises'
+    | '/taste'
     | '/tree'
     | '/welcome'
     | '/workshop'
@@ -237,16 +287,21 @@ export interface FileRouteTypes {
     | '/album'
     | '/auth'
     | '/clubs'
+    | '/collection'
     | '/exchange'
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
+    | '/portrait'
     | '/recipients'
     | '/reset-password'
     | '/scrapbook'
+    | '/send'
     | '/settings'
     | '/stamps'
     | '/studio'
+    | '/surprises'
+    | '/taste'
     | '/tree'
     | '/welcome'
     | '/workshop'
@@ -260,16 +315,21 @@ export interface FileRouteTypes {
     | '/album'
     | '/auth'
     | '/clubs'
+    | '/collection'
     | '/exchange'
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
+    | '/portrait'
     | '/recipients'
     | '/reset-password'
     | '/scrapbook'
+    | '/send'
     | '/settings'
     | '/stamps'
     | '/studio'
+    | '/surprises'
+    | '/taste'
     | '/tree'
     | '/welcome'
     | '/workshop'
@@ -284,16 +344,21 @@ export interface RootRouteChildren {
   AlbumRoute: typeof AlbumRoute
   AuthRoute: typeof AuthRoute
   ClubsRoute: typeof ClubsRoute
+  CollectionRoute: typeof CollectionRoute
   ExchangeRoute: typeof ExchangeRoute
   HowItWorksRoute: typeof HowItWorksRoute
   MailboxRoute: typeof MailboxRoute
   PassportRoute: typeof PassportRoute
+  PortraitRoute: typeof PortraitRoute
   RecipientsRoute: typeof RecipientsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScrapbookRoute: typeof ScrapbookRoute
+  SendRoute: typeof SendRoute
   SettingsRoute: typeof SettingsRoute
   StampsRoute: typeof StampsRoute
   StudioRoute: typeof StudioRoute
+  SurprisesRoute: typeof SurprisesRoute
+  TasteRoute: typeof TasteRoute
   TreeRoute: typeof TreeRoute
   WelcomeRoute: typeof WelcomeRoute
   WorkshopRoute: typeof WorkshopRoute
@@ -333,6 +398,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClubsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collection': {
+      id: '/collection'
+      path: '/collection'
+      fullPath: '/collection'
+      preLoaderRoute: typeof CollectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exchange': {
       id: '/exchange'
       path: '/exchange'
@@ -361,6 +433,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PassportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portrait': {
+      id: '/portrait'
+      path: '/portrait'
+      fullPath: '/portrait'
+      preLoaderRoute: typeof PortraitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recipients': {
       id: '/recipients'
       path: '/recipients'
@@ -382,6 +461,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScrapbookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/send': {
+      id: '/send'
+      path: '/send'
+      fullPath: '/send'
+      preLoaderRoute: typeof SendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -401,6 +487,20 @@ declare module '@tanstack/react-router' {
       path: '/studio'
       fullPath: '/studio'
       preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/surprises': {
+      id: '/surprises'
+      path: '/surprises'
+      fullPath: '/surprises'
+      preLoaderRoute: typeof SurprisesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/taste': {
+      id: '/taste'
+      path: '/taste'
+      fullPath: '/taste'
+      preLoaderRoute: typeof TasteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tree': {
@@ -460,16 +560,21 @@ const rootRouteChildren: RootRouteChildren = {
   AlbumRoute: AlbumRoute,
   AuthRoute: AuthRoute,
   ClubsRoute: ClubsRoute,
+  CollectionRoute: CollectionRoute,
   ExchangeRoute: ExchangeRoute,
   HowItWorksRoute: HowItWorksRoute,
   MailboxRoute: MailboxRoute,
   PassportRoute: PassportRoute,
+  PortraitRoute: PortraitRoute,
   RecipientsRoute: RecipientsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScrapbookRoute: ScrapbookRoute,
+  SendRoute: SendRoute,
   SettingsRoute: SettingsRoute,
   StampsRoute: StampsRoute,
   StudioRoute: StudioRoute,
+  SurprisesRoute: SurprisesRoute,
+  TasteRoute: TasteRoute,
   TreeRoute: TreeRoute,
   WelcomeRoute: WelcomeRoute,
   WorkshopRoute: WorkshopRoute,
