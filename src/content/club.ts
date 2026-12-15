@@ -4,6 +4,7 @@
  * club can be re-skinned for other celebrations.
  */
 export const AUTH_COPY = {
+  publicName: "A mystery Santa",
   signIn: { title: "Welcome back, little Santa.", lead: "Your Christmas tree has been waiting for you.", submit: "Sign in" },
   signUp: { title: "A little spot under the tree is yours.", lead: "One short letter to the North Pole and you are in.", submit: "Create my account" },
   forgot: { title: "Lost your key?", lead: "Tell us your email and the Post Bird will bring a reset letter.", submit: "Send my reset letter" },

@@ -70,3 +70,10 @@ export function isoToZoned(iso: string, timeZone: string): string {
   const at = new Date(iso);
   return new Date(at.getTime() + offsetMs(at, timeZone)).toISOString().slice(0, 16);
 }
+
+/** A missing public name must never be inferred from a private email address. */
+export function publicProfileName(name: string | null | undefined, email: string | null | undefined, fallback: string): string {
+  const value = name?.trim() ?? "";
+  const prefix = email?.split("@")[0]?.trim().slice(0, 40) ?? "";
+  return !value || (prefix && value.toLowerCase() === prefix.toLowerCase()) ? fallback : value;
+}

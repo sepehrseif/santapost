@@ -4,6 +4,8 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { AppDatabase } from "@/services/app-database";
 import type { AccountGiftRow } from "@/services/exchange-types";
 import type { Gift } from "@/game/types";
+import { AUTH_COPY } from "@/content/club";
+import { publicProfileName } from "./club-rules";
 import { CARD_STYLES } from "@/content/wrapping";
 import { avatarFromProfile, readAvatarLook } from "./avatar-rules";
 import { parcelSchema } from "./exchange-rules";
@@ -31,7 +33,7 @@ export async function ownedGifts(actor: string) {
   const result = await exchangeDb.from("account_gifts").select("*").or(`sender_id.eq.${actor},recipient_id.eq.${actor}`).order("created_at", { ascending: false }).limit(1000);
   return { gifts: result.data?.map((row) => projectGift(row, actor)) ?? [], error: result.error };
 }
-export async function senderSnapshot(actor: string) {
+export async function senderSnapshot(actor: string, email: string | null) {
   const { data } = await exchangeDb.from("profiles").select("*").eq("id", actor).single();
-  return { name: data?.display_name ?? "A mystery Santa", look: avatarFromProfile(data) };
+  return { name: publicProfileName(data?.display_name, email, AUTH_COPY.publicName), look: avatarFromProfile(data) };
 }
