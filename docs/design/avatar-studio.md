@@ -1,6 +1,6 @@
 # Portrait studio (avatar customization) — design handover
 
-Status: design preview awaiting the owner's approval. Review it at `/studio`.
+Status: portrait direction approved; expanded Christmas options ready for review. Review it at `/studio`.
 The page is not linked from the navigation, is marked `noindex` and is disallowed in `robots.txt`.
 It reads and saves nothing: no account, database, matching or gift code was touched.
 
@@ -24,7 +24,8 @@ type AvatarLook = {
   jumper: string;    // fairisle | tree | baubles | stripes | snow | hearts | ginger | cardigan
   hat: string;       // none | bobble | santa | antlers | earmuffs | beret | crown
   glasses: string;   // none | round | square | cat | half
-  extras: string[];  // any of: scarf | bow | earrings | holly | freckles | moustache | beard
+  extras: string[];  // combinable accessories, including Christmas pieces
+  backdrop: string; // plain | snow | wreath | lights | pines
 };
 ```
 
@@ -35,7 +36,7 @@ Suggested storage, not built: one `avatar_look jsonb` column on `profiles`, vali
 
 | Control | Type | Behaviour |
 | --- | --- | --- |
-| Tabs: Skin, Hair, Face, Jumper, Hat, Glasses, Extras | `role="tablist"` | Left and right arrows move between tabs. On phones the row scrolls sideways. |
+| Tabs: Skin, Hair, Face, Jumper, Hat, Glasses, Extras, Backdrop | `role="tablist"` | Left and right arrows move between tabs. On phones the row scrolls sideways. |
 | Option tiles | Buttons with `aria-pressed` | One choice per group, except Extras, which toggle and combine. Each tile shows the option drawn on the player's current portrait. |
 | Surprise me | Button | Picks a random look. |
 | Stamp my passport | Button | Plays the postmark thump (`data-sfx="stamp"`) and lands the existing postmark on the portrait and the passport card. This is where the save call belongs. |
@@ -71,3 +72,7 @@ All portrait artwork is original and drawn in code. The owner's reference pack w
 
 Desktop 1280 px and phone 390 px: every tab opens, choices update the portrait, passport and gift tag, samples load, stamping shows its message, no sideways scrolling, no page errors.
 Not verified: screen readers, real phones, and sound by ear.
+
+## Christmas expansion
+
+Added elf, wreath and pudding hats; reindeer and present knits; Rudolph nose, bell collar, tinsel, snowflakes, mistletoe and cocoa. Five optional backdrops: plain, snow, wreath, lights and pines. New hats that cover the top knot join the covering-hat list. Sample looks include these Christmas pieces. Missing backdrops render plain, preserving older portrait records visually.

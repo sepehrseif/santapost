@@ -40,7 +40,7 @@ export function CollectStamp({ art, value, office, className = "" }: { art: stri
     <div className={`stamp-lift ${className}`}>
       <div className="stamp-paper @container">
         <div className="relative border border-[color-mix(in_oklab,var(--ink)_20%,transparent)] p-[5%]">
-          <Art name={art} className="block aspect-square w-full object-cover" />
+          <Art name={art} width={360} height={360} loading="lazy" className="block aspect-square w-full object-cover" />
           <span className="absolute left-[8%] top-[6%] font-display text-[13cqw] font-semibold leading-none text-primary">{value}</span>
           <span className="mt-[4%] block text-center font-type text-[7.5cqw] uppercase leading-none tracking-[0.12em] text-foreground/80">{office}</span>
         </div>

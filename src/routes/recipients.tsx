@@ -24,12 +24,15 @@ function Recipients() {
   const [chosen, setChosen] = useState<Choice | null>(null);
   const [lit, setLit] = useState<number | null>(null);
   const timers = useRef<number[]>([]);
+  const shuffleLock = useRef(false);
   const shuffling = lit !== null && !chosen;
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
-  const choose = (id: string, by: Choice["by"]) => { setChosen({ id, by }); setLit(null); play("stamp"); };
+  const choose = (id: string, by: Choice["by"]) => { setChosen({ id, by }); setLit(null); shuffleLock.current = false; play("stamp"); };
   const letSanta = () => {
-    if (shuffling) return;
+    if (shuffleLock.current) return;
+    shuffleLock.current = true;
+    setLit(0);
     setChosen(null);
     const winner = Math.floor(Math.random() * PEOPLE.length);
     if (calm) { choose(PEOPLE[winner]!.id, "santa"); return; }
@@ -53,7 +56,7 @@ function Recipients() {
           <h1 className="mt-1 font-display text-4xl leading-tight sm:text-5xl">{C.title}</h1>
           <p className="mt-3 max-w-xl text-lg text-foreground/80">{C.lead}</p>
         </div>
-        <Art name="santa" className="anim-sway hidden w-36 sm:block" />
+        <Art name="santa" width={400} height={400} fetchPriority="high" className="anim-sway hidden aspect-square w-36 object-contain sm:block" />
       </header>
 
       <ul className="mt-10 grid gap-8 md:grid-cols-3" aria-label="Sample recipients">
@@ -63,7 +66,7 @@ function Recipients() {
           return (
             <li key={p.id}>
               <motion.article
-                animate={{ rotate: on ? 0 : [-1.4, 1, -0.6][i], y: lit === i ? -10 : 0, opacity: dim ? 0.55 : 1 }}
+                animate={{ rotate: on ? 0 : ([-1.4, 1, -0.6][i] ?? 0), y: lit === i ? -10 : 0, opacity: dim ? 0.55 : 1 }}
                 transition={{ duration: calm ? 0 : 0.18 }}
                 className={`paper-sheet relative flex h-full flex-col p-5 pt-6 ${lit === i ? "outline-3 outline-primary outline-offset-4" : ""}`}
                 aria-current={on ? "true" : undefined}
@@ -109,7 +112,7 @@ function Recipients() {
       <div aria-live="polite">
         {person && chosen ? (
           <motion.section initial={calm ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="scallop mx-auto mt-10 grid max-w-2xl items-center gap-5 p-6 sm:grid-cols-[auto_minmax(0,1fr)]">
-            <Art name="obj-gift" className="anim-hop mx-auto w-24" />
+            <Art name="gifts" width={400} height={400} loading="lazy" className="anim-hop mx-auto aspect-square w-24 object-contain" />
             <div className="min-w-0">
               <p className="type-label text-primary">{C.chosenBy[chosen.by]}</p>
               <p className="mt-1 font-display text-2xl">{C.makingFor} {person.nickname}.</p>

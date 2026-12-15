@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlbumRouteImport } from './routes/album'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClubsRouteImport } from './routes/clubs'
 import { Route as ExchangeRouteImport } from './routes/exchange'
@@ -25,6 +26,7 @@ import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TreeRouteImport } from './routes/tree'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WorkshopRouteImport } from './routes/workshop'
+import { Route as WrappingRouteImport } from './routes/wrapping'
 import { Route as ClubsClubIdRouteImport } from './routes/clubs_.$clubId'
 import { Route as ClubsNewRouteImport } from './routes/clubs_.new'
 import { Route as InviteTokenRouteImport } from './routes/invite.$token'
@@ -32,6 +34,11 @@ import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlbumRoute = AlbumRouteImport.update({
+  id: '/album',
+  path: '/album',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -109,6 +116,11 @@ const WorkshopRoute = WorkshopRouteImport.update({
   path: '/workshop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WrappingRoute = WrappingRouteImport.update({
+  id: '/wrapping',
+  path: '/wrapping',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClubsClubIdRoute = ClubsClubIdRouteImport.update({
   id: '/clubs_/$clubId',
   path: '/clubs/$clubId',
@@ -127,6 +139,7 @@ const InviteTokenRoute = InviteTokenRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/album': typeof AlbumRoute
   '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
   '/exchange': typeof ExchangeRoute
@@ -142,12 +155,14 @@ export interface FileRoutesByFullPath {
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
+  '/wrapping': typeof WrappingRoute
   '/clubs/$clubId': typeof ClubsClubIdRoute
   '/clubs/new': typeof ClubsNewRoute
   '/invite/$token': typeof InviteTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/album': typeof AlbumRoute
   '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
   '/exchange': typeof ExchangeRoute
@@ -163,6 +178,7 @@ export interface FileRoutesByTo {
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
+  '/wrapping': typeof WrappingRoute
   '/clubs/$clubId': typeof ClubsClubIdRoute
   '/clubs/new': typeof ClubsNewRoute
   '/invite/$token': typeof InviteTokenRoute
@@ -170,6 +186,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/album': typeof AlbumRoute
   '/auth': typeof AuthRoute
   '/clubs': typeof ClubsRoute
   '/exchange': typeof ExchangeRoute
@@ -185,6 +202,7 @@ export interface FileRoutesById {
   '/tree': typeof TreeRoute
   '/welcome': typeof WelcomeRoute
   '/workshop': typeof WorkshopRoute
+  '/wrapping': typeof WrappingRoute
   '/clubs_/$clubId': typeof ClubsClubIdRoute
   '/clubs_/new': typeof ClubsNewRoute
   '/invite/$token': typeof InviteTokenRoute
@@ -193,6 +211,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/album'
     | '/auth'
     | '/clubs'
     | '/exchange'
@@ -208,12 +227,14 @@ export interface FileRouteTypes {
     | '/tree'
     | '/welcome'
     | '/workshop'
+    | '/wrapping'
     | '/clubs/$clubId'
     | '/clubs/new'
     | '/invite/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/album'
     | '/auth'
     | '/clubs'
     | '/exchange'
@@ -229,12 +250,14 @@ export interface FileRouteTypes {
     | '/tree'
     | '/welcome'
     | '/workshop'
+    | '/wrapping'
     | '/clubs/$clubId'
     | '/clubs/new'
     | '/invite/$token'
   id:
     | '__root__'
     | '/'
+    | '/album'
     | '/auth'
     | '/clubs'
     | '/exchange'
@@ -250,6 +273,7 @@ export interface FileRouteTypes {
     | '/tree'
     | '/welcome'
     | '/workshop'
+    | '/wrapping'
     | '/clubs_/$clubId'
     | '/clubs_/new'
     | '/invite/$token'
@@ -257,6 +281,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlbumRoute: typeof AlbumRoute
   AuthRoute: typeof AuthRoute
   ClubsRoute: typeof ClubsRoute
   ExchangeRoute: typeof ExchangeRoute
@@ -272,6 +297,7 @@ export interface RootRouteChildren {
   TreeRoute: typeof TreeRoute
   WelcomeRoute: typeof WelcomeRoute
   WorkshopRoute: typeof WorkshopRoute
+  WrappingRoute: typeof WrappingRoute
   ClubsClubIdRoute: typeof ClubsClubIdRoute
   ClubsNewRoute: typeof ClubsNewRoute
   InviteTokenRoute: typeof InviteTokenRoute
@@ -284,6 +310,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/album': {
+      id: '/album'
+      path: '/album'
+      fullPath: '/album'
+      preLoaderRoute: typeof AlbumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -391,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkshopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wrapping': {
+      id: '/wrapping'
+      path: '/wrapping'
+      fullPath: '/wrapping'
+      preLoaderRoute: typeof WrappingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/clubs_/$clubId': {
       id: '/clubs_/$clubId'
       path: '/clubs/$clubId'
@@ -417,6 +457,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlbumRoute: AlbumRoute,
   AuthRoute: AuthRoute,
   ClubsRoute: ClubsRoute,
   ExchangeRoute: ExchangeRoute,
@@ -432,6 +473,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreeRoute: TreeRoute,
   WelcomeRoute: WelcomeRoute,
   WorkshopRoute: WorkshopRoute,
+  WrappingRoute: WrappingRoute,
   ClubsClubIdRoute: ClubsClubIdRoute,
   ClubsNewRoute: ClubsNewRoute,
   InviteTokenRoute: InviteTokenRoute,

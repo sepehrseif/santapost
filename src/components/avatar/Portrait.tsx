@@ -159,7 +159,7 @@ function Hat({ id }: { id: string }) {
     </g>;
     case "pudding": return <g>
       <path d="M60 82 C56 36 144 36 140 82 Q100 90 60 82 Z" fill={P.brown} stroke={P.brownInk} strokeWidth="1.600" />
-      {[[74, 74], [90, 80], [112, 78], [128, 72], [100, 70]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.800" fill={P.brownInk} />)}
+      {([[74, 74], [90, 80], [112, 78], [128, 72], [100, 70]] as const).map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.800" fill={P.brownInk} />)}
       <path d="M64 58 C78 38 122 38 136 58 Q131 67 125 61 Q120 71 112 63 Q104 73 96 63 Q88 71 81 62 Q72 68 64 58 Z" fill={P.cream} stroke={P.creamInk} strokeWidth="1.200" />
       <path d="M100 42 q-12 -10 -20 -4 q4 3 3 7 q8 2 17 -3 Z M100 42 q12 -10 20 -4 q-4 3 -3 7 q-8 2 -17 -3 Z" fill={P.pine} stroke={P.forestInk} strokeWidth="1" />
       <circle cx="96" cy="40" r="3.200" fill={P.red} /><circle cx="104" cy="40" r="3.200" fill={P.red} /><circle cx="100" cy="35" r="3.200" fill={P.coral} />
@@ -188,9 +188,9 @@ function Backdrop({ id }: { id: string }) {
     </g>;
     case "lights": return <g>
       <rect x="-10" y="-10" width="220" height="260" fill={P.night} />
-      {[[30, 120], [168, 150], [150, 96], [46, 70], [176, 26]].map(([x, y]) => <polygon key={x} points={star(x, y, 3.500)} fill={P.butter} opacity="0.8" />)}
+      {([[30, 120], [168, 150], [150, 96], [46, 70], [176, 26]] as const).map(([x, y]) => <polygon key={x} points={star(x, y, 3.500)} fill={P.butter} opacity="0.8" />)}
       <path d="M-6 18 Q50 46 100 26 Q150 46 206 18" fill="none" stroke={P.forestInk} strokeWidth="1.600" />
-      {[[14, 26], [40, 35], [68, 36], [100, 27], [132, 36], [160, 35], [186, 26]].map(([x, y], i) => (
+      {([[14, 26], [40, 35], [68, 36], [100, 27], [132, 36], [160, 35], [186, 26]] as const).map(([x, y], i) => (
         <g key={x} transform={`rotate(${i % 2 ? 12 : -12} ${x} ${y})`}>
           <rect x={x - 2.500} y={y - 1} width="5" height="4" fill={P.goldInk} />
           <ellipse cx={x} cy={y + 9} rx="4.500" ry="7" fill={[P.red, P.butter, P.blue, P.pink][i % 4]} />
@@ -199,7 +199,7 @@ function Backdrop({ id }: { id: string }) {
     </g>;
     case "pines": return <g>
       <rect x="-10" y="-10" width="220" height="260" fill={P.sky} />
-      {[[22, 140, 1], [178, 132, 1.1], [44, 170, 0.8], [158, 172, 0.8]].map(([x, y, k]) => (
+      {([[22, 140, 1], [178, 132, 1.1], [44, 170, 0.8], [158, 172, 0.8]] as const).map(([x, y, k]) => (
         <g key={x}>
           <path d={`M${x} ${y - 70 * k} L${x - 26 * k} ${y} H${x + 26 * k} Z`} fill={P.forest} />
           <path d={`M${x} ${y - 70 * k} L${x - 10 * k} ${y - 44 * k} Q${x} ${y - 48 * k} ${x + 10 * k} ${y - 44 * k} Z M${x - 18 * k} ${y - 22 * k} Q${x} ${y - 28 * k} ${x + 18 * k} ${y - 22 * k}`} fill="#FFFDF8" stroke="#FFFDF8" strokeWidth="2" />
@@ -265,7 +265,7 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         {has("mistletoe") ? <g transform="translate(-75 -2) scale(1.5)">
           <path d="M150 -2 V30" stroke={P.redInk} strokeWidth="1.200" />
           <path d="M150 30 q-14 -4 -18 6 q10 4 18 -6 Z M150 30 q14 -4 18 6 q-10 4 -18 6 Z M150 30 q-6 10 -2 18 q6 -8 2 -18 Z" fill="#9DB07A" stroke={P.pine} strokeWidth="1" />
-          {[[146, 34], [153, 35], [149, 39]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.400" fill="#FFFDF8" stroke={P.creamInk} strokeWidth="0.6" />)}
+          {([[146, 34], [153, 35], [149, 39]] as const).map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.400" fill="#FFFDF8" stroke={P.creamInk} strokeWidth="0.6" />)}
           <path d="M150 28 c-8 -8 -12 -2 -6 1 c-6 2 -2 8 6 -1 Z M150 28 c8 -8 12 -2 6 1 c6 2 2 8 -6 -1 Z" fill={P.red} />
         </g> : null}
         {/* Hair behind the head */}
@@ -294,7 +294,7 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         <ellipse cx="100" cy="112" rx="43" ry="46" fill={skin.fill} stroke={skin.ink} strokeWidth="1.6" />
         <circle cx="72" cy="129" r="8.500" fill={skin.cheek} opacity="0.5" />
         <circle cx="128" cy="129" r="8.500" fill={skin.cheek} opacity="0.5" />
-        {has("freckles") ? <g fill={skin.ink}>{[[68, 124], [74, 127], [70, 131], [126, 127], [132, 124], [130, 131], [96, 121], [104, 121]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.1" />)}</g> : null}
+        {has("freckles") ? <g fill={skin.ink}>{([[68, 124], [74, 127], [70, 131], [126, 127], [132, 124], [130, 131], [96, 121], [104, 121]] as const).map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.1" />)}</g> : null}
         {has("beard") ? <path d="M58 124 C60 162 82 174 100 174 C118 174 140 162 142 124 C136 138 124 142 114 133 Q100 128 86 133 C76 142 64 138 58 124 Z" {...H} /> : null}
         {has("moustache") && !has("beard") ? <path d="M84 131 Q93 125 100 130 Q107 125 116 131 Q107 138 100 133 Q93 138 84 131 Z" {...H} /> : null}
 
@@ -314,7 +314,7 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         {frontPart ? <><path d={PART} {...H} /><path d="M100 58 v12" stroke={hair.ink} strokeWidth="1.2" /></> : null}
 
         {has("nose") ? <><circle cx="100" cy="121" r="6.500" fill={P.red} stroke={P.redInk} strokeWidth="1" /><circle cx="98" cy="119" r="1.800" fill="#FFFDF8" opacity="0.8" /></> : null}
-        {has("snowflakes") && style !== "none" ? [[66, 78], [128, 72], [146, 100], [56, 100], [100, 62]].map(([x, y]) => <path key={x} d={`M${x - 4} ${y} h8 M${x - 2} ${y - 3.500} l4 7 M${x + 2} ${y - 3.500} l-4 7`} stroke="#FFFDF8" strokeWidth="1.500" strokeLinecap="round" />) : null}
+        {has("snowflakes") && style !== "none" ? ([[66, 78], [128, 72], [146, 100], [56, 100], [100, 62]] as const).map(([x, y]) => <path key={x} d={`M${x - 4} ${y} h8 M${x - 2} ${y - 3.500} l4 7 M${x + 2} ${y - 3.500} l-4 7`} stroke="#FFFDF8" strokeWidth="1.500" strokeLinecap="round" />) : null}
         <Glasses id={look.glasses} />
         <Hat id={look.hat} />
         {has("earrings") ? <><polygon points={star(57, 131, 5.5)} fill={P.gold} stroke={P.goldInk} strokeWidth="0.8" /><polygon points={star(143, 131, 5.5)} fill={P.gold} stroke={P.goldInk} strokeWidth="0.8" /></> : null}
@@ -326,11 +326,11 @@ export function Portrait({ look, crop = "full", title, className }: Props) {
         {has("tinsel") ? <g>
           <path d="M28 214 Q62 238 100 222 Q138 238 172 214" fill="none" stroke={P.goldInk} strokeWidth="6" strokeLinecap="round" />
           <path d="M28 214 Q62 238 100 222 Q138 238 172 214" fill="none" stroke={P.butter} strokeWidth="4" strokeDasharray="2 3" strokeLinecap="round" />
-          {[[60, 228], [100, 222], [140, 228]].map(([x, y]) => <polygon key={x} points={star(x, y + 7, 4)} fill={P.gold} stroke={P.goldInk} strokeWidth="0.6" />)}
+          {([[60, 228], [100, 222], [140, 228]] as const).map(([x, y]) => <polygon key={x} points={star(x, y + 7, 4)} fill={P.gold} stroke={P.goldInk} strokeWidth="0.6" />)}
         </g> : null}
         {has("bells") ? <g>
           <path d="M76 186 Q100 206 124 186" fill="none" stroke={P.red} strokeWidth="4.500" strokeLinecap="round" />
-          {[[84, 195], [100, 200], [116, 195]].map(([x, y]) => <g key={x}><circle cx={x} cy={y + 4} r="5" fill={P.gold} stroke={P.goldInk} strokeWidth="1" /><path d={`M${x - 3} ${y + 5} h6`} stroke={P.goldInk} strokeWidth="1" /><circle cx={x} cy={y + 7} r="1" fill={P.goldInk} /></g>)}
+          {([[84, 195], [100, 200], [116, 195]] as const).map(([x, y]) => <g key={x}><circle cx={x} cy={y + 4} r="5" fill={P.gold} stroke={P.goldInk} strokeWidth="1" /><path d={`M${x - 3} ${y + 5} h6`} stroke={P.goldInk} strokeWidth="1" /><circle cx={x} cy={y + 7} r="1" fill={P.goldInk} /></g>)}
         </g> : null}
         {has("cocoa") ? <g strokeLinejoin="round" transform="translate(-6 -16)">
           <path d="M136 218 q12 0 12 9 q0 9 -12 8" fill="none" stroke={P.creamInk} strokeWidth="3" />

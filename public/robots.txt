@@ -16,3 +16,6 @@ Disallow: /invite/
 Disallow: /auth
 Disallow: /reset-password
 Disallow: /studio
+Disallow: /recipients
+Disallow: /wrapping
+Disallow: /album

@@ -35,7 +35,7 @@ use the editor.
 - Demo-only data lives in `src/content/samples.ts` and every use is labelled as a demo in the UI. Why: the app must never present invented people or deliveries as real.
 - Game rules are pure functions in `src/game/` (`matching.ts`, `earnedStamps`) with tests in `src/test/game.test.ts`; state and persistence go through `src/game/store.ts` only. Why: rules must be testable and movable to a server.
 - `src/services/interfaces.ts` holds the typed contracts for future server services; AI text goes through the `GiftWriter` interface, never a provider SDK in a screen. Why: providers stay replaceable and keys stay server-side.
-- Illustrations are webp files in `src/assets/art/`, rendered only through `<Art name>`. Why: one place to swap artwork.
+- Illustrations are webp files or CDN `.asset.json` pointers in `src/assets/art/`, rendered only through `<Art name>`. Why: one place to swap artwork.
 - Colors, fonts and motion utilities are tokens in `src/styles.css`; components use them, not raw color classes. Why: one palette swap re-skins everything.
 - Postcard text sizes use `cqw` units inside an `@container`. Why: the same card renders at any size and in the PNG export.
 - Saved progress is read after mount (`useReady`), never during server render. Why: avoids hydration mismatches.
@@ -54,3 +54,5 @@ use the editor.
 
 - Player portraits are drawn only by `<Portrait look>` (`src/components/avatar/Portrait.tsx`) from an `AvatarLook` record; options, pigments and copy live in `src/content/avatar.ts`. Why: one drawing serves every size and screen, and a saved look stays a small list of ids.
 - Unapproved design previews are their own routes, unlinked from navigation, `noindex`, disallowed in `robots.txt`, with local state only and handover notes in `docs/design/`. Why: the owner reviews designs before any functionality is connected.
+
+- Design parcels and collectible postage use `src/components/design/` with option ids and text in `src/content/`; they never award stamps or save gifts. Why: previews must stay separate from real game rules.

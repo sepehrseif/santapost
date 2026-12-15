@@ -100,7 +100,7 @@ function Sprig({ id }: { id: string }) {
   }
 }
 
-function Tag({ id, seal, showSeal, to }: { id: string; seal: string; showSeal: boolean; to: string }) {
+function Tag({ id, seal, showSeal, to, calm }: { id: string; seal: string; showSeal: boolean; to: string; calm: boolean }) {
   const ink = SEAL[seal] ?? SEAL["red"]!;
   const body = id === "round" ? <circle cx="0" cy="24" r="20" />
     : id === "star" ? <polygon points={star(0, 28, 26)} />
@@ -115,7 +115,7 @@ function Tag({ id, seal, showSeal, to }: { id: string; seal: string; showSeal: b
       <circle cx="0" cy={id === "star" ? 12 : 5} r="2.500" fill={P.cream} stroke={P.creamInk} />
       <text x="0" y={id === "star" ? 30 : 25} textAnchor="middle" fontFamily="var(--font-hand)" fontSize="8" fill={P.ink}>{to}</text>
       {showSeal ? (
-        <motion.g initial={{ scale: 2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.25, ease: "easeIn" }} style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+        <motion.g initial={calm ? false : { scale: 2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: calm ? 0 : 0.25, ease: "easeIn" }} style={{ transformBox: "fill-box", transformOrigin: "center" }}>
           <g transform={`translate(0 ${id === "star" ? 40 : 38})`}>
             <path d="M-9 -2 a9 9 0 1 1 3 7 l-2 4 l-1 -4 Z" fill={ink.fill} stroke={ink.ink} strokeWidth="1" />
             <circle cx="0" cy="0" r="6" fill="none" stroke={ink.ink} strokeWidth="0.800" opacity="0.6" />
@@ -177,7 +177,7 @@ export function Parcel({ look, stage = 5, calm = false, title, to = "To you", cl
         {stage >= 4 ? (
           <motion.g initial={{ rotate: -40, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} transition={calm ? { duration: 0 } : { type: "spring", stiffness: 140, damping: 9 }} style={{ transformOrigin: "140px 52px" }}>
             <path d="M138 54 C150 80 170 88 182 104" fill="none" stroke={P.creamInk} strokeWidth="1.200" />
-            <g transform="translate(184 100) rotate(-10)"><Tag id={look.tag} seal={look.seal} showSeal={stage >= 5} to={to} /></g>
+            <g transform="translate(184 100) rotate(-10)"><Tag id={look.tag} seal={look.seal} showSeal={stage >= 5} to={to} calm={calm} /></g>
           </motion.g>
         ) : null}
       </g>
