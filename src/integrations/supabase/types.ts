@@ -14,6 +14,171 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_collections: {
+        Row: {
+          state: NonNullable<Json>
+          updated_at: string
+          user_id: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          state: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+          version?: number
+        }
+        Update: {
+          state?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_collections_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      account_gifts: {
+        Row: {
+          assignment_id: string
+          created_at: string
+          id: string
+          opened_at: string | null
+          payload: NonNullable<Json>
+          reactions: string[]
+          recipient_id: string
+          reveal_sender: string
+          sender_id: string
+          sender_look: Json | null
+          sender_name: string
+          thank_you: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_id: string
+          created_at?: string
+          id?: string
+          opened_at?: string | null
+          payload: NonNullable<Json>
+          reactions?: string[]
+          recipient_id: string
+          reveal_sender?: string
+          sender_id: string
+          sender_look?: Json | null
+          sender_name: string
+          thank_you?: string | null
+        }
+        Update: {
+          assignment_id?: string
+          created_at?: string
+          id?: string
+          opened_at?: string | null
+          payload?: NonNullable<Json>
+          reactions?: string[]
+          recipient_id?: string
+          reveal_sender?: string
+          sender_id?: string
+          sender_look?: Json | null
+          sender_name?: string
+          thank_you?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_gifts_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: true
+            referencedRelation: "exchange_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_gifts_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_gifts_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_request_budget: {
+        Row: {
+          day: string
+          requests: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          requests: number
+          user_id: string
+        }
+        Update: {
+          day?: string
+          requests?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_request_budget_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_suggestions: {
+        Row: {
+          assignment_id: string
+          created_at: string
+          giver_id: string
+          ideas: NonNullable<Json>
+          taste_updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assignment_id: string
+          created_at?: string
+          giver_id: string
+          ideas: NonNullable<Json>
+          taste_updated_at?: string | null
+        }
+        Update: {
+          assignment_id?: string
+          created_at?: string
+          giver_id?: string
+          ideas?: NonNullable<Json>
+          taste_updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_suggestions_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: true
+            referencedRelation: "exchange_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_suggestions_giver_id_fkey"
+            columns: ["giver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       club_members: {
         Row: {
           club_id: string
@@ -162,6 +327,65 @@ export type Database = {
           },
         ]
       }
+      exchange_assignments: {
+        Row: {
+          by_santa: boolean
+          club_id: string | null
+          created_at: string
+          expires_at: string | null
+          giver_id: string
+          id: string
+          recipient_id: string
+          round_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          by_santa?: boolean
+          club_id?: string | null
+          created_at?: string
+          expires_at?: string | null
+          giver_id: string
+          id?: string
+          recipient_id: string
+          round_id: string
+          status?: string
+        }
+        Update: {
+          by_santa?: boolean
+          club_id?: string | null
+          created_at?: string
+          expires_at?: string | null
+          giver_id?: string
+          id?: string
+          recipient_id?: string
+          round_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exchange_assignments_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "clubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exchange_assignments_giver_id_fkey"
+            columns: ["giver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exchange_assignments_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invitations: {
         Row: {
           accepted_by: string | null
@@ -284,9 +508,40 @@ export type Database = {
           },
         ]
       }
+      player_tastes: {
+        Row: {
+          answers: NonNullable<Json>
+          public_hints: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          public_hints?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          public_hints?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "player_tastes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_id: string
+          avatar_look: Json | null
           bio: string
           created_at: string
           display_name: string
@@ -298,6 +553,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           avatar_id?: string
+          avatar_look?: Json | null
           bio?: string
           created_at?: string
           display_name: string
@@ -308,6 +564,7 @@ export type Database = {
         }
         Update: {
           avatar_id?: string
+          avatar_look?: Json | null
           bio?: string
           created_at?: string
           display_name?: string
@@ -357,12 +614,73 @@ export type Database = {
           },
         ]
       }
+      worldwide_entries: {
+        Row: {
+          alias: string
+          available: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alias: string
+          available?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          alias?: string
+          available?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "worldwide_entries_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      act_on_account_gift: {
+        Args: {
+          p_action: string
+          p_actor: string
+          p_gift: string
+          p_value: string
+        }
+        Returns: string
+      }
+      choose_worldwide_recipient: {
+        Args: { p_actor: string; p_recipient: string; p_santa: boolean }
+        Returns: string
+      }
+      claim_ai_request: {
+        Args: { p_actor: string; p_assignment: string }
+        Returns: boolean
+      }
       gen_join_code: { Args: Record<PropertyKey, never>; Returns: string }
+      send_account_gift: {
+        Args: {
+          p_actor: string
+          p_assignment: string
+          p_payload: Json
+          p_sender_look: Json
+          p_sender_name: string
+        }
+        Returns: string
+      }
+      start_club_round: {
+        Args: { p_actor: string; p_club: string; p_pairs: Json }
+        Returns: string
+      }
       user_id_by_email: { Args: { _email: string }; Returns: string }
     }
     Enums: {
