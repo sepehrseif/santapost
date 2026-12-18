@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { COLLECTION_COPY as C } from "@/content/club";
 import {
+  actions,
   connectAccount,
   connectRemoteGifts,
   disconnectAccount,
@@ -183,12 +184,16 @@ export function AccountCollections({ children }: { children: ReactNode }) {
               const recovered = mergeOwnedGifts(local, result.remoteGifts);
               connectAccount(userId, recovered);
               enqueue(recovered);
+              actions.claimWelcome();
               setRecovery(false);
             }
           };
         }
         unsubscribe = onAccountChange(enqueue);
-        if (!result.state && !local) enqueue(state);
+        if (!local) {
+          if (!state.welcomeClaimed) actions.claimWelcome();
+          else if (!result.state) enqueue(state);
+        }
         poll = setInterval(async () => {
           if (cancelled || pending || saving || failed) return;
           try {

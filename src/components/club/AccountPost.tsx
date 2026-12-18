@@ -40,7 +40,9 @@ export function AccountPost() {
   if (!user) return null;
   const gifts = game.gifts.filter(
     (g) =>
-      !g.simulated && g.source === "club" && g.direction === (folder === "sent" ? "out" : "in"),
+      !g.simulated &&
+      (g.source === "club" || (g.source === "welcome" && folder === "gifts")) &&
+      g.direction === (folder === "sent" ? "out" : "in"),
   );
   const shownGifts = gifts.filter((g) =>
     matchesRead(folder === "sent" ? !!g.reactions.length || !!g.thankYou : !!g.openedAt, filter),

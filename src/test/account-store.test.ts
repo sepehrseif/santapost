@@ -56,3 +56,34 @@ it("saves real gifts with PostgreSQL offset timestamps without losing a draft", 
   state.gifts[0]!.createdAt = "yesterday";
   expect(readCollection(state)).toBeNull();
 });
+it("gives one saved Santa welcome per account, surviving reopen and old missing flags", async () => {
+  const { actions, getState, connectAccount, initialState } = await import("@/game/store");
+  connectAccount("a", structuredClone(initialState));
+  actions.claimWelcome();
+  const saved = structuredClone(getState());
+  expect(saved.gifts).toHaveLength(1);
+  expect(saved.gifts[0]).toMatchObject({
+    id: "santa-welcome-a",
+    source: "welcome",
+    fromName: "Santa",
+    simulated: false,
+    openedAt: null,
+  });
+  expect(readCollection(saved)).not.toBeNull();
+  connectAccount("a", saved);
+  actions.claimWelcome();
+  expect(getState().gifts).toHaveLength(1);
+  connectAccount("a", { ...saved, welcomeClaimed: false });
+  actions.claimWelcome();
+  expect(getState().gifts).toHaveLength(1);
+  expect(getState().welcomeClaimed).toBe(true);
+  actions.openGift("santa-welcome-a");
+  expect(getState().gifts[0]?.openedAt).toBeTruthy();
+  expect(getState().notices.find((n) => n.id === "santa-welcome-notice-a")?.read).toBe(true);
+  connectAccount("b", structuredClone(initialState));
+  actions.claimWelcome();
+  expect(getState().gifts[0]?.id).toBe("santa-welcome-b");
+  connectAccount("a", structuredClone(initialState));
+  actions.claimWelcome();
+  expect(getState().gifts[0]?.id).toBe("santa-welcome-a");
+});

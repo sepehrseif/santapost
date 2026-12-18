@@ -95,7 +95,7 @@ export const JOURNEY = {
   demoOnly: "Practice post · make-believe gifts",
   stampTitle: "My stamp book",
   stampLead:
-    "These stamps celebrate the gifts you share. Open a new stamp to put it in your book. You always have free stamps for sending letters.",
+    "All your stamps, in one little book: free stamps, stamps you bought, and stamps you earn by sharing gifts.",
   summaryTitle: "What other players may see",
   summaryLead:
     "Pick up to five things you like. Other players can see these. Your written answers and stories stay just with the elves.",

@@ -114,4 +114,9 @@ export const MARKET_COPY = {
   shopLead:
     "Every stamp is 10 or 15 chocolate coins. Get it once, then use it on as many gift letters as you like.",
   ownedUse: "Use this stamp",
+  yourPostage: "Stamps for your letters",
+  yourPostageLead: "Your free stamps and the stamps you buy live here. Pick one while making a gift letter. Bought stamps are yours to use again and again.",
+  bought: "Bought · yours to use",
+  boughtEmpty: "No shop stamps yet. Your three free stamps are ready below, and anything you buy will join them here.",
+  browse: "Find more stamps",
 };

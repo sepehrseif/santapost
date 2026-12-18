@@ -65,7 +65,9 @@ export const ALBUM_COPY = {
 };
 
 export const ACCOUNT_ALBUM_COPY = {
-  banner: "Your stamp album. Only stamps earned through real account activity appear here.",
+  banner: "These are the stamps you earn by sharing gifts with other Santas.",
+  title: "Stamps you earn",
+  lead: "A little thank-you for sharing gifts with other Santas. Tap an empty spot to see how to earn its stamp. Your bought stamps are kept above.",
   arrive: "Open a new stamp",
   arriveDone: "No new stamps yet. Make a little magic to earn your next one.",
   sample: "Sample print",

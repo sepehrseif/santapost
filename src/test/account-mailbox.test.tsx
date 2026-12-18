@@ -38,6 +38,20 @@ vi.mock("@/game/store", () => ({
   useGame: () => ({
     gifts: [
       {
+        id: "santa-welcome-reader",
+        source: "welcome",
+        simulated: false,
+        direction: "in",
+        openedAt: null,
+        fromName: "Santa",
+        title: "A little Christmas wish",
+        createdAt: "2026-12-18T12:00:00Z",
+        ornament: "orn-bauble",
+        reactions: [],
+        thankYou: null,
+        parcel: DEFAULT_WRAP,
+      },
+      {
         id: "gift",
         source: "club",
         simulated: false,
@@ -72,7 +86,9 @@ it("keeps wrapped gifts separate from invitations/news without acknowledging the
       <AccountPost />
     </QueryClientProvider>,
   );
-  expect(await screen.findByText("A wrapped Christmas surprise")).toBeVisible();
+  expect(await screen.findAllByText("A wrapped Christmas surprise")).toHaveLength(2);
+  expect(screen.getByText("From: Santa")).toBeVisible();
+  expect(screen.queryByText("A little Christmas wish")).not.toBeInTheDocument();
   expect(screen.queryByText("Secret title")).not.toBeInTheDocument();
   expect(screen.queryByText("A private club invitation")).not.toBeInTheDocument();
   expect(api.read).not.toHaveBeenCalled();
