@@ -47,7 +47,7 @@ it("waits for mutual acceptance before offering a message composer", async () =>
   show(thread);
   fireEvent.click(await screen.findByRole("button", { name: /Winter reader/ }));
   expect(screen.queryByLabelText("Your message")).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Accept and become friends" }));
+  fireEvent.click(screen.getByRole("button", { name: "Yes, let’s be friends" }));
   expect(api.act).toHaveBeenCalledWith({ data: { action: "accept", threadId: thread.id } });
   expect(api.history).not.toHaveBeenCalled();
 });
@@ -59,12 +59,12 @@ it("keeps messages on a failed send and uses the same id when retrying", async (
     target: { value: "A warm Christmas hello" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-  await screen.findByText("The conversation could not be updated. Please try again.");
+  await screen.findByText("The Post Bird got a little lost. Please try again.");
   expect(screen.getByLabelText("Your message")).toHaveValue("A warm Christmas hello");
   const first = api.act.mock.calls[0]![0].data.messageId;
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
   expect(api.act.mock.calls[1]![0].data.messageId).toBe(first);
-  await screen.findByText("The conversation could not be updated. Please try again.");
+  await screen.findByText("The Post Bird got a little lost. Please try again.");
   fireEvent.change(screen.getByLabelText("Your message"), {
     target: { value: "A different Christmas hello" },
   });

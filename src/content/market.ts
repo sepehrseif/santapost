@@ -4,7 +4,7 @@ export const MARKET_STAMPS = [
   {
     id: "st-postmark",
     label: "North Pole Postmark",
-    description: "A special postmark for your Christmas correspondence.",
+    description: "A special North Pole mark for your Christmas letters.",
     price: 40,
   },
   {
@@ -16,26 +16,26 @@ export const MARKET_STAMPS = [
 ];
 export const MARKET_COPY = {
   title: "The Christmas stamp shop",
-  lead: "Your first account visit brings 100 chocolate coins, once only. Keep the free postage or unlock reusable designs. No real money is involved.",
+  lead: "A welcome pouch of 100 chocolate coins is yours, once only. Spend them on special stamps you can use again and again. Free stamps are always ready too.",
   balance: "Chocolate coins",
   myStamps: "My stamps",
   shop: "Stamp shop",
   free: "Free · ready to use",
-  owned: "Owned · ready to use",
-  buy: "Unlock for",
+  owned: "Yours · ready to use",
+  buy: "Get for",
   coins: "coins",
-  confirm: "Confirm purchase",
+  confirm: "Get this stamp",
   cancel: "Keep browsing",
   use: "Use on a gift",
-  review: "Review your purchase",
-  after: "Balance after purchase",
-  success: "Stamp unlocked. You can use it on your letters now.",
+  review: "A new stamp for you?",
+  after: "Coins left after this",
+  success: "This stamp is yours! Pop it on your next letter.",
   insufficient:
-    "You do not have enough chocolate coins for this stamp. Free postage is always available.",
+    "You need a few more chocolate coins for this one. Your free stamps are always ready.",
   loading: "Opening the coin purse…",
   error: "The coin purse could not be opened. Please try again.",
   retry: "Try again",
-  collection: "Achievement stamp album",
+  collection: "My stamp book",
   collectionLead:
-    "Collectible rewards celebrate real exchanges. Postage designs below decorate the letters you send.",
+    "Your stamp book holds stamps you earn by sharing gifts. The stamps below are for decorating your letters.",
 };

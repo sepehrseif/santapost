@@ -3,28 +3,28 @@ export const GIFT_EMAIL = {
   subject: "A Christmas surprise is waiting for you",
   text: "Someone sent you a little Christmas magic. Sign in to Santa’s Surprise Club and open your tree to unwrap it. Your gift is already saved to your account.",
   statuses: {
-    not_requested: "An email notification was not requested for this gift.",
+    not_requested: "No email was asked for with this gift.",
     submitted:
-      "Your gift is delivered. Its email notification was submitted to the mail service; inbox delivery is not confirmed.",
+      "Your gift is on their tree. The email has been handed to the Post Bird, but we cannot tell yet if it reached their inbox.",
     disabled:
-      "Your gift is delivered. An email was not sent because alerts are off or email delivery is not configured.",
+      "Your gift is on their tree. No email was sent: their email alerts are off, or our email post is not open yet.",
     failed:
-      "Your gift is delivered. The email notification could not be submitted. You can retry it without resending the gift.",
-    pending: "Your gift is delivered. Its email notification is pending.",
-    sending: "Your gift is delivered. Its email notification is being submitted.",
+      "Your gift is on their tree, but the email got stuck. Try the email again; their gift will not be sent twice.",
+    pending: "Your gift is on their tree. Its email is waiting to leave the post office.",
+    sending: "Your gift is on their tree. The Post Bird is picking up its email.",
   },
-  retry: "Retry email notification",
+  retry: "Try the email again",
 };
 
 export const EMAIL_PREFERENCE = {
   title: "Email me when a gift arrives",
-  lead: "Use my account email for a gift-arrival notification. The email contains no private answers or gift text.",
+  lead: "Send me a little email when someone leaves a gift on my tree. Keep my private answers and the gift itself out of the email.",
   pending:
-    "Your preference can be saved, but the post office has no configured email sender yet. Gifts and website notifications still arrive here.",
-  active: "Gift-arrival emails are configured. Your email stays hidden from other players.",
-  guest: "Sign in to save your email-notification preference.",
-  saved: "Email notification preference saved.",
-  error: "Your preference could not be saved. Please try again.",
+    "We can save your choice, but email post is not open yet. Your gifts and little alerts still arrive here on the website.",
+  active: "Email post is open. Other players never see your email address.",
+  guest: "Sign in to choose whether you get gift emails.",
+  saved: "Your email choice is saved.",
+  error: "We could not save your choice. Please try again.",
   signIn: "Sign in",
   retry: "Try again",
 };
