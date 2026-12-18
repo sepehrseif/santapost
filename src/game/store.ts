@@ -251,6 +251,7 @@ export const actions = {
       return { ...st, gifts, notices: [...due.map((p) => ({ ...p.notice, at: now() })), ...st.notices], pending: st.pending.filter((p) => p.at > Date.now()) };
     });
   },
+  readNotice(id: string) { set((s) => ({ ...s, notices: s.notices.map((n) => n.id === id ? { ...n, read: true } : n) })); },
   readNotices() {
     set((s) => (s.notices.some((n) => !n.read) ? { ...s, notices: s.notices.map((n) => ({ ...n, read: true })) } : s));
   },

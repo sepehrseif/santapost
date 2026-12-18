@@ -1,10 +1,13 @@
-import { TEMPLATES } from "@/content/christmas";
+import { TEMPLATES, PAPERS, BORDERS } from "@/content/christmas";
 /** Gift wrapping preview: every card, paper, ribbon, bow, tag, seal and sprig option, plus copy (design preview). */
 
 export type WrapLook = {
   title?: string | undefined;
   /** Painted postcard scene; missing on older saved parcels. */
   illustration?: string | undefined;
+  cardBackground?: string | undefined;
+  cardPattern?: string | undefined;
+  cardBorder?: string | undefined;
   /** Optional for parcels saved before letter-and-ornament gifting. */
   ornament?: string | undefined;
   postage?: string | undefined;
@@ -120,13 +123,33 @@ export const WRAPPING_COPY = {
 
 /** Real gifts start with the actual ornament, before their letter and wrapping. */
 export const GIFT_WRAP_STEPS = [
-  { id: "gift", label: "1 · Choose a gift" },
-  { id: "card", label: "2 · Letter & card" },
-  { id: "paper", label: "3 · Paper" },
-  { id: "ribbon", label: "4 · Ribbon & bow" },
-  { id: "tag", label: "5 · Tag & seal" },
+  { id: "gift", label: "Choose a gift" },
+  { id: "picture", label: "Pick a postcard picture" },
+  { id: "background", label: "Make the card yours" },
+  { id: "letter", label: "Write your letter" },
+  { id: "paper", label: "Choose wrapping paper" },
+  { id: "ribbon", label: "Tie a ribbon and bow" },
+  { id: "tag", label: "Add a tag and seal" },
+  { id: "review", label: "Check and send your gift" },
 ] as const;
+export const CARD_BACKGROUNDS = PAPERS;
+export const CARD_BORDERS = BORDERS;
+export const CARD_PATTERNS = [
+  { id: "plain", label: "Plain paper" },
+  { id: "snow", label: "Falling snow" },
+  { id: "stars", label: "Little stars" },
+  { id: "bows", label: "Tiny bows" },
+];
 export const GIFT_PREVIEW_COPY = {
+  step: (current: number, total: number) => `Step ${current} of ${total}`,
+  guideLead: "Start with a little gift. We’ll take it one step at a time.",
+  nextReview: "Review my gift",
+  background: "Background colour",
+  pattern: "Background design",
+  border: "Card edge",
+  backgroundLead: "Choose a colour, a little pattern and an edge for your postcard.",
+  letterLead: "Write a little Christmas wish. You can ask for ideas, then make the words your own.",
+  reviewLead: "Check your ornament and both sides of your card. Wrap them up when you are happy.",
   giftTitle: "A little gift for their tree",
   giftLead:
     "Choose an ornament they can hang on their Christmas tree. Your personal letter goes inside the same present.",

@@ -41,3 +41,23 @@ it("replaces the old tiny stationery vignette with a full scene without changing
   expect(screen.getByAltText("card-tree")).toBeVisible();
   expect(screen.queryByAltText("sv-candles")).not.toBeInTheDocument();
 });
+
+it("renders selected paper colours and designs and rejects unknown background choices", () => {
+  const view = render(
+    <PostcardFront
+      card={{
+        ...card,
+        parcel: { ...DEFAULT_WRAP, cardBackground: "forest", cardPattern: "plain" },
+      }}
+    />,
+  );
+  const paper = view.container.querySelector(".relative.h-full") as HTMLElement;
+  expect(paper).toHaveStyle({ background: "var(--forest)", color: "var(--background)" });
+  expect(view.container.querySelector(".speckle")).toBeNull();
+  view.rerender(
+    <PostcardFront card={{ ...card, parcel: { ...DEFAULT_WRAP, cardPattern: "stars" } }} />,
+  );
+  expect(view.container.querySelector("svg pattern")).not.toBeNull();
+  for (const key of ["cardBackground", "cardPattern", "cardBorder"])
+    expect(parcelSchema.safeParse({ ...DEFAULT_WRAP, [key]: "unknown" }).success).toBe(false);
+});

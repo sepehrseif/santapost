@@ -7,6 +7,9 @@ import { Art } from "@/components/Art";
 import { Parcel, type WrapStage } from "@/components/design/Parcel";
 import {
   CARD_STYLES,
+  CARD_BACKGROUNDS,
+  CARD_PATTERNS,
+  CARD_BORDERS,
   PAPER_STYLES,
   RIBBON_STYLES,
   BOW_STYLES,
@@ -66,9 +69,7 @@ export function WrappingTable({
   const [ideas, setIdeas] = useState<GiftConcept[]>([]);
   const [mood, setMood] = useState<GiftMood>("cosy");
   const [writing, setWriting] = useState(false);
-  const preview = useRef<HTMLElement>(null);
-  const showPreview = () =>
-    preview.current?.scrollIntoView({ behavior: calm ? "instant" : "smooth", block: "start" });
+  const heading = useRef<HTMLHeadingElement>(null);
   const sendLock = useRef(false);
   const suggestLock = useRef(false);
   const suggest = async () => {
@@ -86,7 +87,7 @@ export function WrappingTable({
     }
   };
   const send = async () => {
-    if (!onSend || !approved || stage !== 5 || sendLock.current) return;
+    if (!onSend || !isReview || !approved || stage !== 5 || sendLock.current) return;
     sendLock.current = true;
     setSending(true);
     setProblem("");
@@ -109,18 +110,40 @@ export function WrappingTable({
   );
   const [step, setStep] = useState(0);
   const steps = onSend ? GIFT_WRAP_STEPS : WRAP_STEPS;
-  const panel = onSend ? step - 1 : step;
+  const current = onSend
+    ? GIFT_WRAP_STEPS[step]!.id
+    : (["letter", "paper", "ribbon", "tag"] as const)[step]!;
+  const isReview = current === "review";
+  const guided = !!onSend;
+  const goStep = (next: number) => {
+    setProblem("");
+    setApproved(false);
+    setStep(next);
+  };
+  const next = () => {
+    if (guided && current === "letter" && !look.message.trim()) {
+      setProblem(ONLINE_COPY.messageRequired);
+      return;
+    }
+    goStep(Math.min(step + 1, steps.length - 1));
+  };
+  useEffect(() => {
+    if (guided) {
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
+    }
+  }, [step, guided]);
   const selectedOrnament = GIFT_ORNAMENTS.find((o) => o.id === look.ornament) ?? GIFT_ORNAMENTS[0]!;
   const previewCard: CardLike = {
     title: look.title?.trim() || G.previewTitle,
     message: look.message,
     design: {
       template: postcardPicture(look).id,
-      paper: "frost",
+      paper: look.cardBackground ?? "frost",
       font: "hand",
       stamp: look.postage ?? POSTAGE[0]!.id,
       stickers: [],
-      border: look.card === "airmail" ? "airmail" : "none",
+      border: look.cardBorder ?? (look.card === "airmail" ? "airmail" : "none"),
     },
     fromName: G.previewFrom,
     toName: recipient ?? G.previewTo,
@@ -141,6 +164,7 @@ export function WrappingTable({
     onDraftChange?.(next);
     setStage(0);
     setApproved(false);
+    setProblem("");
   };
   const applyIdea = (idea: GiftConcept) => {
     const next = { ...look, title: idea.title, message: idea.message, ornament: idea.ornament };
@@ -148,9 +172,10 @@ export function WrappingTable({
     onDraftChange?.(next);
     setStage(0);
     setApproved(false);
+    setProblem("");
   };
   const wrap = () => {
-    if (lock.current || sending || writing) return;
+    if (lock.current || sending || writing || (onSend && !isReview)) return;
     if (onSend && !look.message.trim()) {
       setProblem(ONLINE_COPY.messageRequired);
       return;
@@ -237,133 +262,157 @@ export function WrappingTable({
       </p>
       <p className="type-label text-primary">{C.kicker}</p>
       <h2 className="mt-1 text-4xl sm:text-5xl">{onSend ? J.saveName : C.title}</h2>
-      <p className="mt-3 max-w-2xl text-lg text-foreground/80">{onSend ? J.review : C.lead}</p>
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <aside
-          ref={preview}
-          className="scallop order-2 scroll-mt-6 p-5 lg:sticky lg:top-24 lg:order-1"
-        >
-          {onSend ? (
-            <section aria-label={G.selected} className="paper-sheet mb-4 p-4">
-              <p className="type-label text-primary">{G.selected}</p>
-              <div className="mt-3 flex items-center gap-4">
-                <Art
-                  name={selectedOrnament.id}
-                  alt={selectedOrnament.label}
-                  className="h-24 w-24 shrink-0 object-contain"
-                />
-                <div>
-                  <h3 className="font-display text-xl font-bold">{selectedOrnament.label}</h3>
-                  <p className="mt-1 text-sm">{G.includes}</p>
-                  <button
-                    className="link-ink mt-2 text-sm"
-                    disabled={busy || sending || writing}
-                    onClick={() => setStep(0)}
-                  >
-                    {G.change}
-                  </button>
-                </div>
-              </div>
-            </section>
-          ) : null}
-          <Parcel
-            look={look}
-            stage={stage}
-            calm={calm}
-            title={stage === 0 ? C.bare : C.kicker}
-            to={C.toName}
-            className="mx-auto w-full max-w-sm"
+      <p className="mt-3 max-w-2xl text-lg text-foreground/80">{onSend ? G.guideLead : C.lead}</p>
+      {onSend ? (
+        <div className="mx-auto mt-6 mb-6 max-w-3xl" aria-label="Gift progress">
+          <p className="type-label text-primary">{G.step(step + 1, steps.length)}</p>
+          <progress
+            className="mt-3 h-2 w-full accent-primary"
+            value={step + 1}
+            max={steps.length}
+            aria-label={G.step(step + 1, steps.length)}
           />
-          {problem ? (
-            <p role="alert" className="mt-3 text-primary">
+          <h3
+            ref={heading}
+            tabIndex={-1}
+            className="font-display mt-4 scroll-mt-6 text-3xl font-bold outline-none"
+          >
+            {GIFT_WRAP_STEPS[step]!.label}
+          </h3>
+          {isReview ? <p className="mt-3">{G.reviewLead}</p> : null}
+        </div>
+      ) : null}
+      <div
+        className={`mt-8 ${onSend ? "mx-auto max-w-3xl" : "grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]"}`}
+      >
+        {!onSend || isReview ? (
+          <aside
+            className={
+              onSend
+                ? "scallop p-5"
+                : "scallop order-2 scroll-mt-6 p-5 lg:sticky lg:top-24 lg:order-1"
+            }
+          >
+            {onSend ? (
+              <section aria-label={G.selected} className="paper-sheet mb-4 p-4">
+                <p className="type-label text-primary">{G.selected}</p>
+                <div className="mt-3 flex items-center gap-4">
+                  <Art
+                    name={selectedOrnament.id}
+                    alt={selectedOrnament.label}
+                    className="h-24 w-24 shrink-0 object-contain"
+                  />
+                  <div>
+                    <h3 className="font-display text-xl font-bold">{selectedOrnament.label}</h3>
+                    <p className="mt-1 text-sm">{G.includes}</p>
+                    <button
+                      className="link-ink mt-2 text-sm"
+                      disabled={busy || sending || writing}
+                      onClick={() => goStep(0)}
+                    >
+                      {G.change}
+                    </button>
+                  </div>
+                </div>
+              </section>
+            ) : null}
+            <Parcel
+              look={look}
+              stage={stage}
+              calm={calm}
+              title={stage === 0 ? C.bare : C.kicker}
+              to={C.toName}
+              className="mx-auto w-full max-w-sm"
+            />
+            {problem ? (
+              <p role="alert" className="mt-3 text-primary">
+                {problem}
+              </p>
+            ) : null}
+            {onSend ? (
+              <section aria-label={G.cardPreview} className="mt-4">
+                <p className="type-label mb-3 text-primary">{G.cardPreview}</p>
+                <FlipCard card={previewCard} />
+              </section>
+            ) : (
+              <div
+                className={`paper-sheet p-4 ${look.card === "airmail" ? "border-4 border-dashed border-primary/50" : ""}`}
+              >
+                <FestiveInk kind="pastel" className="mb-3 w-full" />
+                <p className="type-label text-primary">{C.cardPreview}</p>
+                {onSend && look.title ? (
+                  <h3 className="font-display mt-2 text-xl font-bold">{look.title}</h3>
+                ) : null}
+                <p className="mt-2 font-hand text-xl">
+                  {C.to} {C.toName},
+                </p>
+                <p className="my-3 whitespace-pre-wrap break-words font-hand text-xl">
+                  {look.message}
+                </p>
+                <p className="font-hand text-lg">
+                  {C.from} {C.fromName}
+                </p>
+              </div>
+            )}
+            {onSend && stage === 5 ? (
+              <div className="mt-4 space-y-3">
+                <label className="flex items-start gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={approved}
+                    disabled={sending}
+                    onChange={(e) => setApproved(e.target.checked)}
+                  />
+                  <span>{ONLINE_COPY.approval}</span>
+                </label>
+                <button
+                  className="btn btn-red w-full"
+                  disabled={!approved || sending}
+                  aria-busy={sending}
+                  onClick={() => void send()}
+                >
+                  {sending ? ONLINE_COPY.sending : ONLINE_COPY.send}
+                </button>
+              </div>
+            ) : null}
+            <div className="mt-5 text-center" aria-live="polite">
+              {busy ? (
+                <p className="font-hand text-xl">{C.wrapping[Math.max(0, stage - 1)]}</p>
+              ) : stage === 5 ? (
+                <>
+                  <p className="text-sm">{C.wrapped}</p>
+                  <button className="btn btn-paper btn-sm mt-3" onClick={() => setStage(0)}>
+                    {C.again}
+                  </button>
+                </>
+              ) : (
+                <button data-sfx="none" className="btn btn-green" onClick={wrap}>
+                  {C.wrap}
+                </button>
+              )}
+            </div>
+          </aside>
+        ) : null}
+        <section className="order-1 min-w-0 lg:order-2">
+          {!onSend ? (
+            <nav aria-label="Wrapping steps" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {WRAP_STEPS.map((item, i) => (
+                <button
+                  key={item.id}
+                  className="chip text-sm"
+                  aria-current={step === i ? "step" : undefined}
+                  disabled={busy || sending || writing}
+                  onClick={() => goStep(i)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          ) : null}
+          {problem && !isReview ? (
+            <p role="alert" className="mt-4 text-primary">
               {problem}
             </p>
-          ) : null}
-          {onSend ? (
-            <section aria-label={G.cardPreview} className="mt-4">
-              <p className="type-label mb-3 text-primary">{G.cardPreview}</p>
-              <FlipCard card={previewCard} />
-            </section>
-          ) : (
-            <div
-              className={`paper-sheet p-4 ${look.card === "airmail" ? "border-4 border-dashed border-primary/50" : ""}`}
-            >
-              <FestiveInk kind="pastel" className="mb-3 w-full" />
-              <p className="type-label text-primary">{C.cardPreview}</p>
-              {onSend && look.title ? (
-                <h3 className="font-display mt-2 text-xl font-bold">{look.title}</h3>
-              ) : null}
-              <p className="mt-2 font-hand text-xl">
-                {C.to} {C.toName},
-              </p>
-              <p className="my-3 whitespace-pre-wrap break-words font-hand text-xl">
-                {look.message}
-              </p>
-              <p className="font-hand text-lg">
-                {C.from} {C.fromName}
-              </p>
-            </div>
-          )}
-          {onSend && stage === 5 ? (
-            <div className="mt-4 space-y-3">
-              <label className="flex items-start gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={approved}
-                  disabled={sending}
-                  onChange={(e) => setApproved(e.target.checked)}
-                />
-                <span>{ONLINE_COPY.approval}</span>
-              </label>
-              <button
-                className="btn btn-red w-full"
-                disabled={!approved || sending}
-                aria-busy={sending}
-                onClick={() => void send()}
-              >
-                {sending ? ONLINE_COPY.sending : ONLINE_COPY.send}
-              </button>
-            </div>
-          ) : null}
-          <div className="mt-5 text-center" aria-live="polite">
-            {busy ? (
-              <p className="font-hand text-xl">{C.wrapping[Math.max(0, stage - 1)]}</p>
-            ) : stage === 5 ? (
-              <>
-                <p className="text-sm">{C.wrapped}</p>
-                <button className="btn btn-paper btn-sm mt-3" onClick={() => setStage(0)}>
-                  {C.again}
-                </button>
-              </>
-            ) : (
-              <button data-sfx="none" className="btn btn-green" onClick={wrap}>
-                {C.wrap}
-              </button>
-            )}
-          </div>
-        </aside>
-        <section className="order-1 min-w-0 lg:order-2">
-          <nav aria-label="Wrapping steps" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {steps.map((s, i) => (
-              <button
-                key={s.id}
-                className="chip text-sm"
-                aria-current={step === i ? "step" : undefined}
-                aria-pressed={step === i}
-                disabled={busy || sending || writing}
-                onClick={() => setStep(i)}
-              >
-                {s.label}
-              </button>
-            ))}
-          </nav>
-          {onSend ? (
-            <div className="mt-4 flex items-center justify-between gap-3 lg:hidden">
-              <span className="font-hand text-lg">{selectedOrnament.label}</span>
-              <button className="btn btn-paper btn-sm" onClick={showPreview}>
-                {G.seePreview}
-              </button>
-            </div>
           ) : null}
           {onSend && step === 0 ? (
             <>
@@ -387,31 +436,32 @@ export function WrappingTable({
               </fieldset>
             </>
           ) : null}
-          {panel === 0 ? (
+          {onSend && current === "picture" ? (
+            <fieldset className="mt-6">
+              <legend className="font-display text-2xl font-bold">{G.illustration}</legend>
+              <p className="mt-2 text-sm">{G.illustrationLead}</p>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {POSTCARD_PICTURES.map((picture) => (
+                  <button
+                    key={picture.id}
+                    className="chip min-w-0 p-2 text-center"
+                    disabled={busy || sending || writing}
+                    aria-pressed={postcardPicture(look).id === picture.id}
+                    onClick={() => change("illustration", picture.id)}
+                  >
+                    <PostcardFront
+                      card={{ ...previewCard, parcel: { ...look, illustration: picture.id } }}
+                    />
+                    <span className="mt-2 block text-sm">{picture.label}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
+          {current === "letter" ? (
             <>
-              {onSend ? (
-                <fieldset className="mt-6">
-                  <legend className="font-display text-2xl font-bold">{G.illustration}</legend>
-                  <p className="mt-2 text-sm">{G.illustrationLead}</p>
-                  <div className="mt-3 grid grid-cols-2 gap-3">
-                    {POSTCARD_PICTURES.map((picture) => (
-                      <button
-                        key={picture.id}
-                        className="chip min-w-0 p-2 text-center"
-                        disabled={busy || sending || writing}
-                        aria-pressed={postcardPicture(look).id === picture.id}
-                        onClick={() => change("illustration", picture.id)}
-                      >
-                        <PostcardFront
-                          card={{ ...previewCard, parcel: { ...look, illustration: picture.id } }}
-                        />
-                        <span className="mt-2 block text-sm">{picture.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-              ) : null}
-              {choices("card", onSend ? G.format : WRAP_STEPS[0]!.label, CARD_STYLES)}
+              {!onSend ? choices("card", WRAP_STEPS[0]!.label, CARD_STYLES) : null}
               {onSend ? (
                 <>
                   <label htmlFor="wrap-title" className="type-label mt-6 block">
@@ -503,7 +553,7 @@ export function WrappingTable({
               ) : null}
             </>
           ) : null}
-          {onSend && panel === 0 ? (
+          {onSend && current === "letter" ? (
             <>
               <fieldset className="mt-6">
                 <legend className="type-label">{J.postage}</legend>
@@ -524,35 +574,115 @@ export function WrappingTable({
               </fieldset>
             </>
           ) : null}
-          {panel === 1 ? choices("paper", steps[onSend ? 2 : 1]!.label, PAPER_STYLES) : null}
-          {panel === 2 ? (
+          {current === "paper"
+            ? choices(
+                "paper",
+                onSend ? GIFT_WRAP_STEPS[4]!.label : WRAP_STEPS[1]!.label,
+                PAPER_STYLES,
+              )
+            : null}
+          {current === "ribbon" ? (
             <>
-              {choices("ribbon", steps[onSend ? 3 : 2]!.label, RIBBON_STYLES)}
+              {choices(
+                "ribbon",
+                onSend ? GIFT_WRAP_STEPS[5]!.label : WRAP_STEPS[2]!.label,
+                RIBBON_STYLES,
+              )}
               {choices("bow", "Bow", BOW_STYLES)}
               {choices("sprig", "Tuck something in", SPRIGS)}
             </>
           ) : null}
-          {panel === 3 ? (
+          {current === "tag" ? (
             <>
               {choices("tag", "Tag", TAG_STYLES)}
               {choices("seal", "Wax seal", SEAL_STYLES)}
             </>
           ) : null}
-          <div className="mt-6 flex justify-between">
+          {onSend && current === "background" ? (
+            <>
+              <p className="mt-3">{G.backgroundLead}</p>
+              <div className="paper-sheet mx-auto mt-5 max-w-lg">
+                <PostcardFront card={previewCard} />
+              </div>
+              <fieldset className="mt-6">
+                <legend className="type-label">{G.background}</legend>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {CARD_BACKGROUNDS.map((o) => (
+                    <button
+                      key={o.id}
+                      className="chip"
+                      aria-pressed={(look.cardBackground ?? "frost") === o.id}
+                      onClick={() => change("cardBackground", o.id)}
+                    >
+                      <span
+                        className="mb-2 block h-8 rounded-sm border border-foreground/20"
+                        style={{ background: o.bg }}
+                      />
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="mt-6">
+                <legend className="type-label">{G.pattern}</legend>
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {CARD_PATTERNS.map((o) => (
+                    <button
+                      key={o.id}
+                      className="chip p-2 text-center"
+                      aria-pressed={(look.cardPattern ?? "snow") === o.id}
+                      onClick={() => change("cardPattern", o.id)}
+                    >
+                      <PostcardFront
+                        card={{ ...previewCard, parcel: { ...look, cardPattern: o.id } }}
+                      />
+                      <span className="mt-2 block text-sm">{o.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="mt-6">
+                <legend className="type-label">{G.border}</legend>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {CARD_BORDERS.map((o) => (
+                    <button
+                      key={o.id}
+                      className="chip"
+                      aria-pressed={
+                        (look.cardBorder ?? (look.card === "airmail" ? "airmail" : "none")) === o.id
+                      }
+                      onClick={() => change("cardBorder", o.id)}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              {choices("card", G.format, CARD_STYLES)}
+            </>
+          ) : null}
+          {onSend && current === "letter" ? (
+            <section aria-label={G.cardPreview} className="paper-sheet mx-auto mt-6 max-w-lg p-3">
+              <FlipCard card={previewCard} />
+            </section>
+          ) : null}
+          <div className="mt-8 flex justify-between gap-4">
             <button
               className="btn btn-paper btn-sm"
-              disabled={step === 0 || busy || sending}
-              onClick={() => setStep(step - 1)}
+              disabled={step === 0 || busy || sending || writing}
+              onClick={() => goStep(step - 1)}
             >
               {C.back}
             </button>
-            <button
-              className="btn btn-paper btn-sm"
-              disabled={(!onSend && step === steps.length - 1) || busy || sending || writing}
-              onClick={() => (step === steps.length - 1 ? showPreview() : setStep(step + 1))}
-            >
-              {onSend && step === steps.length - 1 ? G.seePreview : C.next}
-            </button>
+            {!isReview ? (
+              <button
+                className="btn btn-green btn-sm"
+                disabled={busy || sending || writing || (!onSend && step === steps.length - 1)}
+                onClick={next}
+              >
+                {onSend && step === steps.length - 2 ? G.nextReview : C.next}
+              </button>
+            ) : null}
           </div>
         </section>
       </div>

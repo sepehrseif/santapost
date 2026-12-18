@@ -1,6 +1,6 @@
 /** Provides shared navigation, notifications and the page layout. */
 import { useEffect, useRef, type ReactNode } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { ClubNavigation } from "./ClubNavigation";
 import { gameToast as toast } from "@/components/GameToaster";
 import { actions, useGame } from "@/game/store";
@@ -8,6 +8,7 @@ import { play } from "@/lib/sound";
 import { useReady } from "@/lib/use-ready";
 import { useQuery } from "@tanstack/react-query";
 import { useSession } from "@/lib/session";
+import { NOTIFICATION_COPY } from "@/content/notifications";
 import { COLLECTION_COPY } from "@/content/club";
 import { friendActivity } from "@/lib/friends.functions";
 import { notificationsQuery } from "@/services/account";
@@ -36,6 +37,7 @@ export { SoundToggle };
 /** Runs the little background chores every screen shares. */
 export function useClubChores() {
   const g = useGame();
+  const navigate = useNavigate();
   const seen = useRef<string | null>(null);
   useEffect(() => {
     document.documentElement.classList.toggle("calm", g.settings.calm);
@@ -52,12 +54,30 @@ export function useClubChores() {
       seen.current !== newest.id &&
       Date.now() - new Date(newest.at).getTime() < 4000
     ) {
-      toast(newest.text);
+      const openStamp = () => {
+        actions.readNotice(newest.id);
+        void navigate({ to: "/stamps" });
+      };
+      toast(
+        newest.text,
+        newest.kind === "stamp"
+          ? {
+              onClick: openStamp,
+              action: {
+                label: NOTIFICATION_COPY.seeStamp,
+                onClick: (event) => {
+                  event.stopPropagation();
+                  openStamp();
+                },
+              },
+            }
+          : undefined,
+      );
       // A gift arriving gets its own recognisable chime; other news gets a single bell.
       play(newest.kind === "gift" ? "chime" : "bell");
     }
     seen.current = newest.id;
-  }, [newest]);
+  }, [newest, navigate]);
 }
 
 export function Shell({ children }: { children: ReactNode }) {

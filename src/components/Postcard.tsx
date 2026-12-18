@@ -5,6 +5,7 @@ import { postcardPicture } from "@/content/wrapping";
 import { PAPERS, TEMPLATES } from "@/content/christmas";
 import type { Gift } from "@/game/types";
 import { play } from "@/lib/sound";
+import { PostcardBackdrop } from "./PostcardBackdrop";
 import { Art } from "./Art";
 import { PostageArt } from "./PostageArt";
 
@@ -31,16 +32,19 @@ const STICKER_SPOTS = [
 const cq = (n: number) => ({ fontSize: `${n}cqw` });
 
 export function PostcardFront({ card }: { card: CardLike }) {
-  const paper = PAPERS.find((p) => p.id === card.design.paper) ?? PAPERS[0];
+  const paper =
+    PAPERS.find((p) => p.id === (card.parcel?.cardBackground ?? card.design.paper)) ?? PAPERS[0];
   const template = TEMPLATES.find((t) => t.id === card.design.template) ?? TEMPLATES[0];
-  const border = card.design.border;
+  const border = card.parcel?.cardBorder ?? card.design.border;
+  const pattern = card.parcel?.cardPattern ?? "snow";
   return (
     <div
+      data-postcard-face="front"
       className={`@container aspect-[3/2] w-full ${border === "airmail" ? "airmail" : ""}`}
       style={border === "airmail" ? undefined : { background: paper?.bg }}
     >
       <div
-        className="speckle relative h-full w-full overflow-hidden"
+        className={`${pattern === "snow" ? "speckle" : ""} relative h-full w-full overflow-hidden`}
         style={{
           background: paper?.bg,
           color: paper?.fg,
@@ -49,7 +53,11 @@ export function PostcardFront({ card }: { card: CardLike }) {
           height: border === "airmail" ? "calc(100% - 5.200cqw)" : "100%",
         }}
       >
-        <div className="speckle absolute inset-0 opacity-70" />
+        {pattern === "snow" ? (
+          <div className="speckle absolute inset-0 opacity-70" />
+        ) : (
+          <PostcardBackdrop pattern={pattern} />
+        )}
         {border === "double" ? (
           <div className="absolute inset-[2.500cqw] border-[0.500cqw] border-double border-current opacity-70" />
         ) : null}
@@ -84,14 +92,17 @@ export function PostcardBack({ card }: { card: CardLike }) {
     year: "numeric",
   });
   return (
-    <div className="@container airmail aspect-[3/2] w-full p-[2.600cqw]">
-      <div className="bg-parchment grain text-ink relative grid h-full w-full grid-cols-[1.250fr_1fr] gap-[3cqw] p-[3.500cqw]">
+    <div
+      data-postcard-face="back"
+      className="@container airmail relative aspect-[3/2] w-full overflow-hidden"
+    >
+      <div className="bg-parchment grain text-ink absolute inset-0 m-[2.6%] grid grid-cols-[1.250fr_1fr] gap-[3cqw] p-[3.500cqw]">
         <div className="flex min-w-0 flex-col">
           <p className="font-type tracking-[0.12em]" style={cq(4.2)}>
             POSTCARD
           </p>
           <p
-            className={`${hand ? "font-hand" : "font-type"} mt-[2cqw] whitespace-pre-line leading-[1.25]`}
+            className={`${hand ? "font-hand" : "font-type"} mt-[2cqw] whitespace-pre-wrap break-words leading-[1.25]`}
             style={cq(hand ? size * 1.18 : size * 0.86)}
           >
             {card.message || "Your message will appear here."}

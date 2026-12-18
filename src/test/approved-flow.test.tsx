@@ -18,6 +18,13 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
 });
+const nextStep = (count = 1) => {
+  for (let i = 0; i < count; i++)
+    fireEvent.click(screen.getByRole("button", { name: /^(Next|Review my gift)$/ }));
+};
+const backStep = (count = 1) => {
+  for (let i = 0; i < count; i++) fireEvent.click(screen.getByRole("button", { name: "Back" }));
+};
 it("never sends a wrapped card without explicit approval and blocks repeat sends", async () => {
   let done!: (gift: Gift) => void;
   const send = vi.fn(
@@ -28,6 +35,7 @@ it("never sends a wrapped card without explicit approval and blocks repeat sends
   );
   render(<WrappingTable initial={DEFAULT_WRAP} recipient="A mystery Santa" onSend={send} />);
   expect(screen.queryByRole("button", { name: "Send this real present" })).not.toBeInTheDocument();
+  nextStep(7);
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
   const button = screen.getByRole("button", { name: "Send this real present" });
   expect(button).toBeDisabled();
@@ -49,13 +57,14 @@ it("keeps choices and the card when a send fails", async () => {
       }}
     />,
   );
+  nextStep(7);
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
   fireEvent.click(screen.getByRole("checkbox"));
   fireEvent.click(screen.getByRole("button", { name: "Send this real present" }));
   await screen.findByText("Post Bird is resting");
-  fireEvent.click(screen.getByRole("button", { name: "2 · Letter & card" }));
-  expect(screen.getByLabelText("Your message")).toHaveValue(DEFAULT_WRAP.message);
   expect(screen.getByRole("button", { name: "Send this real present" })).toBeEnabled();
+  backStep(4);
+  expect(screen.getByLabelText("Your message")).toHaveValue(DEFAULT_WRAP.message);
 });
 it("Santa chooses from the actual supplied letters and reserves only on continue", async () => {
   vi.spyOn(Math, "random").mockReturnValue(0.9);
@@ -94,7 +103,7 @@ it("pairs an AI letter with an actual ornament, keeps it editable, and requires 
   render(
     <WrappingTable initial={DEFAULT_WRAP} recipient="Reader" onSend={send} onSuggest={suggest} />,
   );
-  fireEvent.click(screen.getByRole("button", { name: "2 · Letter & card" }));
+  nextStep(3);
   expect(suggest).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Get three gift ideas" }));
   await screen.findByText(idea.reason, { exact: false });
@@ -103,6 +112,7 @@ it("pairs an AI letter with an actual ornament, keeps it editable, and requires 
   fireEvent.change(screen.getByLabelText("Your message"), {
     target: { value: "My own revised letter." },
   });
+  nextStep(4);
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
   expect(send).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("checkbox"));
@@ -115,24 +125,35 @@ it("pairs an AI letter with an actual ornament, keeps it editable, and requires 
     postage: "st-collector",
   });
 });
-it("starts with the real gift choice and sends the selected painted picture and ornament together", async () => {
+it("guides one step at a time and sends the selected picture, background and ornament together", async () => {
   const send = vi.fn().mockResolvedValue({ toName: "Reader" });
   const draft = vi.fn();
   render(
     <WrappingTable initial={DEFAULT_WRAP} recipient="Reader" onSend={send} onDraftChange={draft} />,
   );
-  expect(screen.getByRole("button", { name: "1 · Choose a gift" })).toHaveAttribute(
-    "aria-current",
-    "step",
-  );
+  expect(screen.getByRole("progressbar", { name: "Step 1 of 8" })).toHaveAttribute("value", "1");
+  expect(screen.queryByRole("button", { name: "Wrap it up" })).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Your message")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Gingerbread friend" }));
+  nextStep();
+  expect(screen.queryByRole("button", { name: "Gingerbread friend" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Penguin Post/ }));
+  nextStep();
+  fireEvent.click(screen.getByRole("button", { name: "Forest green" }));
+  fireEvent.click(screen.getByRole("button", { name: /Little stars/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Dotted edge" }));
+  expect(draft).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      illustration: "penguin-post",
+      ornament: "orn-gingerbread",
+      cardBackground: "forest",
+      cardPattern: "stars",
+      cardBorder: "dots",
+    }),
+  );
+  nextStep(5);
   expect(screen.getByRole("region", { name: "Inside your present" })).toHaveTextContent(
     "Gingerbread friend",
-  );
-  fireEvent.click(screen.getByRole("button", { name: "2 · Letter & card" }));
-  fireEvent.click(screen.getByRole("button", { name: /Penguin Post/ }));
-  expect(draft).toHaveBeenLastCalledWith(
-    expect.objectContaining({ illustration: "penguin-post", ornament: "orn-gingerbread" }),
   );
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
   fireEvent.click(screen.getByRole("checkbox"));
@@ -140,6 +161,7 @@ it("starts with the real gift choice and sends the selected painted picture and 
   fireEvent.click(screen.getByRole("button", { name: "Winter storybook" }));
   expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
   expect(send).not.toHaveBeenCalled();
+  nextStep(7);
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
   expect(screen.getByRole("checkbox")).not.toBeChecked();
   fireEvent.click(screen.getByRole("checkbox"));
@@ -149,5 +171,23 @@ it("starts with the real gift choice and sends the selected painted picture and 
     illustration: "penguin-post",
     ornament: "orn-book",
     message: DEFAULT_WRAP.message,
+    cardBackground: "forest",
+    cardPattern: "stars",
+    cardBorder: "dots",
   });
+});
+it("stops at the letter step when the message is blank, without losing earlier choices", () => {
+  render(<WrappingTable initial={{ ...DEFAULT_WRAP, message: "" }} onSend={vi.fn()} />);
+  nextStep(3);
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Write a little message");
+  expect(screen.getByRole("progressbar", { name: "Step 4 of 8" })).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Your message"), {
+    target: { value: "A warm Christmas hello" },
+  });
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  nextStep();
+  expect(screen.getByRole("progressbar", { name: "Step 5 of 8" })).toBeVisible();
+  backStep();
+  expect(screen.getByLabelText("Your message")).toHaveValue("A warm Christmas hello");
 });
