@@ -53,6 +53,7 @@ it("keeps choices and the card when a send fails", async () => {
   fireEvent.click(screen.getByRole("checkbox"));
   fireEvent.click(screen.getByRole("button", { name: "Send this real present" }));
   await screen.findByText("Post Bird is resting");
+  fireEvent.click(screen.getByRole("button", { name: "2 · Letter & card" }));
   expect(screen.getByLabelText("Your message")).toHaveValue(DEFAULT_WRAP.message);
   expect(screen.getByRole("button", { name: "Send this real present" })).toBeEnabled();
 });
@@ -93,6 +94,7 @@ it("pairs an AI letter with an actual ornament, keeps it editable, and requires 
   render(
     <WrappingTable initial={DEFAULT_WRAP} recipient="Reader" onSend={send} onSuggest={suggest} />,
   );
+  fireEvent.click(screen.getByRole("button", { name: "2 · Letter & card" }));
   expect(suggest).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Get three gift ideas" }));
   await screen.findByText(idea.reason, { exact: false });
@@ -111,5 +113,41 @@ it("pairs an AI letter with an actual ornament, keeps it editable, and requires 
     message: "My own revised letter.",
     ornament: "orn-book",
     postage: "st-collector",
+  });
+});
+it("starts with the real gift choice and sends the selected painted picture and ornament together", async () => {
+  const send = vi.fn().mockResolvedValue({ toName: "Reader" });
+  const draft = vi.fn();
+  render(
+    <WrappingTable initial={DEFAULT_WRAP} recipient="Reader" onSend={send} onDraftChange={draft} />,
+  );
+  expect(screen.getByRole("button", { name: "1 · Choose a gift" })).toHaveAttribute(
+    "aria-current",
+    "step",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Gingerbread friend" }));
+  expect(screen.getByRole("region", { name: "Inside your present" })).toHaveTextContent(
+    "Gingerbread friend",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "2 · Letter & card" }));
+  fireEvent.click(screen.getByRole("button", { name: /Penguin Post/ }));
+  expect(draft).toHaveBeenLastCalledWith(
+    expect.objectContaining({ illustration: "penguin-post", ornament: "orn-gingerbread" }),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.click(screen.getByRole("button", { name: "Change the ornament" }));
+  fireEvent.click(screen.getByRole("button", { name: "Winter storybook" }));
+  expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+  expect(send).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
+  expect(screen.getByRole("checkbox")).not.toBeChecked();
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.click(screen.getByRole("button", { name: "Send this real present" }));
+  await act(async () => {});
+  expect(send.mock.calls[0]![0]).toMatchObject({
+    illustration: "penguin-post",
+    ornament: "orn-book",
+    message: DEFAULT_WRAP.message,
   });
 });

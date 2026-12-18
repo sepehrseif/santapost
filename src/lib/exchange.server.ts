@@ -6,7 +6,7 @@ import type { AccountGiftRow } from "@/services/exchange-types";
 import type { Gift } from "@/game/types";
 import { AUTH_COPY } from "@/content/club";
 import { publicProfileName } from "./club-rules";
-import { CARD_STYLES } from "@/content/wrapping";
+import { GIFT_PREVIEW_COPY, postcardPicture } from "@/content/wrapping";
 import { avatarFromProfile, readAvatarLook } from "./avatar-rules";
 import { parcelSchema } from "./exchange-rules";
 export const exchangeDb = supabaseAdmin as unknown as SupabaseClient<AppDatabase>;
@@ -35,15 +35,15 @@ export function projectGift(row: AccountGiftRow, actor: string): Gift {
     tone: "sweet",
     title:
       parcel.title?.trim() ||
-      (CARD_STYLES.find((x) => x.id === parcel.card)?.label ?? "A little surprise"),
+      GIFT_PREVIEW_COPY.previewTitle,
     message: parcel.message,
     design: {
-      template: "house",
-      paper: "cream",
+      template: postcardPicture(parcel).id,
+      paper: "frost",
       font: "hand",
       stamp: parcel.postage ?? "st-collector",
       stickers: [],
-      border: "airmail",
+      border: parcel.card === "airmail" ? "airmail" : "none",
     },
     wrap: { paper: "stripes", ribbon: "red", tag: "For you", seal: "red", sticker: null },
     parcel,

@@ -1,6 +1,7 @@
 /** Approved wrapping design shared by review and real, sender-approved delivery. */
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { FlipCard, PostcardFront, type CardLike } from "@/components/Postcard";
 import { FestiveInk } from "@/components/design/FestiveInk";
 import { Art } from "@/components/Art";
 import { Parcel, type WrapStage } from "@/components/design/Parcel";
@@ -14,6 +15,10 @@ import {
   SPRIGS,
   DEFAULT_WRAP,
   WRAP_STEPS,
+  GIFT_WRAP_STEPS,
+  GIFT_PREVIEW_COPY as G,
+  POSTCARD_PICTURES,
+  postcardPicture,
   WRAPPING_COPY as PREVIEW_COPY,
   type WrapLook,
 } from "@/content/wrapping";
@@ -61,6 +66,9 @@ export function WrappingTable({
   const [ideas, setIdeas] = useState<GiftConcept[]>([]);
   const [mood, setMood] = useState<GiftMood>("cosy");
   const [writing, setWriting] = useState(false);
+  const preview = useRef<HTMLElement>(null);
+  const showPreview = () =>
+    preview.current?.scrollIntoView({ behavior: calm ? "instant" : "smooth", block: "start" });
   const sendLock = useRef(false);
   const suggestLock = useRef(false);
   const suggest = async () => {
@@ -100,6 +108,28 @@ export function WrappingTable({
       : (initial ?? DEFAULT_WRAP),
   );
   const [step, setStep] = useState(0);
+  const steps = onSend ? GIFT_WRAP_STEPS : WRAP_STEPS;
+  const panel = onSend ? step - 1 : step;
+  const selectedOrnament = GIFT_ORNAMENTS.find((o) => o.id === look.ornament) ?? GIFT_ORNAMENTS[0]!;
+  const previewCard: CardLike = {
+    title: look.title?.trim() || G.previewTitle,
+    message: look.message,
+    design: {
+      template: postcardPicture(look).id,
+      paper: "frost",
+      font: "hand",
+      stamp: look.postage ?? POSTAGE[0]!.id,
+      stickers: [],
+      border: look.card === "airmail" ? "airmail" : "none",
+    },
+    fromName: G.previewFrom,
+    toName: recipient ?? G.previewTo,
+    createdAt: new Date().toISOString(),
+    number: 1225,
+    simulated: !onSend,
+    source: "club",
+    parcel: look,
+  };
   const [stage, setStage] = useState<WrapStage>(0);
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
@@ -162,7 +192,9 @@ export function WrappingTable({
             disabled={busy || sending || writing}
             onClick={() => change(key, o.id)}
           >
-            {key !== "card" ? (
+            {key === "card" && onSend ? (
+              <PostcardFront card={{ ...previewCard, parcel: { ...look, card: o.id } }} />
+            ) : key !== "card" ? (
               <Parcel
                 look={{ ...look, [key]: o.id }}
                 calm
@@ -207,7 +239,33 @@ export function WrappingTable({
       <h2 className="mt-1 text-4xl sm:text-5xl">{onSend ? J.saveName : C.title}</h2>
       <p className="mt-3 max-w-2xl text-lg text-foreground/80">{onSend ? J.review : C.lead}</p>
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <aside className="scallop p-5 lg:sticky lg:top-24">
+        <aside
+          ref={preview}
+          className="scallop order-2 scroll-mt-6 p-5 lg:sticky lg:top-24 lg:order-1"
+        >
+          {onSend ? (
+            <section aria-label={G.selected} className="paper-sheet mb-4 p-4">
+              <p className="type-label text-primary">{G.selected}</p>
+              <div className="mt-3 flex items-center gap-4">
+                <Art
+                  name={selectedOrnament.id}
+                  alt={selectedOrnament.label}
+                  className="h-24 w-24 shrink-0 object-contain"
+                />
+                <div>
+                  <h3 className="font-display text-xl font-bold">{selectedOrnament.label}</h3>
+                  <p className="mt-1 text-sm">{G.includes}</p>
+                  <button
+                    className="link-ink mt-2 text-sm"
+                    disabled={busy || sending || writing}
+                    onClick={() => setStep(0)}
+                  >
+                    {G.change}
+                  </button>
+                </div>
+              </div>
+            </section>
+          ) : null}
           <Parcel
             look={look}
             stage={stage}
@@ -216,6 +274,36 @@ export function WrappingTable({
             to={C.toName}
             className="mx-auto w-full max-w-sm"
           />
+          {problem ? (
+            <p role="alert" className="mt-3 text-primary">
+              {problem}
+            </p>
+          ) : null}
+          {onSend ? (
+            <section aria-label={G.cardPreview} className="mt-4">
+              <p className="type-label mb-3 text-primary">{G.cardPreview}</p>
+              <FlipCard card={previewCard} />
+            </section>
+          ) : (
+            <div
+              className={`paper-sheet p-4 ${look.card === "airmail" ? "border-4 border-dashed border-primary/50" : ""}`}
+            >
+              <FestiveInk kind="pastel" className="mb-3 w-full" />
+              <p className="type-label text-primary">{C.cardPreview}</p>
+              {onSend && look.title ? (
+                <h3 className="font-display mt-2 text-xl font-bold">{look.title}</h3>
+              ) : null}
+              <p className="mt-2 font-hand text-xl">
+                {C.to} {C.toName},
+              </p>
+              <p className="my-3 whitespace-pre-wrap break-words font-hand text-xl">
+                {look.message}
+              </p>
+              <p className="font-hand text-lg">
+                {C.from} {C.fromName}
+              </p>
+            </div>
+          )}
           {onSend && stage === 5 ? (
             <div className="mt-4 space-y-3">
               <label className="flex items-start gap-2 text-sm">
@@ -237,38 +325,6 @@ export function WrappingTable({
               </button>
             </div>
           ) : null}
-          {problem ? (
-            <p role="alert" className="mt-3 text-primary">
-              {problem}
-            </p>
-          ) : null}
-          {onSend ? (
-            <figure className="my-4 text-center">
-              <Art
-                name={look.ornament ?? GIFT_ORNAMENTS[0]!.id}
-                className="mx-auto h-20 w-20 object-contain"
-              />
-              <figcaption className="font-hand text-lg">
-                {GIFT_ORNAMENTS.find((o) => o.id === look.ornament)?.label}
-              </figcaption>
-            </figure>
-          ) : null}
-          <div
-            className={`paper-sheet p-4 ${look.card === "airmail" ? "border-4 border-dashed border-primary/50" : ""}`}
-          >
-            <FestiveInk kind="pastel" className="mb-3 w-full" />
-            <p className="type-label text-primary">{C.cardPreview}</p>
-            {onSend && look.title ? (
-              <h3 className="font-display mt-2 text-xl font-bold">{look.title}</h3>
-            ) : null}
-            <p className="mt-2 font-hand text-xl">
-              {C.to} {C.toName},
-            </p>
-            <p className="my-3 whitespace-pre-wrap break-words font-hand text-xl">{look.message}</p>
-            <p className="font-hand text-lg">
-              {C.from} {C.fromName}
-            </p>
-          </div>
           <div className="mt-5 text-center" aria-live="polite">
             {busy ? (
               <p className="font-hand text-xl">{C.wrapping[Math.max(0, stage - 1)]}</p>
@@ -286,9 +342,9 @@ export function WrappingTable({
             )}
           </div>
         </aside>
-        <section className="min-w-0">
-          <nav aria-label="Wrapping steps" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {WRAP_STEPS.map((s, i) => (
+        <section className="order-1 min-w-0 lg:order-2">
+          <nav aria-label="Wrapping steps" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {steps.map((s, i) => (
               <button
                 key={s.id}
                 className="chip text-sm"
@@ -301,9 +357,61 @@ export function WrappingTable({
               </button>
             ))}
           </nav>
-          {step === 0 ? (
+          {onSend ? (
+            <div className="mt-4 flex items-center justify-between gap-3 lg:hidden">
+              <span className="font-hand text-lg">{selectedOrnament.label}</span>
+              <button className="btn btn-paper btn-sm" onClick={showPreview}>
+                {G.seePreview}
+              </button>
+            </div>
+          ) : null}
+          {onSend && step === 0 ? (
             <>
-              {choices("card", WRAP_STEPS[0]!.label, CARD_STYLES)}
+              <fieldset className="mt-6">
+                <legend className="font-display text-2xl font-bold">{G.giftTitle}</legend>
+                <p className="mt-2 text-sm">{G.giftLead}</p>
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {GIFT_ORNAMENTS.map((o) => (
+                    <button
+                      key={o.id}
+                      className="chip text-center"
+                      disabled={busy || sending || writing}
+                      aria-pressed={look.ornament === o.id}
+                      onClick={() => change("ornament", o.id)}
+                    >
+                      <Art name={o.id} className="mx-auto h-20 w-20 object-contain" />
+                      <span className="mt-2 block text-sm">{o.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            </>
+          ) : null}
+          {panel === 0 ? (
+            <>
+              {onSend ? (
+                <fieldset className="mt-6">
+                  <legend className="font-display text-2xl font-bold">{G.illustration}</legend>
+                  <p className="mt-2 text-sm">{G.illustrationLead}</p>
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    {POSTCARD_PICTURES.map((picture) => (
+                      <button
+                        key={picture.id}
+                        className="chip min-w-0 p-2 text-center"
+                        disabled={busy || sending || writing}
+                        aria-pressed={postcardPicture(look).id === picture.id}
+                        onClick={() => change("illustration", picture.id)}
+                      >
+                        <PostcardFront
+                          card={{ ...previewCard, parcel: { ...look, illustration: picture.id } }}
+                        />
+                        <span className="mt-2 block text-sm">{picture.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : null}
+              {choices("card", onSend ? G.format : WRAP_STEPS[0]!.label, CARD_STYLES)}
               {onSend ? (
                 <>
                   <label htmlFor="wrap-title" className="type-label mt-6 block">
@@ -395,26 +503,8 @@ export function WrappingTable({
               ) : null}
             </>
           ) : null}
-          {onSend && step === 0 ? (
+          {onSend && panel === 0 ? (
             <>
-              <fieldset className="mt-6">
-                <legend className="font-display text-2xl font-bold">{J.ornament}</legend>
-                <p className="mt-2 text-sm">{J.ornamentLead}</p>
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {GIFT_ORNAMENTS.map((o) => (
-                    <button
-                      key={o.id}
-                      className="chip text-center"
-                      disabled={busy || sending || writing}
-                      aria-pressed={look.ornament === o.id}
-                      onClick={() => change("ornament", o.id)}
-                    >
-                      <Art name={o.id} className="mx-auto h-20 w-20 object-contain" />
-                      <span className="mt-2 block text-sm">{o.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
               <fieldset className="mt-6">
                 <legend className="type-label">{J.postage}</legend>
                 <div className="mt-3 flex flex-wrap gap-3">
@@ -434,15 +524,15 @@ export function WrappingTable({
               </fieldset>
             </>
           ) : null}
-          {step === 1 ? choices("paper", WRAP_STEPS[1]!.label, PAPER_STYLES) : null}
-          {step === 2 ? (
+          {panel === 1 ? choices("paper", steps[onSend ? 2 : 1]!.label, PAPER_STYLES) : null}
+          {panel === 2 ? (
             <>
-              {choices("ribbon", WRAP_STEPS[2]!.label, RIBBON_STYLES)}
+              {choices("ribbon", steps[onSend ? 3 : 2]!.label, RIBBON_STYLES)}
               {choices("bow", "Bow", BOW_STYLES)}
               {choices("sprig", "Tuck something in", SPRIGS)}
             </>
           ) : null}
-          {step === 3 ? (
+          {panel === 3 ? (
             <>
               {choices("tag", "Tag", TAG_STYLES)}
               {choices("seal", "Wax seal", SEAL_STYLES)}
@@ -458,10 +548,10 @@ export function WrappingTable({
             </button>
             <button
               className="btn btn-paper btn-sm"
-              disabled={step === 3 || busy || sending}
-              onClick={() => setStep(step + 1)}
+              disabled={(!onSend && step === steps.length - 1) || busy || sending || writing}
+              onClick={() => (step === steps.length - 1 ? showPreview() : setStep(step + 1))}
             >
-              {C.next}
+              {onSend && step === steps.length - 1 ? G.seePreview : C.next}
             </button>
           </div>
         </section>
