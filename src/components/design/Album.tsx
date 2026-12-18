@@ -8,7 +8,7 @@ import { SAMPLE_ALBUM } from "@/content/samples";
 import { useCalm } from "@/lib/use-ready";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
-export function Album({ earned, seen, onHinge }: { earned?: Record<string, string>; seen?: string[]; onHinge?: (id: string) => void }) {
+export function Album({ earned, seen, onHinge, embedded = false }: { earned?: Record<string, string>; seen?: string[]; onHinge?: (id: string) => void; embedded?: boolean }) {
   const C = earned ? { ...PREVIEW_COPY, ...ACCOUNT_ALBUM_COPY } : PREVIEW_COPY;
   const calm = useCalm();
   const [previewOwned, setOwned] = useState<Record<string, string>>(SAMPLE_ALBUM);
@@ -19,8 +19,8 @@ export function Album({ earned, seen, onHinge }: { earned?: Record<string, strin
   const all = STAMP_SERIES.flatMap((s) => s.stamps);
   const next = all.find((s) => !owned[s.id] && (!earned || !!earned[s.id]));
   return <div className="mx-auto max-w-5xl px-4 pb-20 pt-6 sm:px-6">
-    <p role="note" className="airmail mb-6 p-1"><span className="type-label block bg-background px-3 py-2">{C.banner}</span></p>
-    <p className="type-label text-primary">{C.kicker}</p><h1 className="mt-1 text-4xl sm:text-5xl">{C.title}</h1><p className="mt-3 max-w-2xl text-lg text-foreground/80">{C.lead}</p>
+    {!embedded ? <p role="note" className="airmail mb-6 p-1"><span className="type-label block bg-background px-3 py-2">{C.banner}</span></p> : null}
+    <p className="type-label text-primary">{C.kicker}</p>{embedded ? <h2 className="mt-1 text-3xl sm:text-4xl">{C.title}</h2> : <h1 className="mt-1 text-4xl sm:text-5xl">{C.title}</h1>}<p className="mt-3 max-w-2xl text-lg text-foreground/80">{C.lead}</p>
     {!earned ? <div className="mt-6 flex flex-wrap gap-3"><button className="btn btn-paper btn-sm" onClick={() => setOwned(SAMPLE_ALBUM)}>{C.sample}</button><button className="btn btn-paper btn-sm" onClick={() => setOwned({})}>{C.empty}</button></div> : null}
       <FestiveInk kind="theatre" className="mt-5 w-full max-w-lg" />
     {STAMP_SERIES.map((series) => <section key={series.id} className="paper-sheet mt-8 p-5 sm:p-8" aria-label={series.name}>

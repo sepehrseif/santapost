@@ -1,6 +1,7 @@
 /** Keeps local demo progress, saves it, and notifies screens when it changes. */
 import { useSyncExternalStore } from "react";
 import { ACHIEVEMENTS, TEMPLATES, WELCOME_GIFTS } from "@/content/christmas";
+import { ACCOUNT_WELCOME, WELCOME_NOTICE } from "@/content/welcome";
 import { DEMO_MEMBERS, DEMO_RECIPIENTS, DEMO_REPLIES } from "@/content/samples";
 import { freeSlot } from "./tree-slots";
 import { matchRound } from "./matching";
@@ -169,20 +170,22 @@ export const actions = {
   claimWelcome() {
     set((s) => {
       if (s.welcomeClaimed) return s;
+      if (s.gifts.some((g) => g.source === "welcome")) return { ...s, welcomeSeen: true, welcomeClaimed: true };
       const first = Object.values(s.player?.answers ?? {})[0] ?? "";
-      const pick = WELCOME_GIFTS.find((w) => w.match && first.startsWith(w.match)) ?? (WELCOME_GIFTS[0] as (typeof WELCOME_GIFTS)[number]);
+      const pick = account ? ACCOUNT_WELCOME : WELCOME_GIFTS.find((w) => w.match && first.startsWith(w.match)) ?? (WELCOME_GIFTS[0] as (typeof WELCOME_GIFTS)[number]);
       const t = TEMPLATES.find((x) => x.id === pick.template);
       const gift = makeGift(s, {
+        ...(account ? { id: `santa-welcome-${account.userId}` } : {}),
         title: pick.title, message: pick.message, design: design(pick.template, pick.paper), fromName: "Santa",
         toName: s.player?.name ?? "Friend", direction: "in", source: "welcome", ornament: t?.ornament ?? "orn-bauble",
         wrap: { ...DEFAULT_WRAP, tag: "Found behind the cookies", seal: "gold" },
       });
-      return { ...s, welcomeSeen: true, welcomeClaimed: true, counter: s.counter + 1, gifts: [gift, ...s.gifts], notices: [notice("gift", "Psst... Santa’s forgotten present is waiting under your tree."), ...s.notices] };
+      return { ...s, welcomeSeen: true, welcomeClaimed: true, counter: s.counter + 1, gifts: [gift, ...s.gifts], notices: [{ ...notice("gift", WELCOME_NOTICE), ...(account ? { id: `santa-welcome-notice-${account.userId}` } : {}) }, ...s.notices] };
     });
   },
   openGift(id: string) {
     if (remoteIds.has(id) && remoteHandler) return remoteHandler({ giftId: id, action: "open" });
-    set((s) => ({ ...s, justHung: id, gifts: s.gifts.map((g) => (g.id === id && !g.openedAt ? { ...g, openedAt: now(), pos: freeSlot(s.gifts) } : g)) }));
+    set((s) => ({ ...s, justHung: id, notices: s.gifts.some((g) => g.id === id && g.source === "welcome") ? s.notices.map((n) => n.id === `santa-welcome-notice-${account?.userId}` ? { ...n, read: true } : n) : s.notices, gifts: s.gifts.map((g) => (g.id === id && !g.openedAt ? { ...g, openedAt: now(), pos: freeSlot(s.gifts) } : g)) }));
     return undefined;
   },
   clearHung() {
