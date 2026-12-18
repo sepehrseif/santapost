@@ -4,6 +4,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useSession } from "@/lib/session";
 import { RealGiftDesk } from "@/components/RealGiftDesk";
+import { GiftPaths } from "@/components/GiftPaths";
+import { MENU_COPY } from "@/content/navigation";
 import { Art } from "@/components/Art";
 import { DeliveryFlight } from "@/components/DeliveryFlight";
 import { GiftBox } from "@/components/GiftBox";
@@ -33,11 +35,7 @@ import { seo } from "@/lib/seo";
 import { useCalm } from "@/lib/use-ready";
 
 export const Route = createFileRoute("/workshop")({
-  head: () =>
-    seo(
-      "Santa’s Stationery Workshop",
-      "Sit at the stationery desk: write a message, design a postcard, wrap it and send a little magic.",
-    ),
+  head: () => seo(MENU_COPY.send, MENU_COPY.sendLead),
   component: WorkshopPage,
 });
 
@@ -48,9 +46,16 @@ function WorkshopPage() {
       {user ? (
         <RealGiftDesk />
       ) : (
-        <NeedsPlayer>
-          <Workshop />
-        </NeedsPlayer>
+        <>
+          <section className="mx-auto mb-8 max-w-4xl">
+            <h1 className="text-primary text-4xl font-black sm:text-5xl">{MENU_COPY.send}</h1>
+            <p className="mt-3">{MENU_COPY.sendLead}</p>
+            <GiftPaths signedIn={false} />
+          </section>
+          <NeedsPlayer>
+            <Workshop />
+          </NeedsPlayer>
+        </>
       )}
     </Shell>
   );
@@ -99,7 +104,7 @@ function Workshop() {
         ) : (
           <Art name={calm ? "postbird" : "st-postmark"} className="mx-auto w-40" />
         )}
-        <h1 className="mt-4 text-4xl font-black sm:text-5xl">Off it goes!</h1>
+        <h2 className="mt-4 text-4xl font-black sm:text-5xl">Off it goes!</h2>
         <p className="mt-3">
           Your gift for <strong>{sent.toName}</strong> is in the Post Bird’s beak.
         </p>
@@ -125,7 +130,7 @@ function Workshop() {
   if (!to) {
     return (
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-4xl font-black sm:text-5xl">Santa’s Stationery Workshop</h1>
+        <h2 className="text-4xl font-black sm:text-5xl">Santa’s Stationery Workshop</h2>
         <Says who="reindeer" className="mt-4">
           <p>
             You do not have a recipient yet. Pick a practice recipient to try the desk. They are
@@ -199,7 +204,7 @@ function Workshop() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="type-label text-orange">Santa’s Stationery Workshop</p>
-          <h1 className="text-3xl leading-none font-black sm:text-5xl">A gift for {to.name}</h1>
+          <h2 className="text-3xl leading-none font-black sm:text-5xl">A gift for {to.name}</h2>
         </div>
         <div className="flex items-center gap-2">
           <Art name={to.avatar} className="w-12" />
