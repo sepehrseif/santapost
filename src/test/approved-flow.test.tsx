@@ -38,7 +38,7 @@ it("never sends a wrapped card without explicit approval and blocks repeat sends
   expect(send).toHaveBeenCalledTimes(1);
   expect(button).toBeDisabled();
   await act(async () => done({ toName: "A mystery Santa" } as Gift));
-  expect(screen.getByRole("heading", { name: /delivered to their account/ })).toBeVisible();
+  expect(screen.getByRole("heading", { name: /ready to unwrap/ })).toBeVisible();
 });
 it("keeps choices and the card when a send fails", async () => {
   render(

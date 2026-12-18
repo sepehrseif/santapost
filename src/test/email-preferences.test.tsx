@@ -31,12 +31,12 @@ it("offers the email option and saves consent without claiming an unconfigured s
     </QueryClientProvider>,
   );
   const toggle = await screen.findByRole("switch", { name: /Email me when a gift arrives/ });
-  await screen.findByText(/no configured email sender yet/);
+  await screen.findByText(/email post is not open yet/);
   expect(toggle).not.toBeDisabled();
   expect(toggle).not.toBeChecked();
   fireEvent.click(toggle);
-  await screen.findByText("Email notification preference saved.");
+  await screen.findByText("Your email choice is saved.");
   expect(toggle).toBeChecked();
   expect(api.set).toHaveBeenCalledWith({ data: { enabled: true } });
-  expect(screen.queryByText(/emails are configured/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Email post is open/)).not.toBeInTheDocument();
 });
