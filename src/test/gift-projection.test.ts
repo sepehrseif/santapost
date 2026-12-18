@@ -21,3 +21,13 @@ it("replaces tampered browser gift data and assigns an ornament position", () =>
   expect(state.gifts).toHaveLength(1); expect(state.gifts[0]?.message).toBe(DEFAULT_WRAP.message);
   expect(state.gifts[0]?.reactions).toEqual([]); expect(state.gifts[0]?.pos).not.toBeNull();
 });
+it("keeps the sender's painted picture and ornament on both sides of delivery, including old parcels", () => {
+  const payload = { ...DEFAULT_WRAP, illustration: "penguin-post", ornament: "orn-book", title: "A winter hello" };
+  const sender = projectGift({ ...row, payload }, "giver");
+  const receiver = projectGift({ ...row, payload, opened_at: row.created_at }, "receiver");
+  expect(sender.design.template).toBe("penguin-post");
+  expect(receiver.design).toEqual(sender.design);
+  expect(receiver.parcel?.illustration).toBe("penguin-post");
+  expect(receiver.ornament).toBe("orn-book");
+  expect(projectGift(row, "receiver").design.template).toBe("tree");
+});

@@ -389,3 +389,28 @@ html.calm *, html.calm *::before, html.calm *::after {
 .game-notice-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .game-notice [data-icon] { width: 3rem; height: 3rem; flex-shrink: 0; margin: 0; }
 .game-notice [data-close-button] { left: auto; right: 0.5rem; transform: none; }
+
+/* A single screen-sized layer stays behind cards and never captures a tap. */
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+}
+.winter-snow span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0 2px 1px var(--frost);
+  opacity: 0.75;
+  animation: winter-snowfall linear infinite;
+}
+@keyframes winter-snowfall {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--snow-drift), calc(100dvh + 24px), 0); }
+}
+html.calm .winter-snow { display: none; }
+@media (prefers-reduced-motion: reduce) { .winter-snow { display: none; } }

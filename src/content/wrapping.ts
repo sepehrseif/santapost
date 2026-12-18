@@ -1,7 +1,10 @@
+import { TEMPLATES } from "@/content/christmas";
 /** Gift wrapping preview: every card, paper, ribbon, bow, tag, seal and sprig option, plus copy (design preview). */
 
 export type WrapLook = {
   title?: string | undefined;
+  /** Painted postcard scene; missing on older saved parcels. */
+  illustration?: string | undefined;
   /** Optional for parcels saved before letter-and-ornament gifting. */
   ornament?: string | undefined;
   postage?: string | undefined;
@@ -114,3 +117,40 @@ export const WRAPPING_COPY = {
   next: "Next",
   back: "Back",
 };
+
+/** Real gifts start with the actual ornament, before their letter and wrapping. */
+export const GIFT_WRAP_STEPS = [
+  { id: "gift", label: "1 · Choose a gift" },
+  { id: "card", label: "2 · Letter & card" },
+  { id: "paper", label: "3 · Paper" },
+  { id: "ribbon", label: "4 · Ribbon & bow" },
+  { id: "tag", label: "5 · Tag & seal" },
+] as const;
+export const GIFT_PREVIEW_COPY = {
+  giftTitle: "A little gift for their tree",
+  giftLead:
+    "Choose an ornament they can hang on their Christmas tree. Your personal letter goes inside the same present.",
+  selected: "Inside your present",
+  seePreview: "See my present",
+  includes: "A tree ornament and your personal letter",
+  change: "Change the ornament",
+  illustration: "Choose your postcard picture",
+  illustrationLead:
+    "The same painted Christmas cards you know from the Workshop, plus new little stories.",
+  cardPreview: "Your postcard",
+  previewTitle: "A little Christmas wish",
+  previewFrom: "A secret Santa",
+  previewTo: "Someone lovely",
+  format: "Card style",
+};
+
+export const POSTCARD_PICTURES = TEMPLATES;
+
+/** Old parcels keep their format, but now receive a full painted scene too. */
+export function postcardPicture(look: Pick<WrapLook, "card" | "illustration">) {
+  const fallback = look.card === "airmail" ? "postal" : look.card === "postcard" ? "house" : "tree";
+  return (
+    POSTCARD_PICTURES.find((picture) => picture.id === (look.illustration ?? fallback)) ??
+    POSTCARD_PICTURES[0]!
+  );
+}

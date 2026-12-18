@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   BOW_STYLES,
   CARD_STYLES,
+  POSTCARD_PICTURES,
   PAPER_STYLES,
   RIBBON_STYLES,
   SEAL_STYLES,
@@ -19,6 +20,7 @@ const pick = (list: { id: string }[]) =>
     .max(40)
     .refine((id) => list.some((x) => x.id === id));
 export const parcelSchema = z.strictObject({
+  illustration: pick(POSTCARD_PICTURES).optional(),
   title: z.string().max(80).transform(cleanText).pipe(z.string().max(40)).optional(),
   ornament: ornamentId.optional(),
   postage: pick([...POSTAGE, ...MARKET_STAMPS]).optional(),

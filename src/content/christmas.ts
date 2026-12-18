@@ -208,6 +208,9 @@ export const TEMPLATES = [
     ornament: "orn-bird",
     unlock: "helper",
   },
+  { id: "fox-library", label: "The Fox’s Christmas Book Club", art: "card-fox-library", ornament: "orn-book", unlock: null },
+  { id: "penguin-post", label: "Penguin Post", art: "card-penguin-post", ornament: "orn-bird", unlock: null },
+  { id: "cookie-bakery", label: "The Cookie & Cocoa Club", art: "card-cookie-bakery", ornament: "orn-gingerbread", unlock: null },
 ];
 
 export const PAPERS = [
