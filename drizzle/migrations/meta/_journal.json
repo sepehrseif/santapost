@@ -22,6 +22,13 @@
       "when": 1797301997695,
       "tag": "0002_account_gifts_exchange_contract",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797595491945,
+      "tag": "0003_postage_gift_chat_email_contract",
+      "breakpoints": true
     }
   ]
 }

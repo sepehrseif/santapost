@@ -386,6 +386,188 @@ export type Database = {
           },
         ]
       }
+      gift_email_outbox: {
+        Row: {
+          attempted_at: string | null
+          attempts: number
+          gift_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string | null
+          attempts?: number
+          gift_id: string
+          status?: string
+        }
+        Update: {
+          attempted_at?: string | null
+          attempts?: number
+          gift_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_email_outbox_gift_id_fkey"
+            columns: ["gift_id"]
+            isOneToOne: true
+            referencedRelation: "account_gifts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gift_friendships: {
+        Row: {
+          a: string
+          b: string
+          blocked_a: boolean
+          blocked_b: boolean
+          created_at: string
+          gift_id: string
+          id: string
+          read_a: string | null
+          read_b: string | null
+          requester: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          a: string
+          b: string
+          blocked_a?: boolean
+          blocked_b?: boolean
+          created_at?: string
+          gift_id: string
+          id?: string
+          read_a?: string | null
+          read_b?: string | null
+          requester: string
+          status?: string
+        }
+        Update: {
+          a?: string
+          b?: string
+          blocked_a?: boolean
+          blocked_b?: boolean
+          created_at?: string
+          gift_id?: string
+          id?: string
+          read_a?: string | null
+          read_b?: string | null
+          requester?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_friendships_a_fkey"
+            columns: ["a"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_friendships_b_fkey"
+            columns: ["b"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_friendships_gift_id_fkey"
+            columns: ["gift_id"]
+            isOneToOne: false
+            referencedRelation: "account_gifts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_friendships_requester_fkey"
+            columns: ["requester"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gift_messages: {
+        Row: {
+          body: string
+          created_at: string
+          friendship_id: string
+          id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          friendship_id: string
+          id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          friendship_id?: string
+          id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_messages_friendship_id_fkey"
+            columns: ["friendship_id"]
+            isOneToOne: false
+            referencedRelation: "gift_friendships"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gift_reports: {
+        Row: {
+          created_at: string
+          friendship_id: string
+          id: string
+          reason: string
+          reporter: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          friendship_id: string
+          id?: string
+          reason: string
+          reporter: string
+        }
+        Update: {
+          created_at?: string
+          friendship_id?: string
+          id?: string
+          reason?: string
+          reporter?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gift_reports_friendship_id_fkey"
+            columns: ["friendship_id"]
+            isOneToOne: false
+            referencedRelation: "gift_friendships"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gift_reports_reporter_fkey"
+            columns: ["reporter"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invitations: {
         Row: {
           accepted_by: string | null
@@ -466,6 +648,36 @@ export type Database = {
           },
         ]
       }
+      market_purchases: {
+        Row: {
+          cost: number
+          created_at: string
+          item_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cost: number
+          created_at?: string
+          item_id: string
+          user_id: string
+        }
+        Update: {
+          cost?: number
+          created_at?: string
+          item_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_purchases_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string
@@ -531,6 +743,33 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "player_tastes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      player_wallets: {
+        Row: {
+          coins: number
+          granted_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          coins?: number
+          granted_at?: string
+          user_id: string
+        }
+        Update: {
+          coins?: number
+          granted_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "player_wallets_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: true
             referencedRelation: "profiles"
@@ -666,7 +905,26 @@ export type Database = {
         Args: { p_actor: string; p_assignment: string }
         Returns: boolean
       }
+      claim_gift_email: {
+        Args: { p_actor: string; p_gift: string }
+        Returns: boolean
+      }
       gen_join_code: { Args: Record<PropertyKey, never>; Returns: string }
+      gift_chat_action: {
+        Args: {
+          p_action: string
+          p_actor: string
+          p_body?: string
+          p_gift?: string
+          p_message?: string
+          p_thread?: string
+        }
+        Returns: string
+      }
+      purchase_postage: {
+        Args: { p_actor: string; p_item?: string }
+        Returns: number
+      }
       send_account_gift: {
         Args: {
           p_actor: string
