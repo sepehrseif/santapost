@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Shell } from "@/components/Shell";
 import { Art } from "@/components/Art";
+import { GiftPaths } from "@/components/GiftPaths";
 import { FestiveInk } from "@/components/design/FestiveInk";
 import { JOURNEY as C } from "@/content/journey";
 import { useGame } from "@/game/store";
@@ -27,21 +28,7 @@ export function StartHere() {
             </li>
           ))}
         </ol>
-        <div className="mt-7 grid gap-6 sm:grid-cols-2">
-          {[
-            { to: "/surprises", title: C.worldwide, text: C.worldwideLead, art: "obj-globe" },
-            { to: "/clubs", title: C.friends, text: C.friendsLead, art: "house" },
-          ].map((p) => (
-            <Link key={p.to} to={p.to} className="paper-sheet group p-6">
-              <Art
-                name={p.art}
-                className="mb-4 h-24 w-24 object-contain transition-transform group-hover:-rotate-6"
-              />
-              <h2 className="text-primary text-2xl font-black">{p.title}</h2>
-              <p className="mt-3">{p.text}</p>
-            </Link>
-          ))}
-        </div>
+        <GiftPaths signedIn />
         {waiting.length ? (
           <section className="scallop mt-7 p-5">
             <h2 className="text-2xl font-black">
