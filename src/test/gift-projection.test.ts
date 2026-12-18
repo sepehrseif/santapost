@@ -31,3 +31,14 @@ it("keeps the sender's painted picture and ornament on both sides of delivery, i
   expect(receiver.ornament).toBe("orn-book");
   expect(projectGift(row, "receiver").design.template).toBe("tree");
 });
+
+it("preserves postcard backgrounds through delivery and a complete account snapshot", async () => {
+  const payload = { ...DEFAULT_WRAP, illustration: "fox-library", cardBackground: "rose", cardPattern: "bows", cardBorder: "double" };
+  const received = projectGift({ ...row, payload, opened_at: row.created_at }, "receiver");
+  expect(received.design.paper).toBe("rose");
+  expect(received.design.border).toBe("double");
+  expect(received.parcel?.cardPattern).toBe("bows");
+  const { readCollection } = await import("@/lib/collection-rules");
+  const saved = readCollection({ ...initialState, parcelDrafts: { [row.assignment_id]: payload } });
+  expect(saved?.parcelDrafts?.[row.assignment_id]).toMatchObject(payload);
+});

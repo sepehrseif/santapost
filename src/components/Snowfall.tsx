@@ -1,11 +1,11 @@
 /** One light, non-interactive snowfall layer for the whole Christmas screen. */
 import type { CSSProperties } from "react";
 import { useCalm } from "@/lib/use-ready";
-const FLAKES = Array.from({ length: 28 }, (_, i) => ({
+const FLAKES = Array.from({ length: 64 }, (_, i) => ({
   left: `${(i * 37 + 3) % 100}%`,
-  size: `${3 + (i % 4)}px`,
-  duration: `${15 + (i % 7) * 2}s`,
-  delay: `${-((i * 7) % 29)}s`,
+  size: `${i % 3 === 0 ? 8 + (i % 5) : 4 + (i % 4)}px`,
+  duration: `${i % 3 === 0 ? 11 + (i % 5) : 18 + (i % 9) * 2}s`,
+  delay: `${-((i * 7) % 37)}s`,
   drift: `${(i % 2 ? 1 : -1) * (18 + (i % 5) * 9)}px`,
 }));
 export function Snowfall() {

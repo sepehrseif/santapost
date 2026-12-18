@@ -39,11 +39,11 @@ export function projectGift(row: AccountGiftRow, actor: string): Gift {
     message: parcel.message,
     design: {
       template: postcardPicture(parcel).id,
-      paper: "frost",
+      paper: parcel.cardBackground ?? "frost",
       font: "hand",
       stamp: parcel.postage ?? "st-collector",
       stickers: [],
-      border: parcel.card === "airmail" ? "airmail" : "none",
+      border: parcel.cardBorder ?? (parcel.card === "airmail" ? "airmail" : "none"),
     },
     wrap: { paper: "stripes", ribbon: "red", tag: "For you", seal: "red", sticker: null },
     parcel,
