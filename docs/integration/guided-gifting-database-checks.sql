@@ -13,8 +13,8 @@ declare a uuid:='18000000-0001-4000-8000-000000000001'; b uuid:='18000000-0002-4
 parcel jsonb:='{"card":"airmail","message":"A letter for a book lover.","ornament":"orn-book","postage":"st-mystery","paper":"pastel","ribbon":"twine","bow":"classic","tag":"star","seal":"blue","sprig":"holly"}';
 begin
  if public.purchase_postage(a)<>100 or public.purchase_postage(a)<>100 then raise exception 'FAIL duplicate starter grant'; end if;
- if public.purchase_postage(a,'st-mystery')<>60 or public.purchase_postage(a,'st-mystery')<>60 then raise exception 'FAIL duplicate purchase charged twice'; end if;
- if public.purchase_postage(a,'st-postmark')<>20 then raise exception 'FAIL incorrect balance'; end if;
+ if public.purchase_postage(a,'st-mystery')<>85 or public.purchase_postage(a,'st-mystery')<>85 then raise exception 'FAIL duplicate purchase charged twice'; end if;
+ if public.purchase_postage(a,'st-postmark')<>75 then raise exception 'FAIL incorrect balance'; end if;
  caught:=false; begin perform public.purchase_postage(a,'forged'); exception when others then caught:=true; end;
  if not caught then raise exception 'FAIL unknown paid item'; end if;
  -- A purchase can never alter somebody else's balance or accept a caller price.

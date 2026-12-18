@@ -6,6 +6,7 @@ import { PAPERS, TEMPLATES } from "@/content/christmas";
 import type { Gift } from "@/game/types";
 import { play } from "@/lib/sound";
 import { Art } from "./Art";
+import { PostageArt } from "./PostageArt";
 
 export type CardLike = Pick<Gift, "title" | "message" | "design" | "fromName" | "toName" | "createdAt" | "number" | "simulated" | "source" | "parcel">;
 
@@ -54,7 +55,7 @@ export function PostcardBack({ card }: { card: CardLike }) {
         </div>
         <div className="border-ink/40 relative flex min-w-0 flex-col border-l pl-[3cqw]">
           <div className="relative ml-auto w-[46%]">
-            <Art name={card.design.stamp} className="w-full rotate-3" />
+            <PostageArt name={card.design.stamp} className="w-full rotate-3" />
             <Art name="st-postmark" className="absolute -left-[42%] top-[30%] w-[100%] max-w-none -rotate-12 opacity-80 mix-blend-multiply" />
           </div>
           <div className="mt-auto space-y-[2.200cqw]">

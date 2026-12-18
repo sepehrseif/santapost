@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SignInNeeded } from "@/components/Account";
 import { Shell } from "@/components/Shell";
 import { Art } from "@/components/Art";
+import { PostageArt } from "@/components/PostageArt";
 import { POSTAGE } from "@/content/christmas";
 import { MARKET_COPY as C, MARKET_STAMPS } from "@/content/market";
 import { useSession } from "@/lib/session";
@@ -89,14 +90,20 @@ function Shop() {
         ))}
       </ul>
       <h2 className="mt-9 text-3xl font-black">{C.shop}</h2>
-      <ul className="mt-4 grid gap-5 sm:grid-cols-2">
+      <p className="mt-3">{C.shopLead}</p>
+      <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {MARKET_STAMPS.map((s) => (
           <li key={s.id} className="paper-sheet p-5">
-            <Art name={s.id} className="mx-auto h-28 w-28 object-contain" />
+            <PostageArt name={s.id} className="mx-auto w-36 object-contain" />
             <h3 className="font-display mt-3 text-2xl font-bold">{s.label}</h3>
             <p className="mt-2 text-sm">{s.description}</p>
             {pocket?.owned.includes(s.id) ? (
-              <p className="type-label mt-4">{C.owned}</p>
+              <div className="mt-4">
+                <p className="type-label">{C.owned}</p>
+                <Link to="/workshop" className="link-ink mt-2 inline-block">
+                  {C.ownedUse}
+                </Link>
+              </div>
             ) : (
               <button
                 className="btn btn-paper mt-4"

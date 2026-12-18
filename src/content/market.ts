@@ -1,17 +1,89 @@
-/** Launch defaults: virtual coins only, reusable postage, no cash checkout. */
+/** Fixed mixed prices: refreshing never changes a stamp's price. Virtual coins only. */
 export const STARTER_COINS = 100;
 export const MARKET_STAMPS = [
   {
     id: "st-postmark",
     label: "North Pole Postmark",
     description: "A special North Pole mark for your Christmas letters.",
-    price: 40,
+    price: 10,
   },
   {
     id: "st-mystery",
     label: "Woodland Mystery",
     description: "A little woodland magic for your letters.",
-    price: 40,
+    price: 15,
+  },
+  {
+    id: "sv-robin",
+    label: "The Early Robin",
+    description: "A little red robin with a snowy hello.",
+    price: 10,
+  },
+  {
+    id: "sv-postbox",
+    label: "Snowy Post Box",
+    description: "A bright red post box full of Christmas wishes.",
+    price: 15,
+  },
+  {
+    id: "sv-sleigh",
+    label: "Santa’s Sleigh",
+    description: "A sleigh piled high with little surprises.",
+    price: 15,
+  },
+  {
+    id: "sv-reindeer",
+    label: "Jingling Reindeer",
+    description: "A cheerful helper on the snowy post round.",
+    price: 10,
+  },
+  {
+    id: "sv-cocoa",
+    label: "Cocoa Break",
+    description: "A warm little cup for a cosy Christmas letter.",
+    price: 10,
+  },
+  {
+    id: "sv-mittens",
+    label: "Cosy Mittens",
+    description: "A pair of woolly mittens to warm a winter hello.",
+    price: 15,
+  },
+  {
+    id: "sv-fox",
+    label: "Woodland Fox",
+    description: "A little fox with somewhere lovely to be.",
+    price: 15,
+  },
+  {
+    id: "sv-gingerbread",
+    label: "Gingerbread House",
+    description: "A tiny sweet house with a snowy roof.",
+    price: 10,
+  },
+  {
+    id: "sv-letterbird",
+    label: "A Robin’s Letter",
+    description: "A scarf-wearing robin brings a letter just for you.",
+    price: 15,
+  },
+  {
+    id: "sv-snowglobe",
+    label: "Snow Globe Wishes",
+    description: "A little snowy cottage tucked inside a glass globe.",
+    price: 10,
+  },
+  {
+    id: "sv-cookie-star",
+    label: "Christmas Cookie",
+    description: "A gingerbread star tied with a little red bow.",
+    price: 10,
+  },
+  {
+    id: "sv-candle-wish",
+    label: "A Candlelit Wish",
+    description: "One tiny candle to brighten a winter night.",
+    price: 15,
   },
 ];
 export const MARKET_COPY = {
@@ -37,5 +109,9 @@ export const MARKET_COPY = {
   retry: "Try again",
   collection: "My stamp book",
   collectionLead:
-    "Your stamp book holds stamps you earn by sharing gifts. The stamps below are for decorating your letters.",
+    "These free stamps are always yours to use. Shop stamps decorate your letters too; buying one does not unlock a stamp-book reward.",
+  office: "Christmas Post",
+  shopLead:
+    "Every stamp is 10 or 15 chocolate coins. Get it once, then use it on as many gift letters as you like.",
+  ownedUse: "Use this stamp",
 };
