@@ -29,6 +29,13 @@
       "when": 1797595491945,
       "tag": "0003_postage_gift_chat_email_contract",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797599992825,
+      "tag": "0004_expand_stamp_shop_prices",
+      "breakpoints": true
     }
   ]
 }
