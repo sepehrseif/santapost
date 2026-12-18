@@ -40,18 +40,27 @@ function PreferenceSync() {
     loadedFor.current = null;
     if (!userId) return;
     let cancelled = false;
-    void supabase.from("user_preferences").select("music_enabled, sound_effects_enabled, music_volume, effects_volume").eq("user_id", userId).maybeSingle().then(({ data }) => {
-      if (cancelled || !data) return;
-      const untouched = data.music_enabled && data.sound_effects_enabled && Number(data.music_volume) === 0.4 && Number(data.effects_volume) === 0.7;
-      // A brand-new account keeps what the guest already chose on this device.
-      if (!untouched) {
-        actions.setSetting("music", data.music_enabled);
-        actions.setSetting("sfx", data.sound_effects_enabled);
-        actions.setSetting("musicVolume", Number(data.music_volume));
-        actions.setSetting("sfxVolume", Number(data.effects_volume));
-      }
-      loadedFor.current = userId;
-    });
+    void supabase
+      .from("user_preferences")
+      .select("music_enabled, sound_effects_enabled, music_volume, effects_volume")
+      .eq("user_id", userId)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (cancelled || !data) return;
+        const untouched =
+          data.music_enabled &&
+          data.sound_effects_enabled &&
+          Number(data.music_volume) === 0.4 &&
+          Number(data.effects_volume) === 0.7;
+        // A brand-new account keeps what the guest already chose on this device.
+        if (!untouched) {
+          actions.setSetting("music", data.music_enabled);
+          actions.setSetting("sfx", data.sound_effects_enabled);
+          actions.setSetting("musicVolume", Number(data.music_volume));
+          actions.setSetting("sfxVolume", Number(data.effects_volume));
+        }
+        loadedFor.current = userId;
+      });
     return () => {
       cancelled = true;
     };
@@ -60,7 +69,16 @@ function PreferenceSync() {
     if (!userId) return;
     const t = window.setTimeout(() => {
       if (loadedFor.current !== userId) return;
-      void supabase.from("user_preferences").update({ music_enabled: music, sound_effects_enabled: sfx, music_volume: musicVolume, effects_volume: sfxVolume }).eq("user_id", userId).then(() => undefined);
+      void supabase
+        .from("user_preferences")
+        .update({
+          music_enabled: music,
+          sound_effects_enabled: sfx,
+          music_volume: musicVolume,
+          effects_volume: sfxVolume,
+        })
+        .eq("user_id", userId)
+        .then(() => undefined);
     }, 1200);
     return () => window.clearTimeout(t);
   }, [userId, music, sfx, musicVolume, sfxVolume]);
@@ -71,10 +89,23 @@ function PreferenceSync() {
 export function AccountLink() {
   const { ready, user } = useSession();
   const profile = useQuery({ ...profileQuery(user?.id ?? ""), enabled: !!user });
-  if (!ready || !user) return <Link to="/auth" className="link-ink text-sm whitespace-nowrap">Sign In</Link>;
+  if (!ready || !user)
+    return (
+      <Link to="/auth" className="link-ink text-sm whitespace-nowrap">
+        Sign In
+      </Link>
+    );
   return (
-    <Link to="/passport" className="group flex items-center gap-1.5 text-sm" aria-label="My Christmas Passport">
-      <PlayerPortrait look={avatarFromProfile(profile.data)} fallback={profile.data?.avatar_id ?? "av-fox"} className="sketch bg-paper h-9 w-9 object-contain p-0.5 transition-transform group-hover:-rotate-6" />
+    <Link
+      to="/passport"
+      className="group flex items-center gap-1.5 text-sm"
+      aria-label="My Christmas Passport"
+    >
+      <PlayerPortrait
+        look={avatarFromProfile(profile.data)}
+        fallback={profile.data?.avatar_id ?? "av-fox"}
+        className="sketch bg-paper h-9 w-9 object-contain p-0.5 transition-transform group-hover:-rotate-6"
+      />
       <span className="link-ink hidden sm:inline">Passport</span>
     </Link>
   );
@@ -92,17 +123,31 @@ export function useSignOut() {
 }
 
 /** Shown in place of a page that needs a real account. Guests keep everything they have on this device. */
-export function SignInNeeded({ title, children, redirect }: { title: string; children: ReactNode; redirect: string }) {
+export function SignInNeeded({
+  title,
+  children,
+  redirect,
+}: {
+  title: string;
+  children: ReactNode;
+  redirect: string;
+}) {
   return (
     <div className="scallop mx-auto max-w-xl p-6 text-center sm:p-8">
       <Art name="postbird" className="anim-drift mx-auto w-24" />
       <h2 className="mt-3 text-3xl leading-tight font-black">{title}</h2>
       <div className="mt-2">{children}</div>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
-        <Link to="/auth" search={{ redirect, mode: "signup" }} className="btn btn-red">Create my account</Link>
-        <Link to="/auth" search={{ redirect }} className="btn btn-paper">Sign in</Link>
+        <Link to="/auth" search={{ redirect, mode: "signup" }} className="btn btn-red">
+          Create my account
+        </Link>
+        <Link to="/auth" search={{ redirect }} className="btn btn-paper">
+          Sign in
+        </Link>
       </div>
-      <p className="type-label text-muted-foreground mt-4">The demo stays free to play without an account</p>
+      <p className="type-label text-muted-foreground mt-4">
+        The demo stays free to play without an account
+      </p>
     </div>
   );
 }
@@ -115,18 +160,34 @@ export function AccountSection() {
       <h2 className="text-2xl font-black">Your account</h2>
       {ready && user ? (
         <>
-          <p className="mt-2">Signed in as <strong>{user.email}</strong>. Your passport, clubs and invitations follow you to any device. Your tree, postcards and stamps still live in this browser for now.</p>
+          <p className="mt-2">
+            Signed in as <strong>{user.email}</strong>. Your passport, clubs and invitations follow
+            you to any device. Your signed-in tree, gifts and stamps are saved to your account.
+            Guest practice stays separate on this device.
+          </p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <Link to="/passport" className="btn btn-paper btn-sm">My Christmas Passport</Link>
-            <button type="button" className="btn btn-paper btn-sm" onClick={() => void signOut()}>Sign out</button>
+            <Link to="/passport" className="btn btn-paper btn-sm">
+              My Christmas Passport
+            </Link>
+            <button type="button" className="btn btn-paper btn-sm" onClick={() => void signOut()}>
+              Sign out
+            </button>
           </div>
         </>
       ) : (
         <>
-          <p className="mt-2">You do not need an account to play. An account lets you start a real club with friends, accept an invitation and keep your passport on every device. Nothing saved in this browser is removed when you sign in.</p>
+          <p className="mt-2">
+            You do not need an account to play. An account lets you start a real club with friends,
+            accept an invitation and keep your passport on every device. Nothing saved in this
+            browser is removed when you sign in.
+          </p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <Link to="/auth" search={{ mode: "signup" }} className="btn btn-red btn-sm">Create my account</Link>
-            <Link to="/auth" className="btn btn-paper btn-sm">Sign in</Link>
+            <Link to="/auth" search={{ mode: "signup" }} className="btn btn-red btn-sm">
+              Create my account
+            </Link>
+            <Link to="/auth" className="btn btn-paper btn-sm">
+              Sign in
+            </Link>
           </div>
         </>
       )}

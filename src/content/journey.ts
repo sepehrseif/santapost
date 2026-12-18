@@ -1,0 +1,141 @@
+/** Literal guidance around the approved Christmas illustrations. */
+export const JOURNEY = {
+  filterInterest: "Find people by a shared gift interest",
+  allInterests: "All approved interests",
+  noInterestMatch:
+    "No available recipient shares this interest right now. Try all interests or come back later.",
+  title: "A little Christmas magic starts here",
+  lead: "Choose who to surprise. Make a letter and a tree ornament, wrap them, then send them to a real person.",
+  worldwide: "Send a worldwide surprise",
+  worldwideLead:
+    "Choose someone new from the real players taking part. Read their approved interests before creating their gift.",
+  friends: "Exchange gifts with friends",
+  friendsLead:
+    "Create a private club or join with its code. The organizer draws names, and each person gets a recipient.",
+  pending: "Gifts waiting for you",
+  open: "Open my presents",
+  drafts: "Gifts to finish",
+  draft: "Continue gift for",
+  recipient: "Find a recipient",
+  steps: ["Choose a person", "Create a letter + ornament", "Wrap, review and send"],
+  guide: "Your Christmas corners",
+  corners: [
+    {
+      to: "/tree",
+      title: "My Tree",
+      text: "Unwrap incoming gifts and hang their ornaments.",
+      art: "tree",
+    },
+    {
+      to: "/mailbox",
+      title: "Mailbox",
+      text: "Find received gifts, invitations and updates.",
+      art: "obj-mailbox",
+    },
+    {
+      to: "/workshop",
+      title: "Create a gift",
+      text: "Continue a reserved recipient’s gift. Nothing sends until you approve it.",
+      art: "obj-desk",
+    },
+    {
+      to: "/scrapbook",
+      title: "Scrapbook",
+      text: "Revisit opened letters, sent gifts and thank-you notes.",
+      art: "obj-scrapbook",
+    },
+    {
+      to: "/collection",
+      title: "My stamps",
+      text: "Collect achievement stamps. Your free postage is separate from these rewards.",
+      art: "st-first-gift",
+    },
+  ],
+  practice: "Practice with sample people",
+  practiceLead:
+    "Practice stays separate from real deliveries. No other person receives a practice gift.",
+  saveName: "Create a gift",
+  deskLead:
+    "Choose a pending recipient below to continue. Drafts are saved to your account; choosing a person does not send anything.",
+  noDraft:
+    "No gift in progress yet. Choose a worldwide recipient or join a friends’ club to get started.",
+  loading: "Finding your gifts…",
+  error: "Your pending gifts could not be loaded.",
+  retry: "Try again",
+  for: "A gift for",
+  interests: "Their approved interests",
+  noInterests:
+    "They have not shared interests yet. Make a warm Christmas surprise without guessing personal details.",
+  progress: "Choose recipient → Letter + ornament → Wrap and review → Send",
+  santaReason:
+    "Santa picked from the available people shown above. Their interests can guide your gift; you still decide whether to continue.",
+  yourPost: "Your mailbox",
+  postLead:
+    "Real gifts and club invitations arrive here. Opening this page does not mark your post as read.",
+  tabs: ["Received gifts", "Invitations", "Updates", "Sent gifts"],
+  filters: ["All", "Unread", "Read"],
+  empty: "Nothing in this view yet.",
+  markRead: "Mark as read",
+  read: "Read",
+  unread: "Unread",
+  from: "From",
+  to: "To",
+  mystery: "A mystery Santa",
+  received: "Received",
+  sent: "Sent",
+  openGift: "Unwrap on my tree",
+  viewGift: "Revisit in my scrapbook",
+  giftTitle: "A wrapped Christmas surprise",
+  awaiting: "Waiting for them to open",
+  opened: "Opened",
+  system: "North Pole updates",
+  invitation: "Club invitation",
+  visitClub: "Visit the club",
+  openInvite: "Open invitation",
+  giftUpdate: "View gift history",
+  accountOnly: "Your account post",
+  demoOnly: "Practice post · sample deliveries only",
+  stampTitle: "My stamp collection",
+  stampLead:
+    "These stamps celebrate real gift exchanges. Open a new stamp to add an earned design to your album. Postage on your letters is free.",
+  summaryTitle: "What other players may see",
+  summaryLead:
+    "Choose up to five broad interests to share. Your written answers and personal stories stay private. Review this summary before sealing your answers.",
+  summaryNone: "No public interests selected. Your answers can still stay private.",
+  summarySave: "Save private answers and approve these interests",
+  summarySaved: "Private answers saved. Only your approved interests are shared.",
+  letterTitle: "Title on your letter",
+  postage: "Free postage · choose a stamp",
+  ornament: "Choose their tree ornament",
+  ornamentLead:
+    "This ornament travels with your letter and appears on their tree when they open the gift. These choices are free.",
+  ideaLead:
+    "Tell the elves the feeling you want. They can suggest three letters, each paired with a real tree ornament. You choose and edit before sending.",
+  ideaMood: "What feeling should your gift have?",
+  moods: ["A cosy winter wish", "A playful little surprise", "A heartfelt Christmas note"],
+  ideaSelect: "Use this idea",
+  ideaReason: "Why it fits",
+  ideaOrnament: "Tree ornament",
+  noSend: "No gift has been sent yet.",
+  review: "Review your letter and ornament before wrapping.",
+};
+export const GIFT_ORNAMENTS = [
+  { id: "orn-book", label: "Winter storybook", tags: ["books", "quiet time"] },
+  {
+    id: "orn-coffee",
+    label: "Cup of Christmas comfort",
+    tags: ["cozy evenings", "heartfelt messages"],
+  },
+  { id: "orn-laptop", label: "Little game night", tags: ["gaming"] },
+  {
+    id: "orn-gingerbread",
+    label: "Gingerbread friend",
+    tags: ["cooking", "friends", "funny surprises"],
+  },
+  { id: "orn-cabin", label: "Woodland cabin", tags: ["exploring", "Christmas lights"] },
+  {
+    id: "orn-bird",
+    label: "Winter songbird",
+    tags: ["music", "creative surprises", "unusual surprises"],
+  },
+];
