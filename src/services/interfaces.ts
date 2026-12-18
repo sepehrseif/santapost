@@ -5,7 +5,17 @@
  * (database with row-level policies, server-side matching, server-side AI) can
  * replace each one without touching the screens.
  */
-import type { CardDesign, Club, Gift, GiftKind, Notice, Player, Recipient, Tone, Wrap } from "@/game/types";
+import type {
+  CardDesign,
+  Club,
+  Gift,
+  GiftKind,
+  Notice,
+  Player,
+  Recipient,
+  Tone,
+  Wrap,
+} from "@/game/types";
 import type { Assignments } from "@/game/matching";
 
 export interface AuthService {
@@ -66,6 +76,19 @@ export interface AchievementService {
 }
 /** AI provider boundary: swap the implementation (for example a server-side Gemini call) freely. */
 export interface GiftWriter {
-  suggest(input: { kind: GiftKind; tone: Tone; recipientName: string; hints: string[] }): Promise<{ title: string; message: string }[]>;
+  suggest(input: {
+    kind: GiftKind;
+    tone: Tone;
+    recipientName: string;
+    hints: string[];
+  }): Promise<{ title: string; message: string }[]>;
   restyle(message: string, style: "funnier" | "sweeter"): Promise<string>;
+}
+
+/** Structured concepts remain behind a server-only writer boundary. */
+export interface GiftConceptWriter {
+  concepts(input: {
+    hints: string[];
+    mood: import("@/lib/gift-concepts").GiftMood;
+  }): Promise<import("@/lib/gift-concepts").GiftConcept[]>;
 }

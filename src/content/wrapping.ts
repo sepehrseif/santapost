@@ -1,6 +1,10 @@
 /** Gift wrapping preview: every card, paper, ribbon, bow, tag, seal and sprig option, plus copy (design preview). */
 
 export type WrapLook = {
+  title?: string | undefined;
+  /** Optional for parcels saved before letter-and-ornament gifting. */
+  ornament?: string | undefined;
+  postage?: string | undefined;
   card: string;
   message: string;
   paper: string;
@@ -97,7 +101,13 @@ export const WRAPPING_COPY = {
   from: "From",
   fromName: "a secret Santa",
   wrap: "Wrap it up",
-  wrapping: ["Folding the paper…", "Tying the string…", "Making the bow…", "Hanging the tag…", "Pressing the seal…"],
+  wrapping: [
+    "Folding the paper…",
+    "Tying the string…",
+    "Making the bow…",
+    "Hanging the tag…",
+    "Pressing the seal…",
+  ],
   wrapped: "Wrapped and sealed. In this preview it goes nowhere.",
   again: "Unwrap and change it",
   bare: "An unwrapped box, waiting",

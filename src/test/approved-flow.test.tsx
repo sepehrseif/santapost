@@ -8,27 +8,47 @@ vi.mock("@/components/design/Parcel", () => ({ Parcel: () => <span>Approved parc
 vi.mock("@/components/avatar/Portrait", () => ({ Portrait: () => null }));
 vi.mock("@/lib/sound", () => ({ play: vi.fn() }));
 vi.mock("@/lib/use-ready", () => ({ useCalm: () => true }));
-vi.mock("@tanstack/react-router", () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span> }));
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
+}));
 import { WrappingTable } from "@/components/design/WrappingTable";
 import { Album } from "@/components/design/Album";
 import { Recipients } from "@/components/design/Recipients";
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 it("never sends a wrapped card without explicit approval and blocks repeat sends", async () => {
   let done!: (gift: Gift) => void;
-  const send = vi.fn(() => new Promise<Gift>((resolve) => { done = resolve; }));
+  const send = vi.fn(
+    () =>
+      new Promise<Gift>((resolve) => {
+        done = resolve;
+      }),
+  );
   render(<WrappingTable initial={DEFAULT_WRAP} recipient="A mystery Santa" onSend={send} />);
   expect(screen.queryByRole("button", { name: "Send this real present" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
   const button = screen.getByRole("button", { name: "Send this real present" });
-  expect(button).toBeDisabled(); expect(send).not.toHaveBeenCalled();
+  expect(button).toBeDisabled();
+  expect(send).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("checkbox"));
-  fireEvent.click(button); fireEvent.click(button);
-  expect(send).toHaveBeenCalledTimes(1); expect(button).toBeDisabled();
+  fireEvent.click(button);
+  fireEvent.click(button);
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(button).toBeDisabled();
   await act(async () => done({ toName: "A mystery Santa" } as Gift));
   expect(screen.getByRole("heading", { name: /delivered to their account/ })).toBeVisible();
 });
 it("keeps choices and the card when a send fails", async () => {
-  render(<WrappingTable initial={DEFAULT_WRAP} onSend={async () => { throw new Error("Post Bird is resting"); }} />);
+  render(
+    <WrappingTable
+      initial={DEFAULT_WRAP}
+      onSend={async () => {
+        throw new Error("Post Bird is resting");
+      }}
+    />,
+  );
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
   fireEvent.click(screen.getByRole("checkbox"));
   fireEvent.click(screen.getByRole("button", { name: "Send this real present" }));
@@ -42,7 +62,7 @@ it("Santa chooses from the actual supplied letters and reserves only on continue
   render(<Recipients people={SAMPLE_MYSTERY_RECIPIENTS} onContinue={next} />);
   fireEvent.click(screen.getByRole("button", { name: "Let Santa choose" }));
   expect(next).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: "Start wrapping" }));
+  fireEvent.click(screen.getByRole("button", { name: "Create their gift" }));
   await act(async () => {});
   expect(next).toHaveBeenCalledWith(SAMPLE_MYSTERY_RECIPIENTS[2]!.id, "santa");
 });
@@ -50,10 +70,46 @@ it("Santa chooses from the actual supplied letters and reserves only on continue
 it("updates the real album when another device hinges an earned stamp", () => {
   const earned = { robin: "2026-12-15" };
   const { rerender } = render(<Album earned={earned} seen={[]} />);
-  expect(screen.queryByRole("button", { name: "The Early Robin · Collected" })).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "The Early Robin · Collected" }),
+  ).not.toBeInTheDocument();
   rerender(<Album earned={earned} seen={["robin"]} />);
   expect(screen.getByRole("button", { name: "The Early Robin · Collected" })).toBeVisible();
   expect(screen.getByRole("button", { name: "Open a new stamp" })).toBeDisabled();
   rerender(<Album earned={{}} seen={["robin"]} />);
-  expect(screen.queryByRole("button", { name: "The Early Robin · Collected" })).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "The Early Robin · Collected" }),
+  ).not.toBeInTheDocument();
+});
+it("pairs an AI letter with an actual ornament, keeps it editable, and requires fresh approval", async () => {
+  const idea = {
+    title: "A winter chapter",
+    message: "May your Christmas bring a good book.",
+    ornament: "orn-book",
+    reason: "For someone who shared books as an interest.",
+  };
+  const suggest = vi.fn().mockResolvedValue([idea]);
+  const send = vi.fn().mockResolvedValue({ toName: "Reader" });
+  render(
+    <WrappingTable initial={DEFAULT_WRAP} recipient="Reader" onSend={send} onSuggest={suggest} />,
+  );
+  expect(suggest).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Get three gift ideas" }));
+  await screen.findByText(idea.reason, { exact: false });
+  fireEvent.click(screen.getByRole("button", { name: "Use this idea" }));
+  expect(screen.getByLabelText("Your message")).toHaveValue(idea.message);
+  fireEvent.change(screen.getByLabelText("Your message"), {
+    target: { value: "My own revised letter." },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
+  expect(send).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.click(screen.getByRole("button", { name: "Send this real present" }));
+  await act(async () => {});
+  expect(send.mock.calls[0]![0]).toMatchObject({
+    title: "A winter chapter",
+    message: "My own revised letter.",
+    ornament: "orn-book",
+    postage: "st-collector",
+  });
 });

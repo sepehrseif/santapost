@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClubsRouteImport } from './routes/clubs'
 import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as ExchangeRouteImport } from './routes/exchange'
+import { Route as FriendsRouteImport } from './routes/friends'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as MailboxRouteImport } from './routes/mailbox'
 import { Route as PassportRouteImport } from './routes/passport'
@@ -24,6 +25,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScrapbookRouteImport } from './routes/scrapbook'
 import { Route as SendRouteImport } from './routes/send'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as StampsRouteImport } from './routes/stamps'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SurprisesRouteImport } from './routes/surprises'
@@ -64,6 +66,11 @@ const CollectionRoute = CollectionRouteImport.update({
 const ExchangeRoute = ExchangeRouteImport.update({
   id: '/exchange',
   path: '/exchange',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FriendsRoute = FriendsRouteImport.update({
+  id: '/friends',
+  path: '/friends',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -109,6 +116,11 @@ const SendRoute = SendRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StampsRoute = StampsRouteImport.update({
@@ -174,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/clubs': typeof ClubsRoute
   '/collection': typeof CollectionRoute
   '/exchange': typeof ExchangeRoute
+  '/friends': typeof FriendsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
@@ -183,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/scrapbook': typeof ScrapbookRoute
   '/send': typeof SendRoute
   '/settings': typeof SettingsRoute
+  '/shop': typeof ShopRoute
   '/stamps': typeof StampsRoute
   '/studio': typeof StudioRoute
   '/surprises': typeof SurprisesRoute
@@ -202,6 +216,7 @@ export interface FileRoutesByTo {
   '/clubs': typeof ClubsRoute
   '/collection': typeof CollectionRoute
   '/exchange': typeof ExchangeRoute
+  '/friends': typeof FriendsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
@@ -211,6 +226,7 @@ export interface FileRoutesByTo {
   '/scrapbook': typeof ScrapbookRoute
   '/send': typeof SendRoute
   '/settings': typeof SettingsRoute
+  '/shop': typeof ShopRoute
   '/stamps': typeof StampsRoute
   '/studio': typeof StudioRoute
   '/surprises': typeof SurprisesRoute
@@ -231,6 +247,7 @@ export interface FileRoutesById {
   '/clubs': typeof ClubsRoute
   '/collection': typeof CollectionRoute
   '/exchange': typeof ExchangeRoute
+  '/friends': typeof FriendsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/mailbox': typeof MailboxRoute
   '/passport': typeof PassportRoute
@@ -240,6 +257,7 @@ export interface FileRoutesById {
   '/scrapbook': typeof ScrapbookRoute
   '/send': typeof SendRoute
   '/settings': typeof SettingsRoute
+  '/shop': typeof ShopRoute
   '/stamps': typeof StampsRoute
   '/studio': typeof StudioRoute
   '/surprises': typeof SurprisesRoute
@@ -261,6 +279,7 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/collection'
     | '/exchange'
+    | '/friends'
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
@@ -270,6 +289,7 @@ export interface FileRouteTypes {
     | '/scrapbook'
     | '/send'
     | '/settings'
+    | '/shop'
     | '/stamps'
     | '/studio'
     | '/surprises'
@@ -289,6 +309,7 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/collection'
     | '/exchange'
+    | '/friends'
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
@@ -298,6 +319,7 @@ export interface FileRouteTypes {
     | '/scrapbook'
     | '/send'
     | '/settings'
+    | '/shop'
     | '/stamps'
     | '/studio'
     | '/surprises'
@@ -317,6 +339,7 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/collection'
     | '/exchange'
+    | '/friends'
     | '/how-it-works'
     | '/mailbox'
     | '/passport'
@@ -326,6 +349,7 @@ export interface FileRouteTypes {
     | '/scrapbook'
     | '/send'
     | '/settings'
+    | '/shop'
     | '/stamps'
     | '/studio'
     | '/surprises'
@@ -346,6 +370,7 @@ export interface RootRouteChildren {
   ClubsRoute: typeof ClubsRoute
   CollectionRoute: typeof CollectionRoute
   ExchangeRoute: typeof ExchangeRoute
+  FriendsRoute: typeof FriendsRoute
   HowItWorksRoute: typeof HowItWorksRoute
   MailboxRoute: typeof MailboxRoute
   PassportRoute: typeof PassportRoute
@@ -355,6 +380,7 @@ export interface RootRouteChildren {
   ScrapbookRoute: typeof ScrapbookRoute
   SendRoute: typeof SendRoute
   SettingsRoute: typeof SettingsRoute
+  ShopRoute: typeof ShopRoute
   StampsRoute: typeof StampsRoute
   StudioRoute: typeof StudioRoute
   SurprisesRoute: typeof SurprisesRoute
@@ -410,6 +436,13 @@ declare module '@tanstack/react-router' {
       path: '/exchange'
       fullPath: '/exchange'
       preLoaderRoute: typeof ExchangeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/friends': {
+      id: '/friends'
+      path: '/friends'
+      fullPath: '/friends'
+      preLoaderRoute: typeof FriendsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -473,6 +506,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stamps': {
@@ -562,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsRoute: ClubsRoute,
   CollectionRoute: CollectionRoute,
   ExchangeRoute: ExchangeRoute,
+  FriendsRoute: FriendsRoute,
   HowItWorksRoute: HowItWorksRoute,
   MailboxRoute: MailboxRoute,
   PassportRoute: PassportRoute,
@@ -571,6 +612,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScrapbookRoute: ScrapbookRoute,
   SendRoute: SendRoute,
   SettingsRoute: SettingsRoute,
+  ShopRoute: ShopRoute,
   StampsRoute: StampsRoute,
   StudioRoute: StudioRoute,
   SurprisesRoute: SurprisesRoute,

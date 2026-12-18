@@ -17,6 +17,8 @@ export interface Wrap {
   sticker: string | null;
 }
 export interface Gift {
+  /** Authoritative receipt status for sent gifts; separate from the sender’s own preview. */
+  recipientOpenedAt?: string | null;
   parcel?: import("@/content/wrapping").WrapLook;
   senderLook?: import("@/content/avatar").AvatarLook | null;
   id: string;
