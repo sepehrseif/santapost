@@ -19,6 +19,7 @@ import {
 } from "@/content/wrapping";
 import { JOURNEY as J, GIFT_ORNAMENTS } from "@/content/journey";
 import { POSTAGE } from "@/content/christmas";
+import { PostageArt } from "@/components/PostageArt";
 import type { GiftConcept, GiftMood } from "@/lib/gift-concepts";
 import { ONLINE_COPY } from "@/content/online";
 import { DeliveryFlight } from "@/components/DeliveryFlight";
@@ -425,7 +426,7 @@ export function WrappingTable({
                       aria-pressed={look.postage === o.id}
                       onClick={() => change("postage", o.id)}
                     >
-                      <Art name={o.id} className="mx-auto h-14 w-14 object-contain" />
+                      <PostageArt name={o.id} className="mx-auto w-16 object-contain" />
                       <span className="block text-sm">{o.label}</span>
                     </button>
                   ))}
