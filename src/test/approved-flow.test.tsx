@@ -191,3 +191,23 @@ it("stops at the letter step when the message is blank, without losing earlier c
   backStep();
   expect(screen.getByLabelText("Your message")).toHaveValue("A warm Christmas hello");
 });
+
+it("uses the same single-step painted-card flow in the local preview without offering a real send", () => {
+  render(<WrappingTable initial={DEFAULT_WRAP} />);
+  expect(screen.getByRole("heading", { name: "Choose a gift" })).toBeVisible();
+  expect(screen.queryByRole("navigation", { name: "Wrapping steps" })).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Your message")).not.toBeInTheDocument();
+  nextStep();
+  expect(screen.getByRole("button", { name: /Snowy Christmas house$/ })).toBeVisible();
+  expect(screen.getByRole("button", { name: /Funny Christmas animals$/ })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: /Snowy Christmas house$/ }));
+  nextStep(2);
+  fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "A tiny Christmas hello." } });
+  nextStep(4);
+  expect(screen.getByRole("heading", { name: "Check your gift" })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
+  expect(screen.queryByRole("button", { name: "Send this real present" })).not.toBeInTheDocument();
+  expect(screen.getByText("Wrapped and sealed. In this preview it goes nowhere.")).toBeVisible();
+  backStep(4);
+  expect(screen.getByLabelText("Your message")).toHaveValue("A tiny Christmas hello.");
+});

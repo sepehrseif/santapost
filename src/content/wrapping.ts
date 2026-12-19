@@ -144,6 +144,7 @@ export const GIFT_PREVIEW_COPY = {
   step: (current: number, total: number) => `Step ${current} of ${total}`,
   guideLead: "Start with a little gift. We’ll take it one step at a time.",
   nextReview: "Review my gift",
+  previewReview: "Check your gift",
   background: "Background colour",
   pattern: "Background design",
   border: "Card edge",
