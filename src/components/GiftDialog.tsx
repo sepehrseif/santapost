@@ -129,16 +129,16 @@ export function GiftDialog({ gift, onClose }: { gift: Gift | null; onClose: () =
                 className="mx-auto w-20"
               />
             ) : null}
-            <FlipCard
-              key={`postcard-${gift.id}`}
-              card={gift}
-              extra={<DownloadCard gift={gift} />}
-            />
             {!gift.simulated &&
             gift.source === "club" &&
             (incoming ? !!gift.openedAt : !!gift.recipientOpenedAt) ? (
               <ChatInvitation key={`chat-${gift.id}`} giftId={gift.id} />
             ) : null}
+            <FlipCard
+              key={`postcard-${gift.id}`}
+              card={gift}
+              extra={<DownloadCard gift={gift} />}
+            />
             {incoming ? (
               <div className="space-y-4">
                 <div>

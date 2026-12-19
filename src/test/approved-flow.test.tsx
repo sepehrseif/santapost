@@ -103,9 +103,9 @@ it("pairs an AI letter with an actual ornament, keeps it editable, and requires 
   render(
     <WrappingTable initial={DEFAULT_WRAP} recipient="Reader" onSend={send} onSuggest={suggest} />,
   );
-  nextStep(3);
+  fireEvent.click(screen.getByRole("button", { name: "Help me choose with AI" }));
   expect(suggest).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: "Get three gift ideas" }));
+  fireEvent.click(screen.getByRole("button", { name: "Get three gift ideas with AI" }));
   await screen.findByText(idea.reason, { exact: false });
   fireEvent.click(screen.getByRole("button", { name: "Use this idea" }));
   expect(screen.getByLabelText("Your message")).toHaveValue(idea.message);
@@ -202,7 +202,9 @@ it("uses the same single-step painted-card flow in the local preview without off
   expect(screen.getByRole("button", { name: /Funny Christmas animals$/ })).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: /Snowy Christmas house$/ }));
   nextStep(2);
-  fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "A tiny Christmas hello." } });
+  fireEvent.change(screen.getByLabelText("Your message"), {
+    target: { value: "A tiny Christmas hello." },
+  });
   nextStep(4);
   expect(screen.getByRole("heading", { name: "Check your gift" })).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "Wrap it up" }));
@@ -210,4 +212,33 @@ it("uses the same single-step painted-card flow in the local preview without off
   expect(screen.getByText("Wrapped and sealed. In this preview it goes nowhere.")).toBeVisible();
   backStep(4);
   expect(screen.getByLabelText("Your message")).toHaveValue("A tiny Christmas hello.");
+});
+
+it("shows a specific AI refusal, keeps the letter and can retry", async () => {
+  const suggest = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Confirm your email before asking for ideas."))
+    .mockResolvedValueOnce([
+      {
+        title: "A winter page",
+        message: "A cosy bookish Christmas.",
+        ornament: "orn-book",
+        reason: "For a reader.",
+      },
+    ]);
+  render(
+    <WrappingTable
+      initial={{ ...DEFAULT_WRAP, message: "Keep my own message." }}
+      onSend={vi.fn()}
+      onSuggest={suggest}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Help me choose with AI" }));
+  fireEvent.click(screen.getByRole("button", { name: "Get three gift ideas with AI" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Confirm your email");
+  expect(screen.getByLabelText("Your message")).toHaveValue("Keep my own message.");
+  fireEvent.click(screen.getByRole("button", { name: "Get three gift ideas with AI" }));
+  expect(await screen.findByText("A winter page")).toBeVisible();
+  expect(suggest).toHaveBeenCalledTimes(2);
+  expect(screen.getByLabelText("Your message")).toHaveValue("Keep my own message.");
 });

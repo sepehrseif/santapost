@@ -12,7 +12,7 @@ import { POSTAGE } from "@/content/christmas";
 import { myWallet } from "@/lib/market.functions";
 import { JOURNEY as J } from "@/content/journey";
 import type { GiftMood } from "@/lib/gift-concepts";
-import { ONLINE_COPY as C, onlineProblem } from "@/content/online";
+import { ONLINE_COPY as C, onlineProblem, giftIdeaProblem } from "@/content/online";
 import { DEFAULT_WRAP, type WrapLook } from "@/content/wrapping";
 import { actions, refreshAccountCollection, useGame } from "@/game/store";
 import { suggestAccountGift } from "@/lib/gift-writer.functions";
@@ -55,7 +55,18 @@ function Send() {
   if (query.error) return <p role="alert">{query.error.message}</p>;
   if (query.isPending) return <p role="status">{C.loading}</p>;
   const recipient = query.data?.find((r) => r.id === assignment);
-  if (!recipient) return <p role="alert">{C.unavailable}</p>;
+  if (!recipient)
+    return (
+      <section className="paper-sheet mx-auto max-w-2xl p-6">
+        <h1 className="font-display text-primary text-3xl font-bold">{C.aiTitle}</h1>
+        <p role="alert" className="mt-3">
+          {C.aiAssignment}
+        </p>
+        <Link to="/workshop" className="btn btn-red mt-4">
+          {J.saveName}
+        </Link>
+      </section>
+    );
   const send = async (parcel: WrapLook) => {
     const result = await sendAccountGift({
       data: { assignmentId: assignment, parcel, approved: true },
@@ -74,8 +85,12 @@ function Send() {
     return result.gift;
   };
   const suggest = async (mood: GiftMood) => {
-    const result = await suggestAccountGift({ data: { assignmentId: assignment, mood } });
-    if (!result.ok) throw new Error(C.aiUnavailable);
+    const result = await suggestAccountGift({ data: { assignmentId: assignment, mood } }).catch(
+      () => {
+        throw new Error(C.aiUnavailable);
+      },
+    );
+    if (!result.ok) throw new Error(giftIdeaProblem(result.code));
     return result.ideas;
   };
   const retryMail = async () => {

@@ -27,6 +27,9 @@ export function GiftPaths({ signedIn }: { signedIn: boolean }) {
           <div>
             <h2 className="text-primary text-2xl font-black">{path.title}</h2>
             <p className="mt-2 text-sm leading-relaxed">{path.text}</p>
+            <span className="link-ink mt-4 inline-block font-bold">
+              {path.to === "/clubs" ? C.openClub : C.choosePerson}
+            </span>
           </div>
         </Link>
       ))}

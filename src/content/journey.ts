@@ -29,8 +29,14 @@ export const JOURNEY = {
     {
       to: "/mailbox",
       title: "Mailbox",
-      text: "Find your gifts, invitations and chats with Christmas friends.",
+      text: "Read incoming gifts, thank-you notes and club invitations.",
       art: "obj-mailbox",
+    },
+    {
+      to: "/friends",
+      title: "Chats & Messages",
+      text: "Read messages and accept chat invitations. After a real gift is opened, both people can agree to chat.",
+      art: "obj-mouse-letter",
     },
     {
       to: "/workshop",

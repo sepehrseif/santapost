@@ -1,0 +1,11 @@
+# Clear gift, post, chat and AI entry points
+
+Every club screen now has direct Make a gift, Open mailbox and Open chats links with separate unread badges. The five illustrated main rooms remain. The signed-in welcome guide links directly to chats. Eligible real-gift dialogs place the chat invitation before the large postcard, explain mutual acceptance and retain the existing explicit identity-consent step.
+
+The gift desk explains that a recipient must be chosen before AI suggestions can be requested. The first composing step links directly to the AI helper; that helper appears above the letter fields. Choosing an idea still fills editable title/message/ornament values, and sending still requires a separate final review and approval. AI refusals distinguish verification, no current recipient, setup, request allowance and temporary failures instead of showing the same generic error. Failed requests preserve the draft and can be retried.
+
+Backend investigation: Lovable verified the managed gateway key was present without exposing it, the configured model answered HTTP 200, and the app's own gatewayConceptWriter returned three valid distinct concepts using generic books/cooking interests. No backend code, authorization or quota changes were needed. Existing saved suggestions were present; there were zero pending assignments during inspection. These observations establish a working writer, not a production end-to-end account test. No real gift or message was sent. The local browser used explicitly labelled sample responses to verify the interface independently.
+
+Validation: 125 tests passed, including shortcut routing and unread counts, selecting/editing an AI concept, specific refusal/retry with the draft preserved, mutual chat consent, and duplicate-postcard regression coverage. TypeScript, ESLint on all changed files and production build passed. Muted desktop and 390px mobile browser checks covered the visible quick actions, AI entry/results/selection and no horizontal overflow or console errors. Temporary harness files were removed.
+
+Lovable's diagnostic turn reported 1.65 credits, exceeding the requested 1.2-credit turn cap; no additional agent turn was sent. It changed no code. UI changes were made in Codex.

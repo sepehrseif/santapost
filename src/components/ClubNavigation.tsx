@@ -55,6 +55,34 @@ export function ClubNavigation({
           })}
         </ul>
       </nav>
+      <nav aria-label={C.quick} className="border-ink/20 border-b border-dashed py-3">
+        <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+          {[
+            { to: "/workshop", label: C.quickGift, art: "gifts", count: 0 },
+            { to: "/mailbox", label: C.quickPost, art: "orn-envelope", count: postUnread },
+            { to: "/friends", label: C.quickChat, art: "obj-mouse-letter", count: chatUnread },
+          ].map((item) => (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                className={`btn ${item.to === "/workshop" ? "btn-red" : "btn-paper"} flex h-full items-center justify-center gap-2 px-2 py-3 text-center text-sm`}
+              >
+                <Art name={item.art} className="hidden h-8 w-8 object-contain sm:block" />
+                <span>{item.label}</span>
+                {item.count > 0 ? (
+                  <span
+                    className="bg-primary text-primary-foreground rounded-full px-1.5 text-xs"
+                    aria-label={C.unread(item.count)}
+                  >
+                    {item.count}
+                  </span>
+                ) : null}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-center text-xs text-muted-foreground">{C.chatHelp}</p>
+      </nav>
       {tabs.length ? (
         <nav aria-label={C.inside} className="border-ink/15 border-b border-dashed py-3">
           <ul className="flex flex-wrap justify-center gap-2 sm:gap-3">

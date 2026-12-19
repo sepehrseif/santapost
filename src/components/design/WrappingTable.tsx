@@ -77,8 +77,8 @@ export function WrappingTable({
     setProblem("");
     try {
       setIdeas(await onSuggest(mood));
-    } catch {
-      setProblem(ONLINE_COPY.aiUnavailable);
+    } catch (error) {
+      setProblem(error instanceof Error ? error.message : ONLINE_COPY.aiUnavailable);
     } finally {
       suggestLock.current = false;
       setWriting(false);
@@ -356,6 +356,18 @@ export function WrappingTable({
           ) : null}
           {current === "gift" ? (
             <>
+              {onSuggest ? (
+                <div className="scallop mt-4 p-4">
+                  <h3 className="font-display text-xl font-bold">{ONLINE_COPY.aiTitle}</h3>
+                  <p className="mt-2 text-sm">{J.ideaLead}</p>
+                  <button
+                    className="btn btn-green mt-3"
+                    onClick={() => goStep(steps.findIndex((s) => s.id === "letter"))}
+                  >
+                    {ONLINE_COPY.aiShortcut}
+                  </button>
+                </div>
+              ) : null}
               <fieldset className="mt-6">
                 <legend className="font-display text-2xl font-bold">{G.giftTitle}</legend>
                 <p className="mt-2 text-sm">{G.giftLead}</p>
@@ -401,34 +413,11 @@ export function WrappingTable({
 
           {current === "letter" ? (
             <>
-              <label htmlFor="wrap-title" className="type-label mt-6 block">
-                {J.letterTitle}
-              </label>
-              <input
-                id="wrap-title"
-                className="field mt-2 w-full"
-                maxLength={40}
-                value={look.title ?? ""}
-                disabled={busy || sending || writing}
-                onChange={(e) => change("title", e.target.value)}
-              />
-              <label className="type-label mt-6 block" htmlFor="wrap-message">
-                {C.message}
-              </label>
-              <textarea
-                id="wrap-message"
-                className="field mt-2 min-h-36 w-full"
-                maxLength={300}
-                value={look.message}
-                disabled={busy || sending || writing}
-                onChange={(e) => change("message", e.target.value)}
-                aria-describedby="message-help"
-              />
-              <p id="message-help" className="mt-2 text-sm text-foreground/70">
-                {C.messageHint} ({look.message.length}/300)
-              </p>
               {onSuggest ? (
-                <div className="mt-4">
+                <div className="scallop mt-4 p-5" aria-label={ONLINE_COPY.aiTitle}>
+                  <h3 className="font-display text-primary text-2xl font-bold">
+                    {ONLINE_COPY.aiTitle}
+                  </h3>
                   <p className="text-sm">{J.ideaLead}</p>
                   <fieldset className="mt-4">
                     <legend className="type-label">{J.ideaMood}</legend>
@@ -452,12 +441,13 @@ export function WrappingTable({
                   <button
                     className="btn btn-green btn-sm mt-4"
                     disabled={writing || busy || sending}
+                    aria-busy={writing}
                     onClick={() => void suggest()}
                   >
                     {writing ? ONLINE_COPY.aiBusy : ONLINE_COPY.ai}
                   </button>
                   <p className="mt-2 text-sm">{ONLINE_COPY.aiNote}</p>
-                  <ul className="mt-3 space-y-2">
+                  <ul className="mt-3 space-y-2" aria-label={ONLINE_COPY.ai} aria-live="polite">
                     {ideas.map((idea) => (
                       <li key={idea.title} className="paper-sheet p-4">
                         <div className="flex items-start gap-3">
@@ -486,6 +476,32 @@ export function WrappingTable({
                   </ul>
                 </div>
               ) : null}
+              <label htmlFor="wrap-title" className="type-label mt-6 block">
+                {J.letterTitle}
+              </label>
+              <input
+                id="wrap-title"
+                className="field mt-2 w-full"
+                maxLength={40}
+                value={look.title ?? ""}
+                disabled={busy || sending || writing}
+                onChange={(e) => change("title", e.target.value)}
+              />
+              <label className="type-label mt-6 block" htmlFor="wrap-message">
+                {C.message}
+              </label>
+              <textarea
+                id="wrap-message"
+                className="field mt-2 min-h-36 w-full"
+                maxLength={300}
+                value={look.message}
+                disabled={busy || sending || writing}
+                onChange={(e) => change("message", e.target.value)}
+                aria-describedby="message-help"
+              />
+              <p id="message-help" className="mt-2 text-sm text-foreground/70">
+                {C.messageHint} ({look.message.length}/300)
+              </p>
             </>
           ) : null}
           {current === "letter" ? (
