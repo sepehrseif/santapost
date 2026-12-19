@@ -78,3 +78,43 @@ its save callback records test data locally and does not change a real account.
 The normal authenticated server write is covered by its existing contract; no
 production profile is overwritten for a visual test. Temporary harness files are
 removed before publishing.
+
+## Follow-up: keep the outline versions and match Plain paper
+
+The owner also selected the original three lighter outline versions. They are
+additional choices, not replacements: Little fairy (`av-fairy-sketch.webp`),
+Jolly reindeer (`av-deer-sketch.webp`) and Elf bunny (`av-hare-sketch.webp`).
+The shelf now has 18 choices. These use the already-generated transparent
+originals; no further generation or Lovable credits were used.
+
+Their generation prompt: "Create one original Christmas avatar icon: [subject].
+STYLE is extremely sparse thin-line ink doodle, like a mouse drawn with blue pen
+and just a red hat. Almost entirely transparent face interior; do not paint or
+fill the face or cheeks. Delicate slightly wobbly dusty blue outlines, tiny dot
+eyes and red nose, spare red and green accents on accessories only. Most of the
+image is empty transparent space. Charming vintage Christmas stationery,
+cheerful and quirky. Centered complete head silhouette plus tiny neck, no body,
+no scene, no frame, no text, no shadow. Transparent background. Square icon with
+generous margins. NOT a fully painted or filled gouache face, NOT 3D."
+Subjects: a wide-eared reindeer with long antlers, two red baubles and a small
+green scarf; a smiling snow fairy with pointed ears, butterfly wings and a red
+pointed hat; a long-eared moon bunny with a red elf hat and green jester collar.
+
+Plain paper previously returned a transparent background, which let the stamp
+frame's blue tint and speckles show through in the large preview. It now draws
+an opaque paper layer in the shared renderer for both people and creatures.
+All five background choices therefore match between the main preview, option
+thumbnails and passport examples. Regression coverage checks the plain layer
+and switching back to snow.
+
+The five character backgrounds are now compact 48px clickable swatches above
+the character shelf. Each shows just its background, has an accessible name
+and pressed state, and displays the selected name alongside the row. The large
+repeated character-background cards were removed. All five choices remain.
+
+Follow-up verification: 121 tests in 30 files, TypeScript and semantic ESLint
+checks passed. Quiet desktop and 390px phone browser checks confirmed the three
+extra images load, plain/snow/pines switches update the shared preview, the
+plain layer is opaque paper, swatches sit above characters and nothing overflows.
+The regression tests cover both human and creature plain backgrounds and the
+swatch save payload. No real account data was changed for these visual checks.
