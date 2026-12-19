@@ -4,6 +4,7 @@ import { StartHere } from "@/components/StartHere";
 import { useSession } from "@/lib/session";
 import { AccountLink } from "@/components/Account";
 import { Art } from "@/components/Art";
+import { SantaFlight } from "@/components/SantaFlight";
 import { Envelope } from "@/components/Envelope";
 import { Logo, SoundToggle, useClubChores } from "@/components/Shell";
 import { MusicCredits } from "@/components/SoundPanel";
@@ -54,6 +55,7 @@ function Home() {
 
   return (
     <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col overflow-hidden px-5 sm:px-8">
+      <SantaFlight />
       <header className="relative z-20 flex items-center justify-between gap-4 py-4">
         <Logo />
         <nav aria-label="Main" className="flex items-center gap-4 text-sm sm:gap-6">
