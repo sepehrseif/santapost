@@ -1,5 +1,6 @@
 /** Fixed mixed prices: refreshing never changes a stamp's price. Virtual coins only. */
 export const STARTER_COINS = 100;
+export const COIN_ART = "chocolate-coins";
 export const MARKET_STAMPS = [
   {
     id: "st-postmark",

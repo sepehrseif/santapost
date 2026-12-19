@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SignInNeeded } from "@/components/Account";
 import { Shell } from "@/components/Shell";
+import { CoinAmount } from "@/components/CoinAmount";
 import { Art } from "@/components/Art";
 import { PostageArt } from "@/components/PostageArt";
 import { POSTAGE } from "@/content/christmas";
@@ -63,7 +64,16 @@ function Shop() {
       <h1 className="text-primary mt-2 text-4xl font-black sm:text-5xl">{C.title}</h1>
       <p className="mt-4 max-w-2xl">{C.lead}</p>
       <div className="scallop mt-6 p-4" role="status">
-        {wallet.isPending ? C.loading : pocket ? `${C.balance}: ${pocket.coins}` : C.error}
+        {wallet.isPending ? (
+          C.loading
+        ) : pocket ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="font-display text-xl font-bold">{C.balance}</span>
+            <CoinAmount amount={pocket.coins} large />
+          </div>
+        ) : (
+          C.error
+        )}
         {!wallet.isPending && !pocket ? (
           <button className="link-ink ml-3" onClick={() => void wallet.refetch()}>
             {C.retry}
@@ -113,7 +123,7 @@ function Shop() {
                   setStatus("");
                 }}
               >
-                {C.buy} {s.price} {C.coins}
+                {C.buy} <CoinAmount amount={s.price} />
               </button>
             )}
           </li>
@@ -123,10 +133,10 @@ function Shop() {
         <section className="scallop mt-6 p-5" aria-label={C.review}>
           <h2 className="text-2xl font-black">{C.review}</h2>
           <p className="mt-3">
-            {item.label} · {item.price} {C.coins}
+            {item.label} · <CoinAmount amount={item.price} />
           </p>
           <p className="mt-2">
-            {C.after}: {pocket.coins - item.price}
+            {C.after}: <CoinAmount amount={pocket.coins - item.price} />
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <button
