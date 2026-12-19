@@ -30,3 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local/deployment credentials. The existing tracked .env is public config only.
+.env*
+!.env.example
