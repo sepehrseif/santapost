@@ -28,7 +28,14 @@ function setStatus(s: MusicStatus) {
   listeners.forEach((l) => l());
 }
 export function useMusicStatus(): MusicStatus {
-  return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => status, () => "off" as const);
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => status,
+    () => "off" as const,
+  );
 }
 
 export function getGraph(): Graph | null {
@@ -88,9 +95,8 @@ function arm() {
 function startMusic() {
   window.clearTimeout(stopTimer);
   if (status === "failed" || armed) return;
-  // A returning visitor with music on: no sound is possible until their first tap, so wait for it quietly.
-  const active = navigator.userActivation;
-  if (!graph && active && !active.hasBeenActive) return arm();
+  // Prepare and try playback immediately. The browser decides whether autoplay is
+  // allowed; if it refuses, this same player is already buffering for the first tap.
   const g = getGraph();
   if (!g) return;
   if (!el) {
@@ -121,7 +127,10 @@ function startMusic() {
       else setStatus("playing");
       g.music.gain.cancelScheduledValues(g.ctx.currentTime);
       g.music.gain.setValueAtTime(0, g.ctx.currentTime);
-      g.music.gain.linearRampToValueAtTime(musicGain(settings(), ducks > 0), g.ctx.currentTime + FADE_IN);
+      g.music.gain.linearRampToValueAtTime(
+        musicGain(settings(), ducks > 0),
+        g.ctx.currentTime + FADE_IN,
+      );
     },
     (err: unknown) => {
       starting = false;

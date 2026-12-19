@@ -61,6 +61,10 @@ beforeEach(() => {
 describe("gift transitions", () => {
   it("mounts the letter immediately after breaking the seal", () => {
     render(<Welcome />);
+    expect(screen.getByText("Click the seal to open")).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: /break the red wax seal/i }),
+    ).toHaveAccessibleDescription("Click the seal to open");
     fireEvent.click(screen.getByRole("button", { name: /break the red wax seal/i }));
     expect(screen.getByRole("button", { name: "Find My Missing Gift" })).toBeVisible();
   });

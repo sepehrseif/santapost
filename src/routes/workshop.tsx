@@ -201,10 +201,17 @@ function Workshop() {
 
   return (
     <div>
+      {to.demo ? (
+        <p role="note" className="scallop mb-5 p-4 font-medium">
+          {WORKSHOP_PREVIEW_COPY.practiceNote(to.name)}
+        </p>
+      ) : null}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="type-label text-orange">Santa’s Stationery Workshop</p>
-          <h2 className="text-3xl leading-none font-black sm:text-5xl">A gift for {to.name}</h2>
+          <h2 className="text-3xl leading-none font-black sm:text-5xl">
+            {to.demo ? WORKSHOP_PREVIEW_COPY.practiceTitle(to.name) : `A gift for ${to.name}`}
+          </h2>
         </div>
         <div className="flex items-center gap-2">
           <Art name={to.avatar} className="w-12" />

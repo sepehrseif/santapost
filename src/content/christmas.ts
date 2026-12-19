@@ -138,6 +138,8 @@ export const GIFT_PREVIEW = {
 } satisfies Record<GiftKind, { template: string; title: string }>;
 
 export const WORKSHOP_PREVIEW_COPY = {
+  practiceTitle: (name: string) => `A practice gift for ${name}`,
+  practiceNote: (name: string) => `Practice mode · ${name} is a sample character, not a real recipient. Gifts made here stay on this device.`,
   emptyMessage: "Choose a gift type, then write your own message in step 3.",
   customization: "Change the illustration in step 4. Your own message and design choices are kept.",
 };

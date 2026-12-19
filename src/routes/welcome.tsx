@@ -13,6 +13,7 @@ import { seo } from "@/lib/seo";
 import { saveTaste } from "@/lib/tastes.functions";
 import { useSession } from "@/lib/session";
 import { TASTE_COPY } from "@/content/taste";
+import { FIRST_LETTER_COPY } from "@/content/welcome";
 import { useCalm, useReady } from "@/lib/use-ready";
 
 export const Route = createFileRoute("/welcome")({
@@ -97,12 +98,16 @@ function Welcome() {
                     }}
                     className="anim-jiggle block w-full rounded-full"
                     aria-label="Break the red wax seal and open Santa’s letter"
+                    aria-describedby="first-letter-hint"
                   >
                     <WaxSeal />
                   </button>
                 }
               />
-              <p className="font-hand mt-6 rotate-3 text-3xl">Break the wax seal</p>
+              <p id="first-letter-hint" className="font-hand text-primary mt-6 rotate-3 text-3xl">
+                {FIRST_LETTER_COPY.sealHint}
+              </p>
+              <p className="mt-2 text-sm">{FIRST_LETTER_COPY.nextHint}</p>
               <p className="type-label text-muted-foreground mt-1">
                 One-time welcome gift from Santa · not from another player
               </p>
@@ -198,7 +203,9 @@ function Persona({
 
   const save = async (a: Record<string, string>) => {
     if (tasteLock.current) return;
-    tasteLock.current = true; setTasteBusy(true); setTasteProblem("");
+    tasteLock.current = true;
+    setTasteBusy(true);
+    setTasteProblem("");
     try {
       if (user) {
         const result = await saveTaste({ data: a });
@@ -206,8 +213,12 @@ function Persona({
       }
       actions.savePlayer({ name: name.trim() || "Mystery Guest", avatar, answers: user ? {} : a });
       onDone();
-    } catch { setTasteProblem(TASTE_COPY.error); }
-    finally { tasteLock.current = false; setTasteBusy(false); }
+    } catch {
+      setTasteProblem(TASTE_COPY.error);
+    } finally {
+      tasteLock.current = false;
+      setTasteBusy(false);
+    }
   };
   const answer = (value: string | null) => {
     const a = value && q ? { ...answers, [q.id]: value } : answers;
@@ -223,10 +234,25 @@ function Persona({
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      {tasteProblem ? <p role="alert" className="paper-sheet mb-3 p-3">{tasteProblem}<button className="link-ink ml-2" onClick={() => void save(answers)}>{TRANSITION_COPY.retry}</button></p> : null}
-      {tasteBusy ? <p role="status" className="font-hand mb-3 text-xl">{TASTE_COPY.saving}</p> : null}
+      {tasteProblem ? (
+        <p role="alert" className="paper-sheet mb-3 p-3">
+          {tasteProblem}
+          <button className="link-ink ml-2" onClick={() => void save(answers)}>
+            {TRANSITION_COPY.retry}
+          </button>
+        </p>
+      ) : null}
+      {tasteBusy ? (
+        <p role="status" className="font-hand mb-3 text-xl">
+          {TASTE_COPY.saving}
+        </p>
+      ) : null}
       {/* New players finish here, so progress and retry must show on this step too. */}
-      <div inert={busy || tasteBusy} aria-busy={busy || tasteBusy} className={busy || tasteBusy ? "opacity-60" : ""}>
+      <div
+        inert={busy || tasteBusy}
+        aria-busy={busy || tasteBusy}
+        className={busy || tasteBusy ? "opacity-60" : ""}
+      >
         {i === -1 ? (
           <form
             onSubmit={(e) => {
