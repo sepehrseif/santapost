@@ -92,3 +92,13 @@ it("keeps account and guest stamp books reachable under My Keepsakes", async () 
   await open("/exchange", false);
   expect(screen.getByRole("link", { name: "Worldwide" })).toHaveAttribute("href", "/exchange");
 });
+
+it("offers direct gifts, post and chats from outside the mailbox section", async () => {
+  const router = await open("/tree");
+  const quick = within(screen.getByRole("navigation", { name: "Gift and chat shortcuts" }));
+  expect(quick.getByRole("link", { name: "Make a gift" })).toHaveAttribute("href", "/workshop");
+  expect(quick.getByRole("link", { name: /Open mailbox/ })).toHaveAttribute("href", "/mailbox");
+  expect(quick.getByLabelText("2 unread")).toBeVisible();
+  await act(async () => fireEvent.click(quick.getByRole("link", { name: /Open chats/ })));
+  expect(router.state.location.pathname).toBe("/friends");
+});

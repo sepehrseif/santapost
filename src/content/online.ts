@@ -52,11 +52,29 @@ export const ONLINE_COPY = {
   region: "Somewhere in the Christmas post",
   secret: "A mystery Santa",
   reactionsFailed: "That could not be saved yet. Your gift is safe; please try again.",
-  ai: "Get three gift ideas",
+  ai: "Get three gift ideas with AI",
+  aiTitle: "Santa’s AI gift helper",
+  aiStart: "Choose someone for AI ideas",
+  aiStartNote:
+    "First choose who the gift is for. Then AI can suggest three personal letters with matching ornaments. You can edit everything before sending.",
+  aiShortcut: "Help me choose with AI",
+  aiLimit:
+    "You have used today’s ten AI requests. Your saved ideas are still available; try again tomorrow.",
+  aiAssignment: "Choose a recipient first, or return to Send a Gift to continue a current gift.",
   aiBusy: "The elves are writing…",
   aiUnavailable: "The writing desk is not available right now. You can still write your own card.",
   aiNote: "Pick an idea and make it your own. Nothing is sent until you check it and say yes.",
 };
+export const giftIdeaProblem = (code: string) =>
+  code === "limit"
+    ? ONLINE_COPY.aiLimit
+    : code === "verified"
+      ? ONLINE_COPY.verified
+      : code === "unavailable" || code === "expired"
+        ? ONLINE_COPY.aiAssignment
+        : code === "setup"
+          ? ONLINE_COPY.setup
+          : ONLINE_COPY.aiUnavailable;
 export const onlineProblem = (code: string) =>
   code === "setup"
     ? ONLINE_COPY.setup

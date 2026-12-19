@@ -17,6 +17,13 @@ export function RealGiftDesk() {
     <section className="mx-auto mb-8 max-w-4xl">
       <h1 className="text-primary text-4xl font-black sm:text-5xl">{M.send}</h1>
       <p className="mt-3 max-w-2xl">{M.sendLead}</p>
+      <section className="scallop mt-5 p-5">
+        <h2 className="font-display text-primary text-2xl font-bold">{C.aiTitle}</h2>
+        <p className="mt-2 max-w-2xl text-sm">{C.aiStartNote}</p>
+        <Link to="/surprises" className="btn btn-green mt-4">
+          {C.aiStart}
+        </Link>
+      </section>
       <GiftPaths signedIn />
       <section className="scallop mt-7 p-5">
         <h2 className="text-2xl font-black">{M.unfinished}</h2>

@@ -26,8 +26,10 @@ export function ChatInvitation({ giftId }: { giftId: string }) {
     }
   };
   return (
-    <section className="border-ink/25 mt-5 border-t border-dashed pt-4">
-      <button className="btn btn-paper btn-sm" disabled={busy} onClick={() => setConfirm(true)}>
+    <section className="paper-sheet border-primary/30 my-5 border-2 border-dashed p-5">
+      <h2 className="font-display text-primary text-xl font-bold">{C.invitationTitle}</h2>
+      <p className="mt-2 text-sm">{C.invitationLead}</p>
+      <button className="btn btn-green mt-4" disabled={busy} onClick={() => setConfirm(true)}>
         {C.invite}
       </button>
       {confirm ? (

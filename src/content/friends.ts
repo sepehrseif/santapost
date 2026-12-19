@@ -1,5 +1,8 @@
 /** Gift-linked friendships: no unsolicited messages or automatic identity reveal. */
 export const FRIENDS_COPY = {
+  invitationTitle: "Keep the Christmas conversation going",
+  invitationLead:
+    "Enjoyed this gift? Invite this person to chat. Messages open after you both agree.",
   title: "Christmas friends",
   lead: "A gift can be the beginning of a friendship. After a present is opened, one of you can invite the other to chat. Both must agree before messages can be sent.",
   invite: "Invite to chat",
