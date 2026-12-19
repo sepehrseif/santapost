@@ -42,3 +42,10 @@ it("preserves postcard backgrounds through delivery and a complete account snaps
   const saved = readCollection({ ...initialState, parcelDrafts: { [row.assignment_id]: payload } });
   expect(saved?.parcelDrafts?.[row.assignment_id]).toMatchObject(payload);
 });
+
+it("keeps a Christmas character on a revealed gift and hides it on a secret gift", () => {
+  const sender_look = { ...DEFAULT_LOOK, character: "av-fairy-ink", backdrop: "snow" };
+  expect(projectGift({ ...row, sender_look, opened_at: row.created_at }, "receiver").senderLook).toEqual(sender_look);
+  expect(projectGift({ ...row, sender_look }, "receiver").senderLook).toBeNull();
+  expect(projectGift({ ...row, sender_look, reveal_sender: "secret", opened_at: row.created_at }, "receiver").senderLook).toBeNull();
+});

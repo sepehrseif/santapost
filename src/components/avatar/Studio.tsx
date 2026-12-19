@@ -5,7 +5,7 @@ import { Art } from "@/components/Art";
 import { Portrait } from "@/components/avatar/Portrait";
 import { GiftBox } from "@/components/GiftBox";
 import { FestiveInk } from "@/components/design/FestiveInk";
-import { BACKDROPS, FACE_SHAPES, FACIAL_HAIR, STARTING_LOOKS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as PREVIEW_COPY, ACCOUNT_STUDIO_COPY as ACCOUNT_COPY, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
+import { CHARACTER_LOOKS, BACKDROPS, FACE_SHAPES, FACIAL_HAIR, STARTING_LOOKS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as PREVIEW_COPY, ACCOUNT_STUDIO_COPY as ACCOUNT_COPY, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
 import { play } from "@/lib/sound";
 import { useCalm } from "@/lib/use-ready";
 
@@ -39,7 +39,8 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
   const shown = name.trim() || "Your name";
   const change = (patch: Partial<AvatarLook>) => { setLook((l) => ({ ...l, ...patch })); setStamped(0); };
   const toggleExtra = (id: string) => change({ extras: look.extras.includes(id) ? look.extras.filter((e) => e !== id) : [...look.extras, id] });
-  const shuffle = () => change({ face: pick(FACE_SHAPES), skin: pick(SKINS), hair: pick(HAIRS), hairColor: pick(HAIR_COLORS), mood: pick(MOODS), jumper: pick(JUMPERS), hat: pick(HATS), glasses: pick(GLASSES), extras: EXTRAS.filter(() => Math.random() < 0.2).map((e) => e.id), backdrop: pick(BACKDROPS) });
+  const character = CHARACTER_LOOKS.find((item) => item.id === look.character);
+  const shuffle = () => character ? change({ character: pick(CHARACTER_LOOKS), backdrop: pick(BACKDROPS) }) : change({ face: pick(FACE_SHAPES), skin: pick(SKINS), hair: pick(HAIRS), hairColor: pick(HAIR_COLORS), mood: pick(MOODS), jumper: pick(JUMPERS), hat: pick(HATS), glasses: pick(GLASSES), extras: EXTRAS.filter(() => Math.random() < 0.2).map((e) => e.id), backdrop: pick(BACKDROPS) });
   const onTabKey = (e: KeyboardEvent) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
@@ -67,7 +68,7 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
         <h2 className="font-display text-xl font-black">{C.startingLooks}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{C.startingNote}</p>
         <div className="mt-3 grid max-w-lg grid-cols-3 gap-3" data-sfx="paper">
-          {STARTING_LOOKS.map((preset) => <button key={preset.id} type="button" className="paper-sheet min-w-0 p-2 text-center transition-transform hover:-rotate-1" onClick={() => change(preset.patch)}>
+          {STARTING_LOOKS.map((preset) => <button key={preset.id} type="button" aria-pressed={preset.id === "characters" ? !!character : !character && (look.face ?? "soft") === preset.patch.face} className="paper-sheet min-w-0 p-2 text-center transition-transform hover:-rotate-1 aria-pressed:border-primary" onClick={() => change(preset.patch)}>
             <Portrait look={{ ...look, ...preset.patch }} crop="head" className="mx-auto w-20 max-w-full" />
             <span className="font-hand mt-1 block text-lg">{preset.label}</span>
           </button>)}
@@ -95,6 +96,16 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
         </div>
 
         <div className="min-w-0">
+          {character ? <section className="paper-sheet p-4 sm:p-6" data-sfx="paper">
+            <h2 className="font-display text-2xl font-black">{C.characters}</h2>
+            <p className="mt-1 mb-4 text-sm text-muted-foreground">{C.characterNote}</p>
+            <Group label={C.characterLabel}>
+              {CHARACTER_LOOKS.map((item) => <Choice key={item.id} label={item.label} on={look.character === item.id} onPick={() => change({ character: item.id })}><Portrait look={{ ...look, character: item.id }} crop="head" className="w-full" /></Choice>)}
+            </Group>
+            <Group label={C.characterBackdrop} className="mt-6">
+              {BACKDROPS.map((item) => <Choice key={item.id} label={item.label} on={look.backdrop === item.id} onPick={() => change({ backdrop: item.id })}><Portrait look={{ ...look, backdrop: item.id }} className="w-full" /></Choice>)}
+            </Group>
+          </section> : <>
           <div ref={tabs} role="tablist" aria-label="Portrait options" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" onKeyDown={onTabKey}>
             {STUDIO_TABS.map((t) => (
               <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={tab === t.id} aria-controls="studio-panel" tabIndex={tab === t.id ? 0 : -1} aria-pressed={tab === t.id} className="chip type-label min-h-11 shrink-0" onClick={() => setTab(t.id)}>{t.label}</button>
@@ -145,12 +156,13 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
             </Group> : null}
           </div>
 
+          </>}
           <section className="mt-8" aria-labelledby="samples-h">
             <h2 id="samples-h" className="font-display text-2xl font-black">{C.samples}</h2>
             <p className="text-muted-foreground text-sm">{C.samplesNote}</p>
             <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
               {SAMPLE_LOOKS.map((s, i) => (
-                <button key={s.name} type="button" className="group text-center" data-sfx="paper" onClick={() => change(s.look)}>
+                <button key={s.name} type="button" className="group text-center" data-sfx="paper" onClick={() => change({ ...s.look, character: "person" })}>
                   <span className={`block transition-transform group-hover:-rotate-2 ${i % 2 ? "rotate-1" : "-rotate-1"}`}><StampFrame tone={i % 3}><Portrait look={s.look} className="w-full" /></StampFrame></span>
                   <span className="font-hand mt-1 block text-xl leading-none">{s.name}</span>
                   <span className="type-label text-muted-foreground block text-[0.6rem]">Sample</span>
@@ -175,7 +187,7 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
                 <div className="min-w-0">
                   <p className="type-label text-muted-foreground">Bearer</p>
                   <p className="font-display truncate text-3xl leading-tight font-black sm:text-4xl">{shown}</p>
-                  <p className="font-type text-sm">Jumper: {JUMPERS.find((j) => j.id === look.jumper)?.label}</p>
+                  <p className="font-type text-sm">{character ? `${C.characterLabel}: ${character.label}` : `Jumper: ${JUMPERS.find((j) => j.id === look.jumper)?.label}`}</p>
                   {bio.trim() ? <p className="font-hand mt-2 text-xl leading-tight break-words sm:text-2xl">“{bio.trim()}”</p> : <p className="text-muted-foreground mt-2 text-sm">{C.noBio}</p>}
                 </div>
               </div>

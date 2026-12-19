@@ -59,10 +59,9 @@ export function useClubChores() {
         void navigate({ to: "/stamps" });
       };
       toast(
-        newest.text,
+        newest.kind === "stamp" ? <button type="button" className="text-left" onClick={openStamp}>{newest.text}</button> : newest.text,
         newest.kind === "stamp"
           ? {
-              onClick: openStamp,
               action: {
                 label: NOTIFICATION_COPY.seeStamp,
                 onClick: (event) => {

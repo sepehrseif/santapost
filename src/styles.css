@@ -413,3 +413,11 @@ html.calm *, html.calm *::before, html.calm *::after {
 }
 html.calm .winter-snow { display: none; }
 @media (prefers-reduced-motion: reduce) { .winter-snow { display: none; } }
+
+/* The likes picker opens on Christmas paper instead of the browser's plain menu. */
+.christmas-choice-menu {
+  width: var(--radix-select-trigger-width);
+  max-width: calc(100vw - 2rem);
+  max-height: min(24rem, var(--radix-select-content-available-height));
+  border-top: 5px solid var(--color-primary);
+}
