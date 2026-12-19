@@ -13,7 +13,8 @@ export const MUSIC_CREDIT = {
     "Raised the overall level by 9 dB and saved it again as a 128 kbps MP3.",
     "No crossfade was added: the recording ends in silence, so it loops without one.",
   ],
-  inGame: "In the game it plays quietly, fades in over two seconds, and is lowered during Santa’s letter and gift unwrapping.",
+  inGame:
+    "In the game it plays quietly, fades in over a fifth of a second, and is lowered during Santa’s letter and gift unwrapping.",
 } as const;
 
 export const EFFECTS_CREDIT =

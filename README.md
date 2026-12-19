@@ -44,7 +44,7 @@ Changes made to the recording (`jingle-bells-calm-loop.mp3`, pointer in `src/ass
 - Raised the level by 9 dB and re-encoded as a 128 kbps MP3 (embedded cover art and tags removed).
 - No crossfade: the recording ends in silence, so it loops without one.
 
-In the game it plays at a low volume, fades in over two seconds, is lowered during Santa's letter and gift unwrapping, and pauses while the tab is hidden. The same attribution is shown to players under **Music credits** (footer and sound panel); its text lives in `src/content/audio-credits.ts`.
+In the game it plays at a low volume, fades in over 0.2 seconds, is lowered during Santa's letter and gift unwrapping, and pauses while the tab is hidden. The same attribution is shown to players under **Music credits** (footer and sound panel); its text lives in `src/content/audio-credits.ts`.
 
 **Button bell click**
 

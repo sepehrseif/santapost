@@ -21,7 +21,15 @@ import { Route } from "@/routes/workshop";
 const Workshop = Route.options.component!;
 afterEach(cleanup);
 it("updates the actual postcard immediately for gift choices and keeps custom text and artwork", () => {
-  render(<QueryClientProvider client={new QueryClient()}><Workshop /></QueryClientProvider>);
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Workshop />
+    </QueryClientProvider>,
+  );
+  expect(screen.getByRole("heading", { name: "A practice gift for Otto" })).toBeVisible();
+  expect(screen.getByRole("note")).toHaveTextContent(
+    "Otto is a sample character, not a real recipient",
+  );
   const preview = within(screen.getByRole("complementary", { name: "Live postcard preview" }));
   fireEvent.click(screen.getByRole("button", { name: /Magical encouragement/ }));
   expect(preview.getByText("A Tiny Push Forward")).toBeVisible();
@@ -33,7 +41,9 @@ it("updates the actual postcard immediately for gift choices and keeps custom te
   fireEvent.click(screen.getByRole("button", { name: "Sweet" }));
   expect(preview.getByRole("status")).toHaveTextContent("Sweet");
   fireEvent.click(screen.getByRole("button", { name: "Next" }));
-  fireEvent.change(screen.getByLabelText("Title on the front"), { target: { value: "Just for Otto" } });
+  fireEvent.change(screen.getByLabelText("Title on the front"), {
+    target: { value: "Just for Otto" },
+  });
   fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "Keep smiling!" } });
   expect(preview.getByText("Keep smiling!")).toBeVisible();
   fireEvent.click(screen.getByRole("button", { name: "Next" }));

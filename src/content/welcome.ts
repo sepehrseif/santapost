@@ -7,3 +7,7 @@ export const ACCOUNT_WELCOME = {
   paper: "cream",
 };
 export const WELCOME_NOTICE = "Ho ho ho! A free present from Santa is waiting under your tree.";
+export const FIRST_LETTER_COPY = {
+  sealHint: "Click the seal to open",
+  nextHint: "Start with Santa’s letter. Your welcome gift comes next.",
+};
