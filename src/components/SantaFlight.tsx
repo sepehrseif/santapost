@@ -20,12 +20,12 @@ export function SantaFlight() {
         className="absolute top-20 left-0 w-[clamp(300px,62vw,760px)] sm:top-24"
         initial={{ x: "-100%" }}
         animate={loaded ? { x: "100vw" } : { x: "-100%" }}
-        transition={{ duration: 3.9, ease: "linear", repeat: loaded ? Infinity : 0, repeatDelay: 0.1 }}
+        transition={{ duration: 3.9, ease: "linear", repeat: loaded ? Infinity : 0, repeatDelay: 6.1 }}
       >
         <motion.div
           initial={{ y: 18, rotate: 1 }}
           animate={loaded ? { y: [18, 0, -12, -6, 8, 18], rotate: [1, -1, -2, -1, 1, 1] } : {}}
-          transition={{ duration: 3.9, times: [0, 0.2, 0.4, 0.6, 0.8, 1], ease: "easeInOut", repeat: loaded ? Infinity : 0, repeatDelay: 0.1 }}
+          transition={{ duration: 3.9, times: [0, 0.2, 0.4, 0.6, 0.8, 1], ease: "easeInOut", repeat: loaded ? Infinity : 0, repeatDelay: 6.1 }}
         >
           <svg viewBox="0 -35 2064 500" className="h-auto w-full overflow-visible">
             <defs>

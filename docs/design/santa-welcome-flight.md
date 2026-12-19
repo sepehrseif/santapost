@@ -6,7 +6,7 @@ Prompt: A polished isolated vintage European Christmas stationery illustration: 
 
 Processing: removed disconnected low-alpha specks and cropped to the connected subject group; lossless WebP, 2064 × 419. Alpha was checked and composited against the site's ivory for inspection.
 
-Behavior: guest root only, starts after image load and repeats every 4 seconds: 3.9 seconds left-to-right with a restrained arc/bob, followed by 0.1 seconds offscreen. Loading failure removes the overlay. Calm/reduced motion skips it. Fixed clipped viewport overlay, no layout space, no pointer events, no sound and no persistent data. Signed-in home still returns `StartHere` before this is rendered.
+Behavior: guest root only, starts after image load and repeats every 10 seconds: 3.9 seconds left-to-right with a restrained arc/bob, followed by 6.1 seconds offscreen. Loading failure removes the overlay. Calm/reduced motion skips it. Fixed clipped viewport overlay, no layout space, no pointer events, no sound and no persistent data. Signed-in home still returns `StartHere` before this is rendered.
 
 Codex checked the painted leg movement and transparent overlay in the browser with website audio off; TypeScript, semantic lint and production build passed.
 
@@ -14,4 +14,4 @@ Codex checked the painted leg movement and transparent overlay in the browser wi
 
 The same approved image supplies every pixel: ten polygon cutouts in `src/content/santa-flight.ts` isolate front and rear leg pairs for all five deer. A complementary SVG mask removes those regions from the stationary body/reins/Santa layer. Clipped copies underneath rotate around individual hip pivots, alternating front/rear swings over a 0.64-second gallop with 55ms stagger per deer. The extended transparent viewBox leaves room for hooves without clipping. The existing restrained group arc keeps the sleigh bob subtle. There is no new artwork, sound, or persistent state; all limb cycles stop when the welcome page unmounts, and calm/reduced motion still skips the entire overlay.
 
-The four-second repeating flight is the owner’s subsequent timing request. Traversal and sleigh bob share the same 3.9-second duration and 0.1-second repeat delay; no extra timer, artwork generation, or Lovable agent credits are used.
+The ten-second repeating flight is the owner’s subsequent timing request. Traversal and sleigh bob share the same 3.9-second duration and 6.1-second repeat delay; no extra timer, artwork generation, or Lovable agent credits are used.
