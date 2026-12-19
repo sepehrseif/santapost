@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { DEFAULT_LOOK } from "@/content/avatar";
 vi.mock("@/components/Art", () => ({ Art: () => null }));
 vi.mock("@/components/GiftBox", () => ({ GiftBox: () => null }));
-vi.mock("@/components/avatar/Portrait", () => ({ Portrait: () => <span aria-hidden="true">Drawn portrait</span> }));
+vi.mock("@/components/avatar/Portrait", () => ({ Portrait: () => <span aria-hidden="true">Drawn portrait</span>, PortraitBackdrop: () => <span aria-hidden="true">Background colour</span> }));
 vi.mock("@/lib/sound", () => ({ play: vi.fn() }));
 vi.mock("@/lib/use-ready", () => ({ useCalm: () => true }));
 import { Studio } from "@/components/avatar/Studio";
@@ -60,4 +60,17 @@ it("loads a saved character and allows a sample person to replace it", async () 
   fireEvent.click(screen.getByRole("button", { name: "Stamp my passport" }));
   await screen.findByText("Saved and stamped. Your passport is up to date.");
   expect(save).toHaveBeenCalledWith(expect.objectContaining({ look: expect.objectContaining({ character: "person" }) }));
+});
+
+it("places compact background choices above the characters and saves the chosen background", async () => {
+  const save = vi.fn().mockResolvedValue(undefined);
+  render(<Studio initial={{ look: { ...DEFAULT_LOOK, character: "av-fairy-sketch" }, name: "Ada", bio: "" }} onSave={save} />);
+  const snow = screen.getByRole("button", { name: "Falling snow" });
+  const fairy = screen.getByRole("button", { name: "Little fairy" });
+  expect(snow.compareDocumentPosition(fairy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  fireEvent.click(snow);
+  expect(snow).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(screen.getByRole("button", { name: "Stamp my passport" }));
+  await screen.findByText("Saved and stamped. Your passport is up to date.");
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ look: expect.objectContaining({ character: "av-fairy-sketch", backdrop: "snow" }) }));
 });

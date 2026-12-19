@@ -73,6 +73,9 @@ export const CHARACTER_LOOKS = [
   { id: "av-deer-ink", label: "Doodle reindeer" },
   { id: "av-fairy-ink", label: "Snow fairy" },
   { id: "av-hare-ink", label: "Doodle bunny" },
+  { id: "av-fairy-sketch", label: "Little fairy" },
+  { id: "av-deer-sketch", label: "Jolly reindeer" },
+  { id: "av-hare-sketch", label: "Elf bunny" },
 ];
 export const CHARACTER_OPTIONS = [{ id: "person", label: "Person" }, ...CHARACTER_LOOKS];
 export const STARTING_LOOKS: { id: string; label: string; patch: Partial<AvatarLook> }[] = [
@@ -187,7 +190,7 @@ export const STUDIO_COPY = {
   characters: "Christmas characters",
   characterNote: "Painted friends and little ink doodles. Pick your favourite, then choose a background.",
   characterLabel: "Christmas friend",
-  characterBackdrop: "Behind your little friend",
+  characterBackdrop: "Pick a background",
   faceShape: "Face shape",
   facialHair: "Facial hair",
   samples: "Sample looks",

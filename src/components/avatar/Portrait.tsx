@@ -209,8 +209,13 @@ function Backdrop({ id }: { id: string }) {
       ))}
       {flakes.slice(0, 8).map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.800" fill="#FFFDF8" />)}
     </g>;
-    default: return null;
+    default: return <rect x="-10" y="-10" width="220" height="260" fill="var(--paper)" />;
   }
+}
+
+/** A compact background-only colour sample; the portrait stays in the main preview. */
+export function PortraitBackdrop({ id, className }: { id: string; className?: string }) {
+  return <svg viewBox="0 0 200 240" aria-hidden="true" className={className}><Backdrop id={id} /></svg>;
 }
 
 function Glasses({ id }: { id: string }) {

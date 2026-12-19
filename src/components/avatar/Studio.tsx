@@ -2,7 +2,7 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Art } from "@/components/Art";
-import { Portrait } from "@/components/avatar/Portrait";
+import { Portrait, PortraitBackdrop } from "@/components/avatar/Portrait";
 import { GiftBox } from "@/components/GiftBox";
 import { FestiveInk } from "@/components/design/FestiveInk";
 import { CHARACTER_LOOKS, BACKDROPS, FACE_SHAPES, FACIAL_HAIR, STARTING_LOOKS, DEFAULT_LOOK, EXTRAS, GLASSES, HAIR_COLORS, HAIRS, HATS, JUMPERS, MOODS, SAMPLE_LOOKS, SKINS, STUDIO_COPY as PREVIEW_COPY, ACCOUNT_STUDIO_COPY as ACCOUNT_COPY, STUDIO_TABS, type AvatarLook } from "@/content/avatar";
@@ -99,11 +99,17 @@ export function Studio({ initial, onSave, passportNumber }: { initial?: StudioSa
           {character ? <section className="paper-sheet p-4 sm:p-6" data-sfx="paper">
             <h2 className="font-display text-2xl font-black">{C.characters}</h2>
             <p className="mt-1 mb-4 text-sm text-muted-foreground">{C.characterNote}</p>
+            <fieldset className="mb-5 min-w-0">
+              <legend className="type-label mb-2">{C.characterBackdrop}</legend>
+              <div className="flex flex-wrap items-center gap-2">
+                {BACKDROPS.map((item) => <button key={item.id} type="button" title={item.label} aria-label={item.label} aria-pressed={look.backdrop === item.id} onClick={() => change({ backdrop: item.id })} className="border-frost bg-paper h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 p-1 transition-transform hover:-rotate-6 aria-pressed:border-primary aria-pressed:ring-2 aria-pressed:ring-primary aria-pressed:ring-offset-2 aria-pressed:ring-offset-paper">
+                  <PortraitBackdrop id={item.id} className="h-full w-full rounded-full" />
+                </button>)}
+                <span className="font-hand ml-1 text-xl">{BACKDROPS.find((item) => item.id === look.backdrop)?.label}</span>
+              </div>
+            </fieldset>
             <Group label={C.characterLabel}>
               {CHARACTER_LOOKS.map((item) => <Choice key={item.id} label={item.label} on={look.character === item.id} onPick={() => change({ character: item.id })}><Portrait look={{ ...look, character: item.id }} crop="head" className="w-full" /></Choice>)}
-            </Group>
-            <Group label={C.characterBackdrop} className="mt-6">
-              {BACKDROPS.map((item) => <Choice key={item.id} label={item.label} on={look.backdrop === item.id} onPick={() => change({ backdrop: item.id })}><Portrait look={{ ...look, backdrop: item.id }} className="w-full" /></Choice>)}
             </Group>
           </section> : <>
           <div ref={tabs} role="tablist" aria-label="Portrait options" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" onKeyDown={onTabKey}>
