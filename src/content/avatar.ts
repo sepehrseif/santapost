@@ -1,7 +1,10 @@
 /** Portrait studio content: every option, pigment and line of copy for the avatar builder (design preview). */
 
+import { AVATARS } from "./christmas";
+
 /** One player's portrait, as a plain record of option ids. This is the proposed saved shape. */
 export type AvatarLook = {
+  character?: string;
   skin: string;
   face?: string;
   hair: string;
@@ -61,10 +64,21 @@ export const FACIAL_HAIR = [
   { id: "beard", label: "Beard" },
 ];
 
+export const CHARACTER_LOOKS = [
+  ...AVATARS,
+  { id: "av-rabbit", label: "Christmas bunny" },
+  { id: "av-dragon", label: "Little dragon" },
+  { id: "av-unicorn", label: "Holly unicorn" },
+  { id: "av-cat", label: "Jingle-bell kitten" },
+  { id: "av-deer-ink", label: "Doodle reindeer" },
+  { id: "av-fairy-ink", label: "Snow fairy" },
+  { id: "av-hare-ink", label: "Doodle bunny" },
+];
+export const CHARACTER_OPTIONS = [{ id: "person", label: "Person" }, ...CHARACTER_LOOKS];
 export const STARTING_LOOKS: { id: string; label: string; patch: Partial<AvatarLook> }[] = [
-  { id: "male", label: "Male look", patch: { face: "angular", hair: "quiff", hat: "none", extras: [] } },
-  { id: "female", label: "Female look", patch: { face: "soft", hair: "bob", hat: "none", extras: [] } },
-  { id: "neutral", label: "Neutral look", patch: { face: "round", hair: "crop", hat: "none", extras: [] } },
+  { id: "male", label: "Male look", patch: { character: "person", face: "angular", hair: "quiff", hat: "none", extras: [] } },
+  { id: "female", label: "Female look", patch: { character: "person", face: "soft", hair: "bob", hat: "none", extras: [] } },
+  { id: "characters", label: "Christmas characters", patch: { character: "av-mouse" } },
 ];
 
 export const HAIRS = [
@@ -169,7 +183,11 @@ export const STUDIO_COPY = {
   title: "Draw yourself in",
   lead: "Pick a face, a jumper and anything silly you like. This is how other Santas will see you.",
   startingLooks: "Start with a look",
-  startingNote: "Every look is yours to change. Mix any hair, face, clothes and extras.",
+  startingNote: "Dress up a person, or pick a little Christmas friend.",
+  characters: "Christmas characters",
+  characterNote: "Painted friends and little ink doodles. Pick your favourite, then choose a background.",
+  characterLabel: "Christmas friend",
+  characterBackdrop: "Behind your little friend",
   faceShape: "Face shape",
   facialHair: "Facial hair",
   samples: "Sample looks",

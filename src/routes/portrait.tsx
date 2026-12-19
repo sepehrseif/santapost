@@ -35,5 +35,5 @@ function AccountStudio() {
     await cache.invalidateQueries({ queryKey: ["profile", user.id] });
     await cache.invalidateQueries({ queryKey: ["club"] });
   };
-  return <Studio key={user.id} initial={{ look: avatarFromProfile(p) ?? DEFAULT_LOOK, name: p.display_name, bio: p.bio }} onSave={save} passportNumber={p.id.slice(0, 6).toUpperCase()} />;
+  return <Studio key={user.id} initial={{ look: avatarFromProfile(p) ?? { ...DEFAULT_LOOK, character: p.avatar_id }, name: p.display_name, bio: p.bio }} onSave={save} passportNumber={p.id.slice(0, 6).toUpperCase()} />;
 }

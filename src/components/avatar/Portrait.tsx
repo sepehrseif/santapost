@@ -1,6 +1,7 @@
 /** Draws a player's hand-inked portrait from a look record. All artwork is original vector drawing. */
 import { useId, type ReactNode } from "react";
-import { HAIR_COLORS, PIGMENT as P, SKINS, type AvatarLook } from "@/content/avatar";
+import { Art } from "@/components/Art";
+import { CHARACTER_LOOKS, HAIR_COLORS, PIGMENT as P, SKINS, type AvatarLook } from "@/content/avatar";
 
 const inkCoordinate = (value: number) => Number(value.toFixed(3));
 const CROPS = { full: "0 0 200 240", head: "22 2 156 172", chest: "16 150 168 92" };
@@ -232,6 +233,13 @@ type Props = { look: AvatarLook; crop?: keyof typeof CROPS; title?: string; clas
 /** A portrait bust. Decorative unless `title` is given. `crop` frames the head or the jumper for option swatches. */
 export function Portrait({ look, crop = "full", title, className }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const character = CHARACTER_LOOKS.find((item) => item.id === look.character);
+  if (character) return (
+    <span role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true} className={`relative block overflow-hidden ${crop === "head" ? "aspect-square" : "aspect-[5/6]"} ${className ?? ""}`}>
+      <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 h-full w-full"><Backdrop id={look.backdrop} /></svg>
+      <Art name={character.id} className="absolute inset-0 h-full w-full object-contain p-[8%]" />
+    </span>
+  );
   const skin = SKINS.find((s) => s.id === look.skin) ?? SKINS[1]!;
   const hair = HAIR_COLORS.find((h) => h.id === look.hairColor) ?? HAIR_COLORS[0]!;
   const has = (id: string) => look.extras.includes(id);

@@ -1,7 +1,17 @@
 /** Original lightweight ink motifs inspired by reference sheets 14–17, never copied from their artwork. */
-export function FestiveInk({ kind, className = "" }: { kind: "garland" | "theatre" | "pastel" | "ornaments"; className?: string }) {
-  return <svg viewBox="0 0 360 104" aria-hidden="true" data-testid={`ink-${kind}`} className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
+export function FestiveInk({ kind, wide = false, className = "" }: { kind: "garland" | "theatre" | "pastel" | "ornaments"; wide?: boolean; className?: string }) {
+  return <svg viewBox={kind === "garland" && wide ? "-168 0 696 104" : "0 0 360 104"} aria-hidden="true" data-testid={`ink-${kind}`} className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
     {kind === "garland" ? <>
+      {wide ? <>
+        {/* Continue the original swags to small gold pins, so the ends feel attached. */}
+        <path d="M-160 10 Q-78 87 8 10 M352 8 Q438 85 520 10" stroke="var(--primary)" strokeWidth="2" />
+        <path d="M-160 24 Q-78 101 8 24 M352 22 Q438 99 520 24" stroke="var(--frost)" strokeWidth="4" strokeDasharray="1 9" />
+        {[-160, 520].map((x) => <circle key={x} cx={x} cy="10" r="3" fill="var(--butter)" stroke="var(--primary)" strokeWidth="1" />)}
+        {[-78, 438].map((x) => <path key={x} transform={`translate(${x} 49)`} d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="var(--butter)" stroke="var(--butter)" strokeWidth="1.7" />)}
+      </> : <>
+        <circle cx="8" cy="10" r="3" fill="var(--butter)" stroke="var(--primary)" strokeWidth="1" />
+        <circle cx="352" cy="8" r="3" fill="var(--butter)" stroke="var(--primary)" strokeWidth="1" />
+      </>}
       <path d="M8 10 Q90 87 176 12 Q260 84 352 8" stroke="var(--primary)" strokeWidth="2" />
       <path d="M8 24 Q92 101 176 26 Q262 98 352 22" stroke="var(--frost)" strokeWidth="4" strokeDasharray="1 9" />
       {[38, 112, 222, 316].map((x) => <g key={x} transform={`translate(${x} ${x % 3 ? 45 : 40})`} stroke="var(--butter)" strokeWidth="1.7"><path d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z" fill="var(--butter)" /></g>)}

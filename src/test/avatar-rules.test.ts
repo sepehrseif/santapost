@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_LOOK } from "@/content/avatar";
+import { CHARACTER_LOOKS, DEFAULT_LOOK } from "@/content/avatar";
 import { avatarLookSchema, portraitInput, readAvatarLook } from "@/lib/avatar-rules";
 describe("account portrait validation", () => {
   it("rejects unknown options and caller-supplied owner ids", () => {
@@ -28,4 +28,15 @@ it("accepts and reloads new portrait options without requiring a new field on ol
     expect(readAvatarLook(JSON.parse(JSON.stringify(look)))).toEqual(look);
   }
   expect(avatarLookSchema.safeParse({ ...DEFAULT_LOOK, face: "unknown" }).success).toBe(false);
+});
+
+it("round-trips every Christmas character and refuses unknown character ids", () => {
+  for (const { id } of CHARACTER_LOOKS) {
+    const look = { ...DEFAULT_LOOK, character: id, backdrop: "snow" };
+    expect(avatarLookSchema.parse(look)).toEqual(look);
+    expect(readAvatarLook(JSON.parse(JSON.stringify(look)))).toEqual(look);
+  }
+  expect(avatarLookSchema.safeParse({ ...DEFAULT_LOOK, character: "made-up" }).success).toBe(false);
+  expect(readAvatarLook({ ...DEFAULT_LOOK, character: "made-up" })?.character).toBeUndefined();
+  expect(readAvatarLook(DEFAULT_LOOK)).toEqual(DEFAULT_LOOK);
 });

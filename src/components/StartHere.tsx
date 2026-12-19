@@ -18,7 +18,10 @@ export function StartHere() {
   return (
     <Shell>
       <section className="mx-auto max-w-4xl">
-        <FestiveInk kind="garland" className="mx-auto mb-5 w-full max-w-xl" />
+        <div className="mb-5">
+          <FestiveInk kind="garland" wide className="hidden w-full sm:block" />
+          <FestiveInk kind="garland" className="w-full sm:hidden" />
+        </div>
         <h1 className="text-primary text-4xl font-black sm:text-6xl">{C.title}</h1>
         <p className="mt-4 max-w-2xl text-lg">{C.lead}</p>
         <ol className="mt-5 flex flex-wrap gap-3" aria-label={C.progress}>

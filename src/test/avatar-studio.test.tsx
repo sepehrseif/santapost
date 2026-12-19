@@ -35,3 +35,29 @@ it("saves a male starting look while keeping the player's name, skin and biograp
   await screen.findByText("Saved and stamped. Your passport is up to date.");
   expect(save).toHaveBeenCalledWith({ name: "Sepehr", bio: "Winter walks", look: expect.objectContaining({ skin: "s6", face: "angular", hair: "quiff", extras: ["stubble"] }) });
 });
+
+it("saves a Christmas friend and background, then returns to a person without losing name or bio", async () => {
+  const save = vi.fn().mockResolvedValue(undefined);
+  render(<Studio initial={{ look: DEFAULT_LOOK, name: "Sepehr", bio: "Snowy walks" }} onSave={save} />);
+  fireEvent.click(screen.getByRole("button", { name: "Christmas characters" }));
+  expect(screen.queryByRole("tab", { name: "Skin" })).not.toBeInTheDocument();
+  for (const label of ["Elf mouse", "Little dragon", "Doodle bunny", "Snow fairy"]) expect(screen.getByRole("button", { name: label })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Doodle reindeer" }));
+  fireEvent.click(screen.getByRole("button", { name: "Stamp my passport" }));
+  await screen.findByText("Saved and stamped. Your passport is up to date.");
+  expect(save).toHaveBeenLastCalledWith({ name: "Sepehr", bio: "Snowy walks", look: expect.objectContaining({ character: "av-deer-ink" }) });
+  fireEvent.click(screen.getByRole("button", { name: "Female look" }));
+  expect(screen.getByRole("tab", { name: "Skin" })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Stamp my passport" }));
+  await screen.findByText("Saved and stamped. Your passport is up to date.");
+  expect(save).toHaveBeenLastCalledWith({ name: "Sepehr", bio: "Snowy walks", look: expect.objectContaining({ character: "person", hair: "bob" }) });
+});
+it("loads a saved character and allows a sample person to replace it", async () => {
+  const save = vi.fn().mockResolvedValue(undefined);
+  render(<Studio initial={{ look: { ...DEFAULT_LOOK, character: "av-dragon" }, name: "Ada", bio: "" }} onSave={save} />);
+  expect(screen.getByRole("button", { name: "Little dragon" })).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(screen.getByRole("button", { name: /Juniper/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Stamp my passport" }));
+  await screen.findByText("Saved and stamped. Your passport is up to date.");
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ look: expect.objectContaining({ character: "person" }) }));
+});

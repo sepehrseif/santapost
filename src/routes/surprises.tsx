@@ -4,6 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SignInNeeded } from "@/components/Account";
 import { Shell } from "@/components/Shell";
+import { ChristmasSelect } from "@/components/design/ChristmasSelect";
 import { Recipients } from "@/components/design/Recipients";
 import { PUBLIC_TASTE_TAGS } from "@/content/taste";
 import { JOURNEY as J } from "@/content/journey";
@@ -165,19 +166,9 @@ function Surprises() {
           <label htmlFor="recipient-interest" className="type-label block">
             {J.filterInterest}
           </label>
-          <select
-            id="recipient-interest"
-            className="field mt-2"
-            value={interest ?? ""}
-            onChange={(e) => setInterest((e.target.value || undefined) as typeof interest)}
-          >
-            <option value="">{J.allInterests}</option>
-            {PUBLIC_TASTE_TAGS.map((tag) => (
-              <option value={tag} key={tag}>
-                {tag}
-              </option>
-            ))}
-          </select>
+          <ChristmasSelect id="recipient-interest" value={interest ?? "all"}
+            onChange={(value) => setInterest((value === "all" ? undefined : value) as typeof interest)}
+            options={[{ value: "all", label: J.allInterests }, ...PUBLIC_TASTE_TAGS.map((tag) => ({ value: tag, label: tag }))]} />
         </section>
       ) : null}
       {available && candidates.isPending ? (
