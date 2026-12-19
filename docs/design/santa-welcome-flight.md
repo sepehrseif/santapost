@@ -9,3 +9,7 @@ Processing: removed disconnected low-alpha specks and cropped to the connected s
 Behavior: guest root only, one flight per page mount after image load, 3.6 seconds left-to-right with a restrained arc/bob. Completion or loading failure removes the overlay. Calm/reduced motion skips it. Fixed clipped viewport overlay, no layout space, no pointer events, no sound and no persistent data. Signed-in home still returns `StartHere` before this is rendered.
 
 No browser or interaction tests run, as requested. Codex reviews and tests before publishing.
+
+## Painted limb articulation
+
+The same approved image supplies every pixel: ten polygon cutouts in `src/content/santa-flight.ts` isolate front and rear leg pairs for all five deer. A complementary SVG mask removes those regions from the stationary body/reins/Santa layer. Clipped copies underneath rotate around individual hip pivots, alternating front/rear swings over a 0.64-second gallop with 55ms stagger per deer. The extended transparent viewBox leaves room for hooves without clipping. The existing restrained group arc keeps the sleigh bob subtle. There is no new artwork, sound, or persistent state; all limb cycles stop when the 3.6-second flight unmounts, and calm/reduced motion still skips the entire overlay.

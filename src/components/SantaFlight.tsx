@@ -1,14 +1,16 @@
 /** A silent, decorative guest welcome flight; no saved state or audio. */
-import { useState } from "react";
+import { useId, useState } from "react";
 import { motion } from "motion/react";
 import { Art } from "./Art";
 import { useCalm, useReady } from "@/lib/use-ready";
+import { FLIGHT_LIMBS } from "@/content/santa-flight";
 
 export function SantaFlight() {
   const ready = useReady();
   const calm = useCalm();
   const [loaded, setLoaded] = useState(false);
   const [finished, setFinished] = useState(false);
+  const id = useId().replaceAll(":", "");
 
   if (!ready || calm || finished) return null;
 
@@ -26,14 +28,41 @@ export function SantaFlight() {
           animate={loaded ? { y: [18, 0, -12, -6, 8, 18], rotate: [1, -1, -2, -1, 1, 1] } : {}}
           transition={{ duration: 3.6, times: [0, 0.2, 0.4, 0.6, 0.8, 1], ease: "easeInOut" }}
         >
-          <Art
-            name="santa-flight"
-            width={2064}
-            height={419}
-            className="h-auto w-full"
-            onLoad={() => setLoaded(true)}
-            onError={() => setFinished(true)}
-          />
+          <svg viewBox="0 -35 2064 500" className="h-auto w-full overflow-visible">
+            <defs>
+              <mask id={`${id}-body`} maskUnits="userSpaceOnUse" x="0" y="0" width="2064" height="419">
+                <rect width="2064" height="419" fill="white" />
+                {FLIGHT_LIMBS.map((limb, i) => <polygon key={i} points={limb.points} fill="black" />)}
+              </mask>
+              {FLIGHT_LIMBS.map((limb, i) => (
+                <clipPath key={i} id={`${id}-leg-${i}`} clipPathUnits="userSpaceOnUse">
+                  <polygon points={limb.points} />
+                </clipPath>
+              ))}
+            </defs>
+            {FLIGHT_LIMBS.map((limb, i) => (
+              <motion.g
+                key={i}
+                style={{ originX: `${limb.hip[0]}px`, originY: `${limb.hip[1]}px` }}
+                animate={loaded ? { rotate: limb.front ? [0, -24, 18, 0] : [0, 22, -20, 0] } : { rotate: 0 }}
+                transition={{ duration: 0.64, delay: limb.deer * 0.055, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <foreignObject x="0" y="0" width="2064" height="419" clipPath={`url(#${id}-leg-${i})`}>
+                  <Art name="santa-flight" width={2064} height={419} className="h-full w-full" />
+                </foreignObject>
+              </motion.g>
+            ))}
+            <foreignObject x="0" y="0" width="2064" height="419" mask={`url(#${id}-body)`}>
+              <Art
+                name="santa-flight"
+                width={2064}
+                height={419}
+                className="h-full w-full"
+                onLoad={() => setLoaded(true)}
+                onError={() => setFinished(true)}
+              />
+            </foreignObject>
+          </svg>
         </motion.div>
       </motion.div>
     </div>
