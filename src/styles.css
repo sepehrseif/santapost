@@ -332,6 +332,11 @@
 @utility anim-drift { animation: drift 4.5s ease-in-out infinite; }
 @utility anim-peek { animation: peek 9s ease-in-out infinite; }
 @utility anim-stroll { animation: stroll 34s linear infinite; }
+@keyframes seal-cue {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.35; transform: translateY(4px); }
+}
+@utility anim-seal-cue { animation: seal-cue 1.4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
