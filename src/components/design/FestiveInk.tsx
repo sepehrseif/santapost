@@ -1,3 +1,10 @@
+/** A decorative ink arrow; its tip sits just above the welcome seal. */
+export function SealOpeningArrow({ className = "" }: { className?: string }) {
+  return <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false" className={className} fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M77 9 C23 3 19 34 47 43 C72 51 68 70 48 86 M34 71 L48 86 L63 72" />
+  </svg>;
+}
+
 /** Original lightweight ink motifs inspired by reference sheets 14–17, never copied from their artwork. */
 export function FestiveInk({ kind, wide = false, className = "" }: { kind: "garland" | "theatre" | "pastel" | "ornaments"; wide?: boolean; className?: string }) {
   return <svg viewBox={kind === "garland" && wide ? "-168 0 696 104" : "0 0 360 104"} aria-hidden="true" data-testid={`ink-${kind}`} className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">

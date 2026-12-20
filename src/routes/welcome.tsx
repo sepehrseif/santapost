@@ -4,6 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Art } from "@/components/Art";
 import { Envelope, WaxSeal } from "@/components/Envelope";
+import { SealOpeningArrow } from "@/components/design/FestiveInk";
 import { Logo, Says, SoundToggle, useClubChores } from "@/components/Shell";
 import { AVATARS, QUESTIONS, SANTA_LETTER, TRANSITION_COPY } from "@/content/christmas";
 import { actions, useGame } from "@/game/store";
@@ -88,20 +89,30 @@ function Welcome() {
                 to={g.player?.name ?? "You (yes, you)"}
                 className="w-full"
                 seal={
-                  <button
-                    type="button"
-                    autoFocus
-                    onClick={() => {
-                      play("envelope");
-                      actions.seeWelcome();
-                      setStep("letter");
-                    }}
-                    className="anim-jiggle block w-full rounded-full"
-                    aria-label="Break the red wax seal and open Santa’s letter"
-                    aria-describedby="first-letter-hint"
-                  >
-                    <WaxSeal />
-                  </button>
+                  <div className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-full left-1/2 mb-2 h-16 w-16 -translate-x-1/2 sm:h-20 sm:w-20"
+                    >
+                      <SealOpeningArrow
+                        className={`text-primary h-full w-full ${calm ? "" : "anim-seal-cue"}`}
+                      />
+                    </span>
+                    <button
+                      type="button"
+                      autoFocus
+                      onClick={() => {
+                        play("envelope");
+                        actions.seeWelcome();
+                        setStep("letter");
+                      }}
+                      className="anim-jiggle block w-full rounded-full"
+                      aria-label="Break the red wax seal and open Santa’s letter"
+                      aria-describedby="first-letter-hint"
+                    >
+                      <WaxSeal />
+                    </button>
+                  </div>
                 }
               />
               <p id="first-letter-hint" className="font-hand text-primary mt-6 rotate-3 text-3xl">
